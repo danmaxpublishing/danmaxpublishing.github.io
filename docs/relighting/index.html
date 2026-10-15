@@ -6,10 +6,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action https://buttondown.com; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Runtime Relighting — Photo Mode Pro Documentation</title>
-<meta name="description" content="The Light tab is a full lighting rig that exists only inside photo mode: add up to six photo lights, orbit them around your subject, tune color and…">
+<meta name="description" content="The Light tab is a full lighting rig that exists only inside photo mode: add up to six photo lights ( PhotoModeSettings.MaxRigLights , 1 to 16), place them…">
 <link rel="canonical" href="https://danmaxpublishing.github.io/docs/relighting/">
 <meta property="og:title" content="Runtime Relighting — Photo Mode Pro Documentation">
-<meta property="og:description" content="The Light tab is a full lighting rig that exists only inside photo mode: add up to six photo lights, orbit them around your subject, tune color and…">
+<meta property="og:description" content="The Light tab is a full lighting rig that exists only inside photo mode: add up to six photo lights ( PhotoModeSettings.MaxRigLights , 1 to 16), place them…">
 <meta property="og:url" content="https://danmaxpublishing.github.io/docs/relighting/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="DanMaxPublishing">
@@ -49,7 +49,8 @@
     <h1>Runtime Relighting</h1>
 
 <p>The <strong>Light</strong> tab is a full lighting rig that exists only inside photo mode:
-add up to six photo lights, orbit them around your subject, tune color and
+add up to six photo lights (<code>PhotoModeSettings.MaxRigLights</code>, 1 to 16), place
+them around your subject, tune color and
 intensity, dim the scene's own lights — and everything is torn down and
 restored exactly when you leave. No other Unity asset offers runtime light
 placement as a photo-mode capability; the lighting tools on the store are
@@ -74,7 +75,7 @@ role:</p>
 <tr>
 <td>Key</td>
 <td>Spot</td>
-<td>Bright warm-neutral, ahead-left of the subject, 35° above the horizon</td>
+<td>Bright warm-neutral, ahead-left of the subject as seen from the camera, above it and inside the frame</td>
 </tr>
 <tr>
 <td>Fill</td>
@@ -98,27 +99,55 @@ role:</p>
 </tr>
 </tbody>
 </table></div>
+<p>Placement follows one rule: <strong>rig lights orbit the subject at the centre of
+the frame.</strong> Photo mode probes along the centre ray (ignoring the first
+0.5 m) to find what you are looking at and uses that point as the rig's focus;
+azimuths are measured from the view direction, so the key lands ahead-left
+whichever way you look, and the distance is fitted so the light sits inside
+the frame. The focus point is re-resolved every frame while the rig is empty
+and frozen once the rig holds a light, so re-framing never drags your lights
+away from the subject you lit. When nothing sits under the frame centre the
+new light is placed about 4 m ahead of the camera with <strong>Follow Camera</strong>
+ticked, so a light is never created behind you. The add buttons, the TYPE
+stepper and the on-screen markers all carry a glyph for the light's kind. At
+the cap the add buttons dim and a MAXIMUM N LIGHTS notice appears.</p>
 <p><strong>Rig presets</strong> replace the current rig with a complete setup: Three-Point,
-Rembrandt, Rim Only, Golden Hour, Moonlight and Practical Warm. Apply one,
-then edit any light it created.</p>
+Rembrandt, Rim Only, Golden Hour, Moonlight and Practical Warm. Each tile
+says what it contains ("Key · Fill · Rim"). Apply one, then edit any light it
+created. Presets are camera-relative too (<code>PhotoModeLightPreset.ViewRelative</code>),
+fit every light into view around the subject at the frame centre, set Scene
+Lights to 0 so the rig reads, and were tuned for that base. When the rig is
+not empty a preset asks first: a full-width strip under the tiles reads
+<strong>REPLACE N LIGHTS WITH <NAME>? · 3s</strong> and a second click within the window
+applies it; the panel says "Presets replace all lights" permanently. While
+the strip is armed a white countdown bar over a dark track shrinks from the
+right as the window runs out, and when it empties the strip disarms with
+nothing changed. <strong>CLEAR ALL LIGHTS</strong> sits compact at the right of the footer
+and arms as <strong>CONFIRM CLEAR · 3s</strong> the same way, countdown bar included.</p>
 <h2 id="placing-the-selected-light">Placing the selected light<a class="headerlink" href="#placing-the-selected-light" title="Permanent link">¶</a></h2>
 <p>Placement is free: put the light anywhere. The primary tool is the mouse —
 grab the light's on-screen marker and drag it, and it follows the cursor
-exactly, moving in the camera-parallel plane through the light (turn or move
-the camera and drag again to move in depth). Clicking a marker selects that
-light.</p>
+exactly (no jump on grab), moving in the camera-parallel plane through the
+light; the mouse wheel over a marker pushes or pulls it in depth. Clicking a
+marker selects that light.</p>
 <p>The panel shows the position as live, unbounded <strong>X / Y / Z</strong> world
-coordinates with step buttons for fine, gamepad-friendly adjustment, plus:</p>
+coordinates with 0.25 m step buttons for gamepad-friendly adjustment; dragging
+horizontally across a value scrubs it continuously (Shift for fine steps).
+Plus:</p>
 <ul>
-<li><strong>Distance</strong> — meters from the <strong>focus point</strong> (the spot photo mode opened
-  at); sliding it moves the light radially toward or away from your subject.</li>
+<li><strong>Distance</strong> — meters from the <strong>focus point</strong> (the subject under the frame
+  centre when the rig was first lit); sliding it moves the light radially
+  toward or away from your subject. The X / Y / Z plates show a drag glyph
+  only while hovered.</li>
 </ul>
 <p>Lights always aim at the focus point, so wherever you put one, it lights
 your subject. Markers are tinted with their
 light's color, hide with the rest of the UI (<strong>H</strong>), and can never appear in a
 capture.</p>
-<p><strong>Follow Camera</strong> anchors the orbit to the camera view instead of the world:
-the whole setup travels with the shot as you re-frame, so a rim stays a rim.</p>
+<p><strong>Follow Camera</strong> attaches the light to the camera: it keeps its screen
+position and offset as you move and turn, so a rim stays a rim while you
+re-frame. Unticking leaves the light where it is in the world; toggling never
+moves it.</p>
 <h2 id="light-properties">Light properties<a class="headerlink" href="#light-properties" title="Permanent link">¶</a></h2>
 <ul>
 <li><strong>Type</strong> cycles Point → Spot → Area → Sun where the active pipeline supports
@@ -128,16 +157,21 @@ the whole setup travels with the shot as you re-frame, so a rim stays a rim.</p>
   which lights in physical units — the readout converts to real photometric
   values: lumens for point, spot and area lights, lux for directional, so the
   same slider position reads comparably on every pipeline.</li>
-<li><strong>Hue / Color Sat</strong> set the light color (saturation 0 is white).</li>
+<li><strong>Hue / Color Sat</strong> set the light color (saturation 0 is white); the Hue
+  track shows the hue sweep and Color Sat ramps from grey to the chosen hue.</li>
 <li><strong>Range</strong>, <strong>Spot Angle</strong> and <strong>Shadows</strong> behave exactly like their Unity
   counterparts; controls that do not apply to the current type hide
   themselves.</li>
 </ul>
 <h2 id="scene-lights">Scene Lights<a class="headerlink" href="#scene-lights" title="Permanent link">¶</a></h2>
-<p>The <strong>Scene Lights</strong> slider is a master dimmer for the scene's own lighting:
-every light that was already in the scene <strong>and</strong> the ambient environment
-(ambient intensity and colors, reflection intensity). Pull it down to darken
-the game's lighting, then build the shot with rig lights alone.</p>
+<p>The <strong>Scene Lights</strong> slider is the first row of the Light page, and it is a
+master dimmer for the scene's own lighting: every light that was already in
+the scene <strong>and</strong> the ambient environment (ambient intensity and colors,
+reflection intensity). Pull it down to darken the game's lighting, then build
+the shot with rig lights alone. Rig presets set it to 0 when applied; adding
+a single light leaves it alone. The <strong>DIM TO 0</strong> chip beside the slider's hint
+("Lower it so rig lights show through.") drops it in one click and hides while
+the slider already sits at 0.</p>
 <p>This slider is the relight mechanism, not a garnish. Physically, a rig light
 follows the inverse-square law — at typical distances it adds only a few units
 of illumination, invisible against daylight. Darkening the frame with negative
@@ -159,7 +193,10 @@ so a relit shot reproduces with its intended base.</p>
 <p>On HDRP the dimmer scales scene lights only: HDRP's ambient comes from its
 sky and exposure system, not <code>RenderSettings</code>, so the ambient term is left to
 your volume setup there (a physically exposed HDRP scene usually responds
-well to dimming the sun alone).</p>
+well to dimming the sun alone). HDRP also allows one shadow-casting
+directional light: a rig <strong>Sun</strong> with shadows takes that slot for the session
+(the scene sun's shadows are parked and restored on exit), so adding a sun
+never logs a shadow-atlas error.</p>
 <h2 id="scripting">Scripting<a class="headerlink" href="#scripting" title="Permanent link">¶</a></h2>
 <p>Everything the tab does is public API:</p>
 <div class="codehilite"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">controller</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PhotoModeController</span><span class="p">.</span><span class="n">Instance</span><span class="p">;</span>

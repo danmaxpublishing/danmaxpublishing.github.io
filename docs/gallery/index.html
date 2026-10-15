@@ -59,23 +59,34 @@ like every other tab.</p>
 <li><strong>Multi-select</strong> — long-press any thumbnail for one second to enter
   selection mode (the held photo is ticked); click toggles further photos;
   Esc, CANCEL or unticking the last photo exits.</li>
-<li><strong>Favorite / Delete</strong> — favorites sort to the front in FAVS mode; deleting
-  removes the photo, its metadata and any exported render layers that belong
-  to it. Every delete is two-step: the first press arms the button as an
-  inline confirmation with a visible 3.5-second countdown, the second press
-  executes — there is no way to lose photos to a single slip.</li>
-<li><strong>Adaptive grid</strong> — thumbnails keep each photo's true aspect ratio in a
-  three-column grid (rows size to their tallest cell, 12 photos per page),
-  so portrait, square and ultrawide shots all read correctly.</li>
-<li><strong>Go To Shot</strong> — every capture stores its camera position, rotation and
-  lens in a sidecar; one press re-frames the live photo camera to exactly
-  where a saved shot was taken, ready to re-shoot with a different look.</li>
+<li><strong>Favorite / Delete</strong> — favorites sort to the front in FAVS mode and show
+  a yellow star badge at the tile's top-right (and in the viewer bar);
+  deleting removes the photo, its metadata and any exported render layers
+  that belong to it. Every delete is two-step: the first press turns the
+  button solid red with a white ring and the label <strong>DELETE? · 3s</strong>
+  (<strong>DELETE N? · 3s</strong> in multi-select); under the label a white countdown
+  bar over a dark track shrinks from the right as the window runs out, and
+  the second press executes. The viewer's DELETE arms the same way. There is
+  no way to lose photos to a single slip.
+  The FAVORITE / DELETE footer docks right under a short grid and pins to the
+  bottom of the panel when the page is full.</li>
+<li><strong>Fixed-tile grid</strong> — two equal 160 px columns, 12 photos per page; each
+  thumbnail keeps its true aspect ratio, letterboxed inside its tile, so
+  portrait, square and ultrawide shots all read correctly and nothing
+  stretches. A photo that cannot be decoded shows a red error glyph on its
+  tile and the gallery keeps working.</li>
+<li><strong>Sort</strong> — the <strong>‹ SORT  NEWEST ›</strong> stepper walks NEWEST, OLDEST and FAVS;
+  its ‹ end, a right-click or Shift+click steps backwards, like every other
+  stepper.</li>
 <li><strong>Share hook</strong> — <code>PhotoModeController.OnPhotoCaptured</code> provides the file
   path for platform share integrations; the package deliberately implements
   no platform's share sheet itself.</li>
 </ul>
 <p>Photos stay ordinary PNGs in the save folder. Metadata lives in a
-<code>&lt;photo&gt;.png.meta.json</code> sidecar (schema-versioned JSON); thumbnails are cached
+<code>&lt;photo&gt;.png.meta.json</code> sidecar (schema-versioned JSON, schema 3 since 1.2.1:
+capture time, preset label, supersample, favorite flag and the decor layout;
+the camera pose that 1.2.0 recorded is no longer written and is ignored when
+read); thumbnails are cached
 in memory behind an LRU bound, so a library of thousands of photos cannot
 exhaust memory.</p>
 <nav class="docs-pager" aria-label="Docs pages"><a class="prev" href="../../docs/stickers-and-frames/"><span class="dir">Previous</span>Stickers &amp; Frames</a><a class="next" href="../../docs/scrubbing/"><span class="dir">Next</span>Animation Scrubbing</a></nav>

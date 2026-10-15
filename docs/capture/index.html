@@ -51,7 +51,9 @@
 <p>Press <strong>P</strong> (keyboard), <strong>X / Square</strong> (gamepad) or the <strong>SNAP</strong> button, or call
 <code>PhotoModeController.CapturePhoto()</code> from script. The UI hides itself for the
 shot, the frame is rendered offscreen, encoded to PNG and saved to disk, and a
-thumbnail toast confirms it.</p>
+thumbnail toast confirms it. The toast shows the file name first and adds one
+line per caveat ("tiled captures are always opaque", "post off for
+transparent", "game UI not in tiled captures").</p>
 <h2 id="supersampling">Supersampling<a class="headerlink" href="#supersampling" title="Permanent link">¶</a></h2>
 <p>The <strong>Capture</strong> tab offers <strong>1× / 2× / 4×</strong> output resolution
 (<code>PhotoModeController.Supersample</code>, default from
@@ -89,9 +91,10 @@ synchronous fallback elsewhere.</p>
 </tbody>
 </table></div>
 <p><code>PhotoModeController.SaveDirectory</code> returns the resolved directory at runtime.
-The save-path row on the Capture tab is clickable and opens the folder; clicking
-the capture toast reveals the new file (Windows Explorer reveal; folder open on
-other platforms).</p>
+The save-path row on the Capture tab shows the trailing part of the path (the
+full path on hover) with an <strong>OPEN</strong> chip; the chip and the path itself open
+the folder, and clicking the capture toast reveals the new file (Windows
+Explorer reveal; folder open on other platforms).</p>
 <p><strong>File naming:</strong> <code>{ProductName}_{yyyy-MM-dd_HH-mm-ss}.png</code>, with the product name
 sanitized for the file system. Collisions get a counter suffix:
 <code>Game_2026-06-11_12-00-00_001.png</code>.</p>
@@ -103,7 +106,9 @@ useful for compositing screenshots over other art.</p>
 <p class="admonition-title">Warning</p>
 <ul>
 <li>Transparent frames render <strong>without post-processing</strong> (post effects destroy
-  alpha), so your image adjustments do not appear in transparent shots.</li>
+  alpha), so your image adjustments do not appear in transparent shots; the
+  toast adds "post off for transparent". Stickers and the frame are still
+  composited, with correct straight alpha.</li>
 <li><strong>Not available on HDRP</strong>: the toggle is hidden there and a transparent
   request is ignored at the backend boundary. URP and both Built-in backends
   support it. Details on <a href="../pipelines/">Pipelines</a>.</li>
@@ -127,7 +132,7 @@ useful for compositing screenshots over other art.</p>
 <tr>
 <td>Hide Game UI</td>
 <td>Capture tab</td>
-<td>Hides the canvases registered on the controller (<code>GameUiCanvases</code> list + <code>GameUiTag</code>). On by default when <code>AutoHideGameUi</code> is set.</td>
+<td>Hides the canvases registered on the controller (<code>GameUiCanvases</code> list + <code>GameUiTag</code>). On by default when <code>AutoHideGameUi</code> is set. Untick it to keep the HUD in the photo: Screen Space - Overlay canvases are rendered into 1x/2x/4x captures at their on-screen proportions (retargeted to the photo camera for the render only, then restored); tiled captures never include game UI and the toast says so. The capture waits one frame after the retarget, which HDRP needs (it skips a canvas on the frame its render mode changed).</td>
 </tr>
 <tr>
 <td>Hide Player</td>
@@ -139,9 +144,16 @@ useful for compositing screenshots over other art.</p>
 <td>Capture tab</td>
 <td>Removes <code>PhotoModeSettings.HiddenLayers</code> from the photo camera's culling mask.</td>
 </tr>
+<tr>
+<td>Hide 2D Layers</td>
+<td>Capture tab</td>
+<td>Toggles the renderers on the sorting layers named in <code>PhotoModeSettings.HiddenSortingLayerNames</code> (names match case-insensitively; a renderer also matches through its root Sorting Group).</td>
+</tr>
 </tbody>
 </table></div>
-<p>All of these are restored exactly on exit. Scripts can drive them through
+<p>All of these are restored exactly on exit. A row hides itself when it has
+nothing to act on (no registered game canvas, no player, an empty layer list,
+no matching sorting layer). Scripts can drive them through
 <code>PhotoModeController.Visibility</code>
 (<code>SetGameUiHidden</code> / <code>SetPlayerHidden</code> / <code>SetLayersHidden</code>).</p>
 <h2 id="reacting-to-captures">Reacting to captures<a class="headerlink" href="#reacting-to-captures" title="Permanent link">¶</a></h2>

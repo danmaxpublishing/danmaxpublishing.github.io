@@ -95,14 +95,22 @@ is left exactly as found.</p>
 </ol>
 <h2 id="try-the-demo">Try the demo<a class="headerlink" href="#try-the-demo" title="Permanent link">¶</a></h2>
 <ol>
-<li>Open <code>Assets/PhotoModePro/Demo/PhotoModeDemo.unity</code>: a forest clearing at
-   golden hour with a campfire, wandering animals and a playable adventurer (all
+<li>Open <code>Assets/PhotoModePro/Demo/PhotoModeExteriorDemo.unity</code>: a camp on a
+   cliff-edge clearing at dusk with a crackling campfire, a deer by the camp, a
+   fox and a second deer wandering the treeline, and a playable adventurer (all
    bundled third-party assets are CC0; see <code>Demo/ThirdParty/ATTRIBUTIONS.md</code>).</li>
 <li>Press Play. Move with <strong>WASD</strong> (or left stick), orbit with the mouse (or right
    stick), <strong>Shift</strong> to run, <strong>Space</strong> to jump.</li>
-<li>Press <strong>F</strong> to open photo mode. Fire, animals and audio freeze instantly. Try
-   the Warm preset against the sunset, or pull focus with depth of field.</li>
+<li>Press <strong>F</strong> to open photo mode. Fire, animals and audio freeze instantly. The
+   scene is lit flat on purpose: open the LIGHT tab, add a warm Key and a cool
+   Rim (or apply a rig preset) and watch the camp come alive, then pull focus
+   onto the fire with depth of field.</li>
 </ol>
+<p>Two more demo scenes sit next to it: an interior product set
+(<code>PhotoModeInteriorDemo.unity</code>) and a 2D/orthographic scene
+(<code>PhotoMode2DDemo.unity</code>) whose sprites are lit, so the LIGHT tab works there
+too. <strong>Build Demo Assets</strong> rebuilds the shared assets together with the exterior
+scene; the other two have their own <strong>Build Interior / 2D Demo Scene</strong> items.</p>
 <div class="admonition tip">
 <p class="admonition-title">Demo on HDRP or Built-in</p>
 <p>The demo generates its materials for your <strong>active</strong> pipeline. If you open the

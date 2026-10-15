@@ -51,6 +51,42 @@
 <p>The <strong>Effects</strong> tab exposes the full adjustment set. Every value lives in
 <code>PhotoModeController.Adjustments</code> (a <code>PhotoModeAdjustments</code> object) in natural,
 pipeline-agnostic units, and is sticky for the play session.</p>
+<h2 id="how-the-page-is-laid-out">How the page is laid out<a class="headerlink" href="#how-the-page-is-laid-out" title="Permanent link">¶</a></h2>
+<p>The rows sit under five uppercase section headers, in this order:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Header</th>
+<th>Rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TONE</td>
+<td>Exposure, Contrast, Saturation, Temperature</td>
+</tr>
+<tr>
+<td>LENS</td>
+<td>Vignette, Film Grain, Bloom, Chromatic Ab, Distortion, Tilt-Shift, Sharpen, Motion Blur</td>
+</tr>
+<tr>
+<td>DEPTH OF FIELD</td>
+<td>the Depth of Field toggle, then Focus Dist and Aperture while it is on</td>
+</tr>
+<tr>
+<td>COLOR</td>
+<td>Tint Hue, Tint Amount, Shadows / Midtones / Highlights (color balance)</td>
+</tr>
+<tr>
+<td>CURVES</td>
+<td>the MASTER / R / G / B selector, the curve graph and the three curve sliders, followed by the HSL qualifier</td>
+</tr>
+</tbody>
+</table></div>
+<p>A header hides together with its rows when the active pipeline supports none
+of them (the Built-in fallback, for example, has no DEPTH OF FIELD block), so
+the page never shows an empty section. Headers are not focusable: keyboard and
+gamepad navigation walks row to row in the order above.</p>
 <h2 id="the-sliders">The sliders<a class="headerlink" href="#the-sliders" title="Permanent link">¶</a></h2>
 <div class="table-scroll"><table>
 <thead>
@@ -66,7 +102,7 @@ pipeline-agnostic units, and is sticky for the play session.</p>
 <td>Exposure</td>
 <td><code>ExposureEv</code></td>
 <td>EV, −3 .. +3</td>
-<td>Relative exposure compensation; identical semantics on every pipeline (on HDRP it maps to post-exposure, so it never fights auto-exposure).</td>
+<td>Relative exposure compensation; identical semantics on every pipeline (on HDRP it maps to post-exposure, so it never fights auto-exposure). Hidden while the physical camera is on: the lens model owns exposure then.</td>
 </tr>
 <tr>
 <td>Contrast</td>
@@ -114,10 +150,23 @@ pipeline-agnostic units, and is sticky for the play session.</p>
 <td>Aperture</td>
 <td><code>Aperture</code></td>
 <td>f-number, f/0.7 .. f/16 (slider)</td>
-<td>See below.</td>
+<td>See below. One value with the Camera tab's F-Stop while the physical camera is on: either slider moves the other.</td>
 </tr>
 </tbody>
 </table></div>
+<h2 id="reading-the-sliders">Reading the sliders<a class="headerlink" href="#reading-the-sliders" title="Permanent link">¶</a></h2>
+<p>Every slider draws its full-width track in a muted dark tone (the theme's
+<code>SliderTrackColor</code>), so the range of a row is visible even when nothing is
+filled. Sliders whose range is symmetric about zero (Exposure, Contrast,
+Saturation, Temperature, Distortion, the Shadows / Midtones / Highlights rows,
+the HSL shift rows, and Roll on the Camera tab) fill <strong>outward from a centre
+tick</strong> on that track: at neutral they show no fill at all and the tick stays
+visible, a positive value fills to the right of the tick and a negative one
+to the left. One-sided sliders (Vignette, Grain, Bloom, Focus Dist) fill from
+the left end of the track. Cycle controls such as the sensor
+on the Camera tab or the LUT filter on Presets are <strong>‹ LABEL  VALUE ›</strong>
+steppers: the › end, Enter or A steps forward, the ‹ end, a right-click or
+Shift+click steps back.</p>
 <h2 id="the-aperture-slider">The aperture slider<a class="headerlink" href="#the-aperture-slider" title="Permanent link">¶</a></h2>
 <p>The aperture slider spans <strong>f/0.7 – f/16</strong> with a perceptual log-stop mapping:
 each step of slider travel multiplies the f-number by a constant ratio, so a
@@ -229,17 +278,22 @@ Built-in fallback intact.</p>
 </tr>
 </tbody>
 </table></div>
-<p><strong>RGB curves</strong> — a gamepad-native curve editor: pick the channel (Master, Red,
-Green, Blue) and shape it with three control points at the 25/50/75% inputs.
-The same curves bake into the <code>.cube</code> export.</p>
+<p><strong>RGB curves</strong> — a live curve graph under a MASTER / R / G / B selector: drag
+the three control points (25/50/75% inputs) on the graph with the pointer, or
+use the Shadows / Midtones / Highlights sliders below it with keyboard and
+gamepad. The graph shows all four curves with the selected one bold. The same
+curves bake into the <code>.cube</code> export.</p>
 <p><strong>HSL qualifier</strong> — a true secondary: select a hue range (center + width), then
 shift its hue, saturation and lightness without touching the rest of the
-frame. Turn the one red jacket teal; leave the world alone.</p>
+frame. Eight range swatches (Red, Orange, Yellow, Green, Aqua, Blue, Purple,
+Magenta) set center and width in one click; Select Hue and Shift Hue sit on
+hue-gradient tracks and Select Hue shows the chosen range as a band. Turn the
+one red jacket teal; leave the world alone.</p>
 <p>Controls a pipeline cannot express hide themselves with the reason documented
 in the per-pipeline notes — nothing silently no-ops.</p>
 <nav class="docs-pager" aria-label="Docs pages"><a class="prev" href="../../docs/relighting/"><span class="dir">Previous</span>Runtime Relighting</a><a class="next" href="../../docs/presets/"><span class="dir">Next</span>Presets</a></nav>
   </main>
-  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#the-sliders">The sliders</a></li><li class="h2"><a href="#the-aperture-slider">The aperture slider</a></li><li class="h2"><a href="#per-pipeline-availability">Per-pipeline availability</a></li><li class="h2"><a href="#scripting-adjustments">Scripting adjustments</a></li><li class="h2"><a href="#the-extended-grade-stack-11">The extended grade stack (1.1)</a></li></ul></aside>
+  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#how-the-page-is-laid-out">How the page is laid out</a></li><li class="h2"><a href="#the-sliders">The sliders</a></li><li class="h2"><a href="#reading-the-sliders">Reading the sliders</a></li><li class="h2"><a href="#the-aperture-slider">The aperture slider</a></li><li class="h2"><a href="#per-pipeline-availability">Per-pipeline availability</a></li><li class="h2"><a href="#scripting-adjustments">Scripting adjustments</a></li><li class="h2"><a href="#the-extended-grade-stack-11">The extended grade stack (1.1)</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="wrap">

@@ -224,6 +224,16 @@ filters take the same path and are likewise available on all four backends.</p>
   edit. The <em>Transparent BG</em> toggle hides automatically.</li>
 <li>The demo's panoramic skybox material has no effect on HDRP (HDRP uses volume
   skies); after a rebuild for HDRP the demo uses HDRP's default sky.</li>
+<li><strong>One directional shadow caster.</strong> HDRP allows a single shadow-casting
+  directional light. A rig Sun with shadows takes that slot for the session
+  (<code>LightingCapabilities.SingleDirectionalShadowCaster</code>): the scene sun's
+  shadows are parked while the rig sun casts and restored exactly on exit, so
+  the "Cascade Shadow atlasing has failed" error never appears.</li>
+<li><strong>HUD-in-photo needs a lead frame.</strong> HDRP skips a canvas on the frame its
+  render mode changed, so a capture that keeps the game HUD waits one frame
+  after retargeting the canvases (every pipeline does; only HDRP needs it).
+  Captures that carry alpha black out alpha-0 pixels before decor
+  compositing, so HDRP's sky color never bleeds into a translucent sticker.</li>
 </ul>
 <h2 id="built-in-with-post-processing-stack-v2">Built-in with Post Processing Stack v2<a class="headerlink" href="#built-in-with-post-processing-stack-v2" title="Permanent link">¶</a></h2>
 <ul>

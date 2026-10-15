@@ -61,6 +61,75 @@ you must do. The full change list lives in the <a href="../changelog/">Changelog
    <strong>Tools &gt; Photo Mode Pro &gt; Build Demo Assets</strong>.</li>
 </ol>
 </div>
+<h2 id="to-121">To 1.2.1<a class="headerlink" href="#to-121" title="Permanent link">¶</a></h2>
+<p>1.2.1 is a fix release after the 1.2.0 manual QA pass. Most projects need no
+action; these things changed shape:</p>
+<h3 id="go-to-shot-is-gone-sidecar-schema-3">GO TO SHOT is gone (sidecar schema 3)<a class="headerlink" href="#go-to-shot-is-gone-sidecar-schema-3" title="Permanent link">¶</a></h3>
+<p>The gallery no longer re-frames the camera from a saved photo, and the
+<code>.meta.json</code> sidecar no longer stores the camera pose, lens, orthographic size
+or scene name. Sidecars are written at schema 3; schema 1 and 2 files still
+load (the pose fields are ignored and dropped on re-save).
+<code>PhotoModeController.ReframeFromMetadata</code> and
+<code>FreeCameraController.SetOrthographicSize</code> were removed; a script that called
+either must change (<code>PhotoCamera.Teleport</code> remains for scripted framing).</p>
+<h3 id="decor-is-no-longer-saved-to-disk">Decor is no longer saved to disk<a class="headerlink" href="#decor-is-no-longer-saved-to-disk" title="Permanent link">¶</a></h3>
+<p><code>decor.json</code> is gone: the sticker and frame layout lives in memory for the
+play session (it survives leaving and re-entering photo mode and resets when
+the game restarts). A stray <code>decor.json</code> beside your photos can be deleted;
+nothing reads it. Photos still record their decor in the sidecar and looks
+still carry it. The gamepad place mode is replaced by direct editing of the
+selected sticker, and the duplicate hotkey is Shift+D (was Ctrl+D).</p>
+<h3 id="light-presets-are-camera-relative-and-orbit-the-frame-centre">Light presets are camera-relative and orbit the frame centre<a class="headerlink" href="#light-presets-are-camera-relative-and-orbit-the-frame-centre" title="Permanent link">¶</a></h3>
+<p><code>PhotoModeLightPreset</code> gained <code>ViewRelative</code> (default on): preset azimuths are
+measured from the camera's view direction, so a key light lands ahead-left of
+the subject whichever way you look. Custom preset assets keep their numbers
+but are now read view-relative; untick <code>ViewRelative</code> on them to keep world
+azimuths. The rig's focus point is the subject under the frame centre
+(<code>PhotoModeController.LightFocusPoint</code>, frozen while the rig holds lights),
+not the camera's activation position, and presets fit their distance so every
+light lands in frame; the shipped presets were re-tuned for Scene Lights 0,
+so a custom preset copied from a 1.2.0 asset may read dim at the new base.
+Rig presets also set Scene Lights to 0 when applied. Lights with Follow Camera
+are posed in the camera frame and carry an <code>AnchorFocusDistance</code> (default
+3 m) in <code>.look.json</code>; looks saved before 1.2.1 with anchored lights may place
+those lights a little differently.</p>
+<h3 id="unity-20213-demo-colliders">Unity 2021.3: demo colliders<a class="headerlink" href="#unity-20213-demo-colliders" title="Permanent link">¶</a></h3>
+<p>Unity 6 writes <code>BoxCollider</code> blocks at <code>serializedVersion: 3</code>, which Unity
+2021.3 reads as 2 m cubes (a 13 m tent collider, a camera boom clamped to
+0.8 m). The shipped demo scenes are now saved with version-2 blocks
+(<code>DemoBuildPipeline.SaveSceneForUnity2021</code>, asserted by
+<code>DemoSceneCompatibilityTests</code>), so a 2021.3 project opens them at their
+authored size. If you edited and re-saved a demo scene from Unity 6 yourself
+and ship it to 2021.3, run <strong>Build Demo Assets</strong> (or the scene's builder)
+again rather than saving by hand.</p>
+<h3 id="hdrp-one-directional-shadow">HDRP: one directional shadow<a class="headerlink" href="#hdrp-one-directional-shadow" title="Permanent link">¶</a></h3>
+<p>A rig Sun with shadows takes HDRP's single directional-shadow slot for the
+session; the scene sun's shadows are parked and restored on exit. Nothing to
+do, but a script that counted on the scene sun casting while a rig sun exists
+should expect the hand-over.</p>
+<h3 id="new-settings-new-defaults">New settings, new defaults<a class="headerlink" href="#new-settings-new-defaults" title="Permanent link">¶</a></h3>
+<p><code>PhotoModeSettings.MaxRigLights</code> (default 6), <code>MaxStickerScale</code> (default 1.0,
+half the previous maximum: oversized stickers in old looks are clamped) and
+<code>AdaptiveInputHints</code> (default on). Existing settings assets pick up the
+defaults.</p>
+<h3 id="demo-scene-list">Demo scene list<a class="headerlink" href="#demo-scene-list" title="Permanent link">¶</a></h3>
+<p>The forest scene (<code>PhotoModeDemo.unity</code>) is removed; the exterior camp is the
+default demo and now hosts the campfire and critters. If your build scene list
+referenced <code>PhotoModeDemo.unity</code>, point it at <code>PhotoModeExteriorDemo.unity</code>. If
+you keep a customized UI prefab, regenerate it with <strong>Build Demo Assets</strong>:
+several serialized fields were added or removed (curve graph, HSL swatches,
+hint bar, gallery badges).</p>
+<h3 id="custom-themes-and-prefabs-slider-tracks-countdown-bars-section-headers">Custom themes and prefabs: slider tracks, countdown bars, section headers<a class="headerlink" href="#custom-themes-and-prefabs-slider-tracks-countdown-bars-section-headers" title="Permanent link">¶</a></h3>
+<p><code>PhotoModeUITheme</code> gained <code>SliderTrackColor</code>, the muted dark colour every
+slider now draws across its full width behind the fill. A custom theme asset
+picks up the default; set it yourself if your tracks should match a different
+panel tone. Armed two-step confirms draw their countdown as an <code>ArmTrack</code>
+(dark, full width) with a left-anchored <code>ArmFill</code> child that empties over the
+window, and the Effects page groups its rows under TONE / LENS / DEPTH OF
+FIELD / COLOR / CURVES headers. A custom UI prefab built before 1.2.1 keeps
+working without a rebuild: a confirm button whose <code>ArmFill</code> is a direct child
+(no <code>ArmTrack</code>) still drains, and a page with no section headers is laid out
+as before.</p>
 <h2 id="to-120">To 1.2.0<a class="headerlink" href="#to-120" title="Permanent link">¶</a></h2>
 <p>1.2.0 adds the Decorate tab (stickers &amp; frames). Upgrading is additive — no
 action is required — but three schema versions moved:</p>
@@ -72,12 +141,13 @@ working unchanged</strong>: they carry no decor data, and applying one leaves yo
 current decoration exactly as it is.</p>
 <h3 id="photo-sidecars-record-decoration-schema-2">Photo sidecars record decoration (schema 2)<a class="headerlink" href="#photo-sidecars-record-decoration-schema-2" title="Permanent link">¶</a></h3>
 <p>New captures write the decor layout into the <code>.meta.json</code> sidecar so
-Go To Shot restores it. Older sidecars load fine (no decor to restore); a
+Go To Shot restored it (Go To Shot itself was removed in 1.2.1, see above).
+Older sidecars load fine (no decor to restore); a
 pre-1.2.0 build refuses to <em>rewrite</em> a 1.2.0 sidecar (favorite toggles) —
 by design, so it can never silently strip the decor data.</p>
 <h3 id="one-new-file-beside-your-photos">One new file beside your photos<a class="headerlink" href="#one-new-file-beside-your-photos" title="Permanent link">¶</a></h3>
-<p>The session's decor layout persists as <code>decor.json</code> in the photo save
-directory. Deleting it simply resets the decoration to empty.</p>
+<p>The session's decor layout persisted as <code>decor.json</code> in the photo save
+directory (1.2.1 removed this file again; see above).</p>
 <p>The Decorate tab appears automatically in the rebuilt demo UI; if you
 maintain a customized UI prefab, rebuild it with your builder or run
 <em>Tools ▸ Photo Mode Pro ▸ Build Demo Assets</em>. Projects that assign no
@@ -194,7 +264,7 @@ it. If anything misbehaves afterwards, start with
 <a href="../troubleshooting/">Troubleshooting</a>.</p>
 <nav class="docs-pager" aria-label="Docs pages"><a class="prev" href="../../docs/changelog/"><span class="dir">Previous</span>Changelog</a><a class="next" href="../../docs/blog/"><span class="dir">Next</span>Blog</a></nav>
   </main>
-  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#to-120">To 1.2.0</a></li><li class="h3"><a href="#looks-now-carry-decoration-schema-2">Looks now carry decoration (schema 2)</a></li><li class="h3"><a href="#photo-sidecars-record-decoration-schema-2">Photo sidecars record decoration (schema 2)</a></li><li class="h3"><a href="#one-new-file-beside-your-photos">One new file beside your photos</a></li><li class="h2"><a href="#to-11x">To 1.1.x</a></li><li class="h3"><a href="#scene-dim-also-dims-ambient-light-and-backgrounds">Scene Dim also dims ambient light and backgrounds</a></li><li class="h3"><a href="#webgl-captures-save-to-the-gallery-instead-of-downloading">WebGL captures save to the Gallery instead of downloading</a></li><li class="h2"><a href="#to-100">To 1.0.0</a></li><li class="h3"><a href="#aperture-range-and-mapping">Aperture range and mapping</a></li><li class="h3"><a href="#ui-layout-hint-chips-and-toolbar">UI layout: hint chips and toolbar</a></li><li class="h3"><a href="#new-editor-menus">New editor menus</a></li><li class="h2"><a href="#to-090">To 0.9.0</a></li><li class="h3"><a href="#pauseaudio-replaced-by-audiopausemode">pauseAudio replaced by AudioPauseMode</a></li><li class="h3"><a href="#none-preset-button-removed">NONE preset button removed</a></li><li class="h3"><a href="#minimum-unity-version-drops-to-20213">Minimum Unity version drops to 2021.3</a></li><li class="h2"><a href="#to-080">To 0.8.0</a></li><li class="h3"><a href="#breaking-iphotomodeeffectsbackend-custom-backend-implementors-only">Breaking: IPhotoModeEffectsBackend (custom backend implementors only)</a></li><li class="h2"><a href="#coming-from-06x-or-07x">Coming from 0.6.x or 0.7.x</a></li></ul></aside>
+  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#to-121">To 1.2.1</a></li><li class="h3"><a href="#go-to-shot-is-gone-sidecar-schema-3">GO TO SHOT is gone (sidecar schema 3)</a></li><li class="h3"><a href="#decor-is-no-longer-saved-to-disk">Decor is no longer saved to disk</a></li><li class="h3"><a href="#light-presets-are-camera-relative-and-orbit-the-frame-centre">Light presets are camera-relative and orbit the frame centre</a></li><li class="h3"><a href="#unity-20213-demo-colliders">Unity 2021.3: demo colliders</a></li><li class="h3"><a href="#hdrp-one-directional-shadow">HDRP: one directional shadow</a></li><li class="h3"><a href="#new-settings-new-defaults">New settings, new defaults</a></li><li class="h3"><a href="#demo-scene-list">Demo scene list</a></li><li class="h3"><a href="#custom-themes-and-prefabs-slider-tracks-countdown-bars-section-headers">Custom themes and prefabs: slider tracks, countdown bars, section headers</a></li><li class="h2"><a href="#to-120">To 1.2.0</a></li><li class="h3"><a href="#looks-now-carry-decoration-schema-2">Looks now carry decoration (schema 2)</a></li><li class="h3"><a href="#photo-sidecars-record-decoration-schema-2">Photo sidecars record decoration (schema 2)</a></li><li class="h3"><a href="#one-new-file-beside-your-photos">One new file beside your photos</a></li><li class="h2"><a href="#to-11x">To 1.1.x</a></li><li class="h3"><a href="#scene-dim-also-dims-ambient-light-and-backgrounds">Scene Dim also dims ambient light and backgrounds</a></li><li class="h3"><a href="#webgl-captures-save-to-the-gallery-instead-of-downloading">WebGL captures save to the Gallery instead of downloading</a></li><li class="h2"><a href="#to-100">To 1.0.0</a></li><li class="h3"><a href="#aperture-range-and-mapping">Aperture range and mapping</a></li><li class="h3"><a href="#ui-layout-hint-chips-and-toolbar">UI layout: hint chips and toolbar</a></li><li class="h3"><a href="#new-editor-menus">New editor menus</a></li><li class="h2"><a href="#to-090">To 0.9.0</a></li><li class="h3"><a href="#pauseaudio-replaced-by-audiopausemode">pauseAudio replaced by AudioPauseMode</a></li><li class="h3"><a href="#none-preset-button-removed">NONE preset button removed</a></li><li class="h3"><a href="#minimum-unity-version-drops-to-20213">Minimum Unity version drops to 2021.3</a></li><li class="h2"><a href="#to-080">To 0.8.0</a></li><li class="h3"><a href="#breaking-iphotomodeeffectsbackend-custom-backend-implementors-only">Breaking: IPhotoModeEffectsBackend (custom backend implementors only)</a></li><li class="h2"><a href="#coming-from-06x-or-07x">Coming from 0.6.x or 0.7.x</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="wrap">

@@ -50,8 +50,242 @@
 
 <p>All notable changes to Photo Mode Pro are documented here. The format follows
 <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>.</p>
-<h2 id="120-2026-09-11">[1.2.0] - 2026-09-11<a class="headerlink" href="#120-2026-09-11" title="Permanent link">¶</a></h2>
+<h2 id="121-2026-10-15">[1.2.1] - 2026-10-15<a class="headerlink" href="#121-2026-10-15" title="Permanent link">¶</a></h2>
+<p>Post-QA fix release: every failed or annotated case of the 1.2.0 manual rail
+run plus the additional requests, folded into one pass. The exterior camp is
+now the default demo scene.</p>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">¶</a></h3>
+<ul>
+<li>Adaptive input hints (<code>PhotoModeSettings.AdaptiveInputHints</code>, on by
+  default): the hint chips draw icon glyphs for the device used last
+  (keyboard keys, or Xbox / PlayStation / Switch buttons detected from the
+  gamepad); off gives fixed keyboard text chips. Glyph art is Kenney's CC0
+  Input Prompts pack under <code>Content/InputGlyphs/</code>. With a sticker selected on
+  DECORATE the bar shows the sticker-editing chips.</li>
+<li>Right-click (or Shift+click) steps every cycle button backwards: guides,
+  scrub target, light type, LUT filter, look, sticker category, gallery sort.</li>
+<li>Light page: new lights are placed relative to the current camera
+  (ahead-left of the subject and inside the frame; ahead of the camera with
+  Follow Camera ticked when the subject is out of view), so a new light is
+  visible at full Scene Lights. Light-kind glyphs on the + chips, the TYPE
+  readout, the gizmos and each rig preset button (one per contained light,
+  tinted); the Hue track shows the hue sweep and the Color Sat track ramps
+  from grey to the hue; X/Y/Z values scrub by horizontal drag (Shift = fine);
+  the mouse wheel over a gizmo pushes or pulls the light.</li>
+<li>Light page: rig presets ask REPLACE N LIGHTS WITH <NAME>? (two-step,
+  timed, a full-width strip under the tiles) when the rig is not empty, with
+  a permanent "Presets replace all lights" caption; each preset tile carries
+  a caption of what it contains, joined with middle dots and inset 6 px from
+  the tile sides ("Key · Fill · Rim").</li>
+<li>Light page: a DIM TO 0 chip beside the Scene Lights hint drops the scene
+  lights in one click (it hides while the slider already sits at 0).</li>
+<li>Capture page: the save-path row shows the trailing part of the path, the
+  full path on hover, and an OPEN chip.</li>
+<li>Demo: <code>DemoBuildPipeline.SaveSceneForUnity2021</code> rewrites every BoxCollider
+  block to <code>serializedVersion: 2</code> after each demo scene save, so Unity 2021.3
+  reads the colliders at their authored size; <code>DemoSceneCompatibilityTests</code>
+  (EditMode) asserts it on every shipped demo scene.</li>
+<li>Tests: <code>LightPresetPlacementProbeTests</code> (every rig preset lands in frame
+  and reads on the subject, with a probe image per preset).</li>
+<li><code>PhotoModeSettings.MaxRigLights</code> (Lighting, 1-16, default 6): the Light
+  page shows MAXIMUM N LIGHTS when an add is refused and dims the + chips at
+  the cap.</li>
+<li><code>PhotoModeSettings.MaxStickerScale</code> (Decorate, 0.02-2, default 1.0 = half
+  the previous maximum) clamps every scaling path and every loaded layout.</li>
+<li>Effects: the CURVES cycle button is replaced by a MASTER / R / G / B
+  selector over a live curve graph with three draggable control points; the
+  Shadows / Midtones / Highlights sliders below stay for keyboard and gamepad.</li>
+<li>Effects: the HSL qualifier gets eight Lightroom-style range swatches (Red,
+  Orange, Yellow, Green, Aqua, Blue, Purple, Magenta) above Select Hue /
+  Select Range; Select Hue and Shift Hue run on hue-gradient tracks and
+  Select Hue shows the selected range as a band.</li>
+<li>Capture: with Hide Game UI off, the game HUD (Screen Space - Overlay
+  canvases) is rendered into 1x/2x/4x photos at its on-screen proportions and
+  restored afterwards; tiled captures exclude it and the toast says so.</li>
+<li>Gallery: favorited photos show a yellow star badge at the tile's top-right
+  and in the viewer bar; broken (undecodable) photos show a red error glyph
+  on their gray tile.</li>
+<li>Demo: the exterior's three small crates and barrel are rigidbodies
+  (sleeping at rest) so the scrubber's physics freeze is exercised; the 2D
+  demo's sprites are lit quads on the pipeline Lit shader with a soft front
+  sun and flat ambient, so the LIGHT tab (Scene Lights, Key, Sun) affects
+  them.</li>
+<li>Tests: an automated soak (<code>PhotoModeSoakTests</code>; the short variant runs in
+  the normal PlayMode suite, the <code>[Explicit]</code> 30-minute variant for release)
+  replaces the manual 30-minute soak case.</li>
+</ul>
+<h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">¶</a></h3>
+<ul>
+<li>Decorate: gamepad place mode is gone; a selected sticker is edited
+  directly. Left stick / WASD moves, right stick scales (up/down) and spins
+  (left/right), LB/RB (Q/E) rotate in 15 degree steps, Y duplicates, B / Esc
+  deselects. The camera and category cycling pause only while a sticker is
+  selected (holding RMB hands the camera back to mouse users). The selection
+  header offers a SELECT A STICKER cycler whenever stickers exist and none is
+  selected.</li>
+<li>Decorate: the duplicate hotkey is Shift+D (was Ctrl+D).</li>
+<li>Decorate: the decor layout is kept in memory for the play session only. It
+  survives leaving and re-entering photo mode and resets when the game
+  restarts; photo sidecars still record it and looks still carry it.</li>
+<li>Camera / Effects: F-Stop and Aperture are one value. Either slider moves
+  the other (F-Stop snaps to stops, Aperture is continuous, readouts agree),
+  and presets or looks applied with Physical Camera on set the f-stop.</li>
+<li>Camera: Lock Exposure holds brightness across the full F-Stop / Shutter /
+  ISO ranges; a leg that reaches its range end moves only the EV readout. The
+  EFFECTS Exposure row hides while Physical Camera is on (the lens model owns
+  exposure then).</li>
+<li>Light page: Scene Lights moved to the top of the page with a hint line; rig
+  presets set Scene Lights to 0 and were re-tuned for it; preset azimuths are
+  camera-relative (<code>PhotoModeLightPreset.ViewRelative</code>); kind defaults
+  re-tuned (key 5 / fill 2 / rim 6 / practical 3 / sun 1.5).</li>
+<li>Light page: rig lights orbit the subject at the frame centre (a physics
+  probe along the centre ray that ignores the first 0.5 m), never the
+  camera's activation position. The focus point is re-resolved every frame
+  while the rig is empty and frozen while it holds lights
+  (<code>PhotoModeController.LightFocusPoint</code>). Presets fit their lights into view
+  and were re-tuned once more for Scene Lights 0 (Three-Point key 14 / fill
+  4.5 / rim 12; Rembrandt key 14 / fill 3.5; Rim Only rim 14 + kicker 10;
+  Golden Hour sun 2.8 + fill 2; Moonlight moon 0.5 + rim 8; Practical Warm
+  practical 6 + fill 2.5); a fitted orbit that cannot land in frame falls
+  back to the camera-anchored placement.</li>
+<li>UI (ux-appeal-test loop, ten iterations): every destructive control shares
+  one treatment, a dark-red outline with the trash glyph at rest and, when
+  armed, solid red with a white ring, a bold label that keeps the verb plus
+  the countdown and a 6 px bar ("DELETE? · 3s", "DELETE N? · 3s", "CONFIRM
+  CLEAR · 3s", "REPLACE N LIGHTS WITH <NAME>? · 3s"); CLEAR ALL LIGHTS sits
+  compact at the right of a footer zone. Every cycle button is a
+  "‹ LABEL  VALUE ›" stepper (the ‹ end, right-click or Shift+click steps
+  back). Zero-centred sliders fill from a centre tick and show no fill at
+  neutral. One secondary-button signature (bordered slab; segmented groups in
+  a framed track). Uppercase 14 pt section headers everywhere, with 13 pt
+  captions, row labels and readouts. Scroll edges show "more above / below"
+  chevron cues instead of a fade band. X/Y/Z value plates show their drag
+  glyph on hover only. The light page's selected-light card is opaque with a
+  divider and shadow line.</li>
+<li>Effects page: the rows are grouped under section headers TONE (Exposure,
+  Contrast, Saturation, Temperature), LENS (Vignette, Film Grain, Bloom,
+  Chromatic Ab, Distortion, Tilt-Shift, Sharpen, Motion Blur), DEPTH OF
+  FIELD (the toggle with Focus Dist and Aperture, now after Motion Blur),
+  COLOR (Tint Hue / Amount, Shadows / Midtones / Highlights balance), then
+  CURVES. A header hides with its rows when the pipeline has none of them;
+  keyboard order is unchanged.</li>
+<li>Sliders: every slider draws its full-width track in the new theme colour
+  <code>PhotoModeUITheme.SliderTrackColor</code>; zero-centred sliders keep their
+  centre tick visible at the neutral value.</li>
+<li>Armed two-step confirms (gallery DELETE, viewer DELETE, the rig REPLACE
+  strip, CLEAR ALL LIGHTS, decor CLEAR, look DELETE) show a draining
+  countdown bar: a dark full-width track with a left-anchored white fill that
+  empties over the confirm window (objects <code>ArmTrack</code> / <code>ArmFill</code>).</li>
+<li>Presets page: BUILT-IN LOOKS is a 2-column tile grid with a muted
+  CLEAN / NOIR readout in its header; APPLY and DELETE are disabled with a
+  "No saved look selected" caption until a look is chosen.</li>
+<li>Light page: Follow Camera keeps the light rigidly attached to the camera
+  (position and orientation); toggling it never moves the light. Anchored
+  lights carry an <code>AnchorFocusDistance</code> (default 3 m) in <code>.look.json</code>.</li>
+<li>Presets: the IMPORT LUTS button is gone. The LUTs folder is scanned
+  automatically when photo mode opens (cached by file time; a toast reports
+  newly loaded LUTs); EXPORT .CUBE remains.</li>
+<li>Presets: a new look takes the lowest free number (deleting Look 2 frees
+  "Look 2"), checked against both loaded looks and files on disk.</li>
+<li>Capture: transparent captures composite stickers and the frame with correct
+  straight alpha; post-processing stays off for transparent shots and the
+  toast says so ("post off for transparent").</li>
+<li>Capture: the toast is multi-line: file name first, then one line per caveat
+  ("tiled captures are always opaque", "post off for transparent", "game UI
+  not in tiled captures").</li>
+<li>Capture page: SIZE (1x/2x/4x) and TILED SNAP (SNAP 8K / 16K / 32K accent
+  shutter buttons with a caption) are separate groups, so the tiled buttons
+  read as snap actions.</li>
+<li>Capture: Hide 2D Layers matches sorting-layer names case-insensitively,
+  through root Sorting Groups, and re-scans when switched on; the Hide Game
+  UI / Hide Player / Hide Layers / Hide 2D Layers rows hide themselves when
+  they have nothing to act on.</li>
+<li>Gallery: fixed-size grid tiles (two equal 160 px columns, 12 per page,
+  left-aligned); thumbnails letterbox inside their tile instead of rows
+  growing to the tallest image. The FAVORITE / DELETE footer docks under a
+  short grid and pins to the bottom when the page is full; the PHOTOS (N)
+  header no longer truncates. Two-step DELETE labels keep the verb and the
+  countdown ("DELETE? · 3s", "DELETE N? · 3s" in multi-select).</li>
+<li>Decorate: a sticker that sits behind the side panel dims itself (0.70,
+  0.35 while the pointer is over the panel or a panel control has focus) and
+  the panel stays opaque; the header reads SELECTED STICKER with a
+  "‹ STICKER i/N ›" pager, or a FRAME heading with the frame's name and a
+  "‹ FRAME k/M ›" pager that steps through the frames.</li>
+<li>UI: the photo-mode UI drives its own keyboard / gamepad navigation (arrow
+  keys and D-pad only; the sticks never move UI focus). A clicked row control
+  becomes the keyboard selection without a focus ring and arrows continue
+  from it. The portrait bottom-sheet layout applies whenever height exceeds
+  width, on every platform.</li>
+<li>2D: the Zoom slider runs left = zoomed out, right = zoomed in; right-mouse
+  drag (and the right stick) pans the orthographic camera.</li>
+<li>Demo: the forest scene (<code>PhotoModeDemo.unity</code>) is removed. Its lit campfire
+  (flicker light, fire and smoke particles, crackle audio), patrolling fox and
+  deer, fireflies and dust motes now live in the exterior camp, which is the
+  default demo. Build Demo Assets builds the shared assets and the exterior
+  scene; the build scene list and the dev capture tooling are retargeted.</li>
+</ul>
+<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">¶</a></h3>
+<ul>
+<li>Phantom UI navigation after mouse slider drags, and held A/D driving the
+  FOV slider when photo mode opened.</li>
+<li>Other controls no longer highlight or chirp while a slider (or a sticker)
+  is being dragged.</li>
+<li>A failure anywhere while opening photo mode rolls everything back and the
+  next toggle press retries (the "F sometimes does nothing" report).</li>
+<li>Keyboard focus lands above the panel's bottom fade; Down/Up never jumps to
+  the toolbar from an off-screen row; clicking a frame no longer scrolls the
+  Decorate page.</li>
+<li>The portrait bottom sheet clears the toolbar at every resolution
+  (720x1280, 1080x1920 and 1440x2960 verified by test).</li>
+<li>A gamepad unplugged and re-plugged mid-session is read again immediately.</li>
+<li>The horizon level line matches the picture exactly while rolling.</li>
+<li>Light gizmos no longer jump on grab.</li>
+<li>Decorate: sticker and frame tiles get the standard hover scale, accent ring
+  and sounds; tint swatch clicks no longer fade the panel; the dim on a
+  sticker behind the panel clears when it is deleted or moved, never leaks
+  onto other tabs and no longer sticks after a resize; selection handles hide
+  with the UI (H) and return with it.</li>
+<li>Tiled capture toast: the "tiled captures are always opaque" note was
+  ellipsized away.</li>
+<li>Unscaled pause: the demo campfire flicker and critter patrol keep running
+  (the flicker cooperates with the Scene Lights dim); the shutter flash and
+  sound fire on the press, before processing.</li>
+<li>HDRP: a rig SUN takes HDRP's single directional-shadow slot (the scene
+  sun's shadows are parked for the session and restored on exit) instead of
+  logging "Cascade Shadow atlasing has failed" every frame.</li>
+<li>HDRP: HUD-in-photo captures render after one lead frame (HDRP skips a
+  canvas on the frame its render mode changed), so the HUD is in the 1x photo
+  there too; captures with an alpha channel black out alpha-0 pixels before
+  decor compositing, so sky color under alpha 0 no longer bleeds into
+  translucent stickers.</li>
+<li>Unity 2021.3 read the demo scenes' BoxColliders (serializedVersion 3) as
+  2 m cubes: the tent collider was 13 m across, the camera boom clamped to
+  0.8 m and sprint crawled. The demo scenes are now saved Unity-2021-readable
+  (see Added).</li>
+<li>Light placement: the subject probe ignores the first 0.5 m in front of the
+  lens, so a light is never fitted to the camera's own near geometry.</li>
+<li>Gallery: the grid measured its own rect for its cell size, so tiles could
+  come out the wrong size on the first layout.</li>
+</ul>
+<h3 id="removed">Removed<a class="headerlink" href="#removed" title="Permanent link">¶</a></h3>
+<ul>
+<li>Gallery GO TO SHOT: the button, <code>PhotoModeController.ReframeFromMetadata</code>
+  and <code>FreeCameraController.SetOrthographicSize</code> (<code>Teleport</code> stays).
+  Re-framing the camera from a saved photo does not fit most shipped games.
+  The per-photo sidecar no longer records the camera pose, lens, orthographic
+  size or scene name (<code>PhotoMetadata</code> schema 3; older sidecars still load,
+  the pose fields are ignored and dropped on re-save).</li>
+<li><code>decor.json</code> and its WebGL flush (<code>PhotoModeDecorSession</code> does no file IO;
+  <code>SaveIfDirty</code> is gone). The layout lives in memory for the play session.</li>
+<li>The gamepad PLACE MODE row, the DONE PLACING pill and the place-mode hint
+  chips.</li>
+<li>The IMPORT LUTS button (replaced by the automatic folder scan).</li>
+<li>The forest demo scene and its builder (<code>DemoForestSceneBuilder</code>), its
+  generated ground, skybox and sprite materials and the Forest media shot
+  lists.</li>
+</ul>
+<h2 id="120-2026-09-11">[1.2.0] - 2026-09-11<a class="headerlink" href="#120-2026-09-11" title="Permanent link">¶</a></h2>
+<h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">¶</a></h3>
 <ul>
 <li>Decorate: a new seventh category page between PRESETS and CAPTURE for
   placing stickers and photo frames on the shot before capture. Ships with
@@ -84,7 +318,7 @@
   placed sticker sits behind it.</li>
 </ul>
 <h2 id="118-2026-08-30">[1.1.8] - 2026-08-30<a class="headerlink" href="#118-2026-08-30" title="Permanent link">¶</a></h2>
-<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">¶</a></h3>
+<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">¶</a></h3>
 <ul>
 <li>Capture integrity: quitting mid-save can no longer leave a truncated photo
   (writes go to a temp name and rename on completion, with a drain on quit),
@@ -136,7 +370,7 @@
   behavior as shipped.</li>
 </ul>
 <h2 id="117-2026-08-28">[1.1.7] - 2026-08-28<a class="headerlink" href="#117-2026-08-28" title="Permanent link">¶</a></h2>
-<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">¶</a></h3>
+<h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">¶</a></h3>
 <ul>
 <li>Exiting photo mode can no longer wedge the game: every teardown stage is
   exception-contained and the timeScale, audio, cursor and camera restores run
@@ -180,7 +414,7 @@
 <p>See <code>issues.csv</code> ids 508-609 for the full list of 102 issues found and fixed
 in this pass.</p>
 <h2 id="116-2026-08-28">[1.1.6] - 2026-08-28<a class="headerlink" href="#116-2026-08-28" title="Permanent link">¶</a></h2>
-<h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">¶</a></h3>
+<h3 id="fixed_3">Fixed<a class="headerlink" href="#fixed_3" title="Permanent link">¶</a></h3>
 <ul>
 <li>Captures now keep the game's MSAA level at supersample 1, flatten alpha on
   opaque PNGs (no more holes where particles or post effects wrote
@@ -217,7 +451,7 @@ in this pass.</p>
 <p>See <code>issues.csv</code> ids 393-507 for the full list of 115 issues found and fixed
 in this pass.</p>
 <h2 id="115-2026-08-28">[1.1.5] - 2026-08-28<a class="headerlink" href="#115-2026-08-28" title="Permanent link">¶</a></h2>
-<h3 id="fixed_3">Fixed<a class="headerlink" href="#fixed_3" title="Permanent link">¶</a></h3>
+<h3 id="fixed_4">Fixed<a class="headerlink" href="#fixed_4" title="Permanent link">¶</a></h3>
 <ul>
 <li>The package compiles again on Unity 2021.3 and 2022.1 with HDRP 12/13: the
   physical camera now routes aperture, shutter speed, ISO and blade count
@@ -265,7 +499,7 @@ in this pass.</p>
   page describes the current feature set.</li>
 </ul>
 <h2 id="114-2026-08-28">[1.1.4] - 2026-08-28<a class="headerlink" href="#114-2026-08-28" title="Permanent link">¶</a></h2>
-<h3 id="fixed_4">Fixed<a class="headerlink" href="#fixed_4" title="Permanent link">¶</a></h3>
+<h3 id="fixed_5">Fixed<a class="headerlink" href="#fixed_5" title="Permanent link">¶</a></h3>
 <ul>
 <li>A failure while photo mode opens (a throwing custom UI prefab, an effects
   backend that cannot initialize) no longer wedges the game at timeScale 0
@@ -344,7 +578,7 @@ in this pass.</p>
   restyle focus rings, UI audio and derived tints along with everything
   else.</li>
 </ul>
-<h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">¶</a></h3>
+<h3 id="changed_1">Changed<a class="headerlink" href="#changed_1" title="Permanent link">¶</a></h3>
 <ul>
 <li>Buyer-authored LUT Filter assets are validated at apply time: a strip whose
   width is not the square of its height is skipped with a clear warning
@@ -353,7 +587,7 @@ in this pass.</p>
   ellipsis on truncation so long clone names remain distinguishable.</li>
 </ul>
 <h2 id="113-2026-08-28">[1.1.3] - 2026-08-28<a class="headerlink" href="#113-2026-08-28" title="Permanent link">¶</a></h2>
-<h3 id="fixed_5">Fixed<a class="headerlink" href="#fixed_5" title="Permanent link">¶</a></h3>
+<h3 id="fixed_6">Fixed<a class="headerlink" href="#fixed_6" title="Permanent link">¶</a></h3>
 <ul>
 <li>Gallery "go to shot" reproduces physical-lens photos exactly: the saved FOV
   is applied through the lens path instead of being clamped into the roam
@@ -411,7 +645,7 @@ in this pass.</p>
   after the browser releases pointer lock.</li>
 </ul>
 <h2 id="112-2026-08-28">[1.1.2] - 2026-08-28<a class="headerlink" href="#112-2026-08-28" title="Permanent link">¶</a></h2>
-<h3 id="fixed_6">Fixed<a class="headerlink" href="#fixed_6" title="Permanent link">¶</a></h3>
+<h3 id="fixed_7">Fixed<a class="headerlink" href="#fixed_7" title="Permanent link">¶</a></h3>
 <ul>
 <li>An undeclared GameUiTag/PlayerTag no longer wedges the game mid-enter
   (paused, camera off): the tag lookup warns and hides nothing instead.</li>
@@ -520,7 +754,7 @@ in this pass.</p>
   demo scenes, and agrees with itself on the 10-minute integration estimate.</li>
 </ul>
 <h2 id="111-2026-08-26">[1.1.1] - 2026-08-26<a class="headerlink" href="#111-2026-08-26" title="Permanent link">¶</a></h2>
-<h3 id="fixed_7">Fixed<a class="headerlink" href="#fixed_7" title="Permanent link">¶</a></h3>
+<h3 id="fixed_8">Fixed<a class="headerlink" href="#fixed_8" title="Permanent link">¶</a></h3>
 <ul>
 <li>Right panel no longer jumps toward a selected control when you click one -
   scroll-follow now runs only for keyboard/gamepad navigation, never for
@@ -540,7 +774,7 @@ in this pass.</p>
   live, unbounded X / Y / Z position rows with step buttons (Distance stays
   as a radial control; positions still save as before).</li>
 </ul>
-<h3 id="changed_1">Changed<a class="headerlink" href="#changed_1" title="Permanent link">¶</a></h3>
+<h3 id="changed_2">Changed<a class="headerlink" href="#changed_2" title="Permanent link">¶</a></h3>
 <ul>
 <li>WebGL captures save to the in-game Gallery only - no more automatic browser
   download per capture. A gallery Download button ("DOWNLOAD ALL" /
@@ -562,7 +796,7 @@ in this pass.</p>
 <h2 id="110-2026-08-25">[1.1.0] - 2026-08-25<a class="headerlink" href="#110-2026-08-25" title="Permanent link">¶</a></h2>
 <p>Rebuilt around one thesis: HDRP-class and offline-renderer-class capture on
 every render pipeline, at runtime and in the editor.</p>
-<h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">¶</a></h3>
+<h3 id="added_2">Added<a class="headerlink" href="#added_2" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>Runtime relight rig</strong>: up to six virtual lights (key / fill / rim /
   practical / sun) with photometric units (candela, lux, lumens), orbit and
@@ -602,7 +836,7 @@ every render pipeline, at runtime and in the editor.</p>
 <li>Two new demo scenes (cinematic exterior, interior product set) plus a 2D
   demo scene built from generated sprites.</li>
 </ul>
-<h3 id="changed_2">Changed<a class="headerlink" href="#changed_2" title="Permanent link">¶</a></h3>
+<h3 id="changed_3">Changed<a class="headerlink" href="#changed_3" title="Permanent link">¶</a></h3>
 <ul>
 <li>The scene-light dimmer now also scales ambient light, reflection intensity
   and solid-color camera backgrounds (on HDRP it scales lights only - the
@@ -617,7 +851,7 @@ every render pipeline, at runtime and in the editor.</p>
   (roadmap); consoles untested.</li>
 </ul>
 <h2 id="100-2026-06-13">[1.0.0] - 2026-06-13<a class="headerlink" href="#100-2026-06-13" title="Permanent link">¶</a></h2>
-<h3 id="added_2">Added<a class="headerlink" href="#added_2" title="Permanent link">¶</a></h3>
+<h3 id="added_3">Added<a class="headerlink" href="#added_3" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>Setup Wizard</strong> (Tools → Photo Mode Pro → Setup Wizard): green/yellow/red
   project checks — render pipeline, effects backend, input handling, Cinemachine,
@@ -642,7 +876,7 @@ every render pipeline, at runtime and in the editor.</p>
   (quick start, how-tos, integrations, per-pipeline notes, FAQ, troubleshooting,
   API reference) plus an offline quick start in the package root.</li>
 </ul>
-<h3 id="fixed_8">Fixed<a class="headerlink" href="#fixed_8" title="Permanent link">¶</a></h3>
+<h3 id="fixed_9">Fixed<a class="headerlink" href="#fixed_9" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>Aperture slider dead zone</strong>: the slider was linear in f-stops while
   depth-of-field blur scales with 1/f-number, so everything visible happened below
@@ -682,7 +916,7 @@ every render pipeline, at runtime and in the editor.</p>
 <li>The capture thumbnail no longer leaks in UI-less (pure API) integrations, and
   its ownership is documented on <code>OnPhotoCaptured</code>.</li>
 </ul>
-<h3 id="changed_3">Changed<a class="headerlink" href="#changed_3" title="Permanent link">¶</a></h3>
+<h3 id="changed_4">Changed<a class="headerlink" href="#changed_4" title="Permanent link">¶</a></h3>
 <ul>
 <li><code>PhotoModeAdjustments.APERTURE_MIN</code>/<code>APERTURE_MAX</code> constants changed from 1/32 to
   <strong>0.7/16</strong> (see the aperture fix above). Existing presets need no action: values
@@ -693,7 +927,7 @@ every render pipeline, at runtime and in the editor.</p>
   of opening a dead session (no input, frozen cursor logic).</li>
 </ul>
 <h2 id="090-2026-06-12">[0.9.0] - 2026-06-12<a class="headerlink" href="#090-2026-06-12" title="Permanent link">¶</a></h2>
-<h3 id="added_3">Added<a class="headerlink" href="#added_3" title="Permanent link">¶</a></h3>
+<h3 id="added_4">Added<a class="headerlink" href="#added_4" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>Unity 2021.3+ support.</strong> The minimum Unity version drops from 6000.0 to
   2021.3 LTS; the package is verified on 2021.3, 2022.3 and 6000.3, on URP 12/14/17,
@@ -722,7 +956,7 @@ every render pipeline, at runtime and in the editor.</p>
   High) opens photo mode, applies a preset, captures at 2x and verifies the PNG —
   run as part of the release checks.</li>
 </ul>
-<h3 id="fixed_9">Fixed<a class="headerlink" href="#fixed_9" title="Permanent link">¶</a></h3>
+<h3 id="fixed_10">Fixed<a class="headerlink" href="#fixed_10" title="Permanent link">¶</a></h3>
 <ul>
 <li>Arrow/D-pad navigation is live the moment photo mode opens: the first control
   of the active tab is auto-selected (focus ring visible), and pressing a
@@ -757,7 +991,7 @@ every render pipeline, at runtime and in the editor.</p>
   release test suite. No per-frame work besides the toggle poll while closed.</li>
 </ul>
 <h2 id="081-2026-06-12">[0.8.1] - 2026-06-12<a class="headerlink" href="#081-2026-06-12" title="Permanent link">¶</a></h2>
-<h3 id="fixed_10">Fixed<a class="headerlink" href="#fixed_10" title="Permanent link">¶</a></h3>
+<h3 id="fixed_11">Fixed<a class="headerlink" href="#fixed_11" title="Permanent link">¶</a></h3>
 <ul>
 <li>All side-panel pages now live in a shared ScrollRect with a slim scrollbar;
   the mouse wheel scrolls the panel when the pointer is over UI and zooms the
@@ -788,7 +1022,7 @@ every render pipeline, at runtime and in the editor.</p>
 <li>Sprint (Shift) now multiplies Z/C roll speed by the same <code>SprintMultiplier</code>
   as movement.</li>
 </ul>
-<h3 id="added_4">Added<a class="headerlink" href="#added_4" title="Permanent link">¶</a></h3>
+<h3 id="added_5">Added<a class="headerlink" href="#added_5" title="Permanent link">¶</a></h3>
 <ul>
 <li>Clickable capture toast: opens the file browser with the new photo selected
   (Windows Explorer reveal; folder open elsewhere). The save-path row on the
@@ -802,7 +1036,7 @@ every render pipeline, at runtime and in the editor.</p>
   prefab hint chips (editor dialog).</li>
 </ul>
 <h2 id="080-2026-06-12">[0.8.0] - 2026-06-12<a class="headerlink" href="#080-2026-06-12" title="Permanent link">¶</a></h2>
-<h3 id="added_5">Added<a class="headerlink" href="#added_5" title="Permanent link">¶</a></h3>
+<h3 id="added_6">Added<a class="headerlink" href="#added_6" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>Built-in Render Pipeline support</strong>: a Post Processing Stack v2 backend (own
   PostProcessVolume + profile + layer on the photo camera, full adjustment set)
@@ -830,7 +1064,7 @@ every render pipeline, at runtime and in the editor.</p>
   duration of every capture and dynamic resolution is forced off, so 1x/2x/4x
   supersampled output is artifact-free and exactly the requested size.</li>
 </ul>
-<h3 id="changed_4">Changed<a class="headerlink" href="#changed_4" title="Permanent link">¶</a></h3>
+<h3 id="changed_5">Changed<a class="headerlink" href="#changed_5" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>Breaking for custom backend implementors</strong>: <code>IPhotoModeEffectsBackend</code> gains
   <code>EffectCapabilities Capabilities { get; }</code> and <code>Initialize()</code> is now
@@ -851,7 +1085,7 @@ every render pipeline, at runtime and in the editor.</p>
   controls are hidden.</li>
 </ul>
 <h2 id="070-2026-06-11">[0.7.0] - 2026-06-11<a class="headerlink" href="#070-2026-06-11" title="Permanent link">¶</a></h2>
-<h3 id="added_6">Added<a class="headerlink" href="#added_6" title="Permanent link">¶</a></h3>
+<h3 id="added_7">Added<a class="headerlink" href="#added_7" title="Permanent link">¶</a></h3>
 <ul>
 <li>Demo upgrade: the primitive corridor is replaced by a stylized forest-clearing
   showcase scene (CC0 third-party assets, provenance in
@@ -875,12 +1109,12 @@ every render pipeline, at runtime and in the editor.</p>
 <li>Deterministic seeded scatter for trees/rocks/grass (<code>DemoScatterMath</code>),
   code-generated forest-floor mesh and code-built animator controllers.</li>
 </ul>
-<h3 id="removed">Removed<a class="headerlink" href="#removed" title="Permanent link">¶</a></h3>
+<h3 id="removed_1">Removed<a class="headerlink" href="#removed_1" title="Permanent link">¶</a></h3>
 <ul>
 <li><code>SimplePlayerMovement</code> (superseded by <code>ThirdPersonCharacter</code>).</li>
 </ul>
 <h2 id="060-2026-06-11">[0.6.0] - 2026-06-11<a class="headerlink" href="#060-2026-06-11" title="Permanent link">¶</a></h2>
-<h3 id="added_7">Added<a class="headerlink" href="#added_7" title="Permanent link">¶</a></h3>
+<h3 id="added_8">Added<a class="headerlink" href="#added_8" title="Permanent link">¶</a></h3>
 <ul>
 <li>Photo mode controller with <code>EnterPhotoMode()</code> / <code>ExitPhotoMode()</code> public API,
   static <code>PhotoModeController.Instance</code> accessor, C# events and UnityEvent mirrors
@@ -913,7 +1147,7 @@ every render pipeline, at runtime and in the editor.</p>
 </ul>
 <nav class="docs-pager" aria-label="Docs pages"><a class="prev" href="../../docs/troubleshooting/"><span class="dir">Previous</span>Troubleshooting</a><a class="next" href="../../docs/upgrade-guide/"><span class="dir">Next</span>Upgrade Guide</a></nav>
   </main>
-  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#120-2026-09-11">[1.2.0] - 2026-09-11</a></li><li class="h3"><a href="#added">Added</a></li><li class="h2"><a href="#118-2026-08-30">[1.1.8] - 2026-08-30</a></li><li class="h3"><a href="#fixed">Fixed</a></li><li class="h2"><a href="#117-2026-08-28">[1.1.7] - 2026-08-28</a></li><li class="h3"><a href="#fixed_1">Fixed</a></li><li class="h2"><a href="#116-2026-08-28">[1.1.6] - 2026-08-28</a></li><li class="h3"><a href="#fixed_2">Fixed</a></li><li class="h2"><a href="#115-2026-08-28">[1.1.5] - 2026-08-28</a></li><li class="h3"><a href="#fixed_3">Fixed</a></li><li class="h2"><a href="#114-2026-08-28">[1.1.4] - 2026-08-28</a></li><li class="h3"><a href="#fixed_4">Fixed</a></li><li class="h3"><a href="#changed">Changed</a></li><li class="h2"><a href="#113-2026-08-28">[1.1.3] - 2026-08-28</a></li><li class="h3"><a href="#fixed_5">Fixed</a></li><li class="h2"><a href="#112-2026-08-28">[1.1.2] - 2026-08-28</a></li><li class="h3"><a href="#fixed_6">Fixed</a></li><li class="h2"><a href="#111-2026-08-26">[1.1.1] - 2026-08-26</a></li><li class="h3"><a href="#fixed_7">Fixed</a></li><li class="h3"><a href="#changed_1">Changed</a></li><li class="h2"><a href="#110-2026-08-25">[1.1.0] - 2026-08-25</a></li><li class="h3"><a href="#added_1">Added</a></li><li class="h3"><a href="#changed_2">Changed</a></li><li class="h3"><a href="#known-limitations">Known limitations</a></li><li class="h2"><a href="#100-2026-06-13">[1.0.0] - 2026-06-13</a></li><li class="h3"><a href="#added_2">Added</a></li><li class="h3"><a href="#fixed_8">Fixed</a></li><li class="h3"><a href="#fixed-qa-pass">Fixed (QA pass)</a></li><li class="h3"><a href="#changed_3">Changed</a></li><li class="h2"><a href="#090-2026-06-12">[0.9.0] - 2026-06-12</a></li><li class="h3"><a href="#added_3">Added</a></li><li class="h3"><a href="#fixed_9">Fixed</a></li><li class="h3"><a href="#performance">Performance</a></li><li class="h2"><a href="#081-2026-06-12">[0.8.1] - 2026-06-12</a></li><li class="h3"><a href="#fixed_10">Fixed</a></li><li class="h3"><a href="#added_4">Added</a></li><li class="h2"><a href="#080-2026-06-12">[0.8.0] - 2026-06-12</a></li><li class="h3"><a href="#added_5">Added</a></li><li class="h3"><a href="#changed_4">Changed</a></li><li class="h3"><a href="#known-limitations_1">Known limitations</a></li><li class="h2"><a href="#070-2026-06-11">[0.7.0] - 2026-06-11</a></li><li class="h3"><a href="#added_6">Added</a></li><li class="h3"><a href="#removed">Removed</a></li><li class="h2"><a href="#060-2026-06-11">[0.6.0] - 2026-06-11</a></li><li class="h3"><a href="#added_7">Added</a></li></ul></aside>
+  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#121-2026-10-15">[1.2.1] - 2026-10-15</a></li><li class="h3"><a href="#added">Added</a></li><li class="h3"><a href="#changed">Changed</a></li><li class="h3"><a href="#fixed">Fixed</a></li><li class="h3"><a href="#removed">Removed</a></li><li class="h2"><a href="#120-2026-09-11">[1.2.0] - 2026-09-11</a></li><li class="h3"><a href="#added_1">Added</a></li><li class="h2"><a href="#118-2026-08-30">[1.1.8] - 2026-08-30</a></li><li class="h3"><a href="#fixed_1">Fixed</a></li><li class="h2"><a href="#117-2026-08-28">[1.1.7] - 2026-08-28</a></li><li class="h3"><a href="#fixed_2">Fixed</a></li><li class="h2"><a href="#116-2026-08-28">[1.1.6] - 2026-08-28</a></li><li class="h3"><a href="#fixed_3">Fixed</a></li><li class="h2"><a href="#115-2026-08-28">[1.1.5] - 2026-08-28</a></li><li class="h3"><a href="#fixed_4">Fixed</a></li><li class="h2"><a href="#114-2026-08-28">[1.1.4] - 2026-08-28</a></li><li class="h3"><a href="#fixed_5">Fixed</a></li><li class="h3"><a href="#changed_1">Changed</a></li><li class="h2"><a href="#113-2026-08-28">[1.1.3] - 2026-08-28</a></li><li class="h3"><a href="#fixed_6">Fixed</a></li><li class="h2"><a href="#112-2026-08-28">[1.1.2] - 2026-08-28</a></li><li class="h3"><a href="#fixed_7">Fixed</a></li><li class="h2"><a href="#111-2026-08-26">[1.1.1] - 2026-08-26</a></li><li class="h3"><a href="#fixed_8">Fixed</a></li><li class="h3"><a href="#changed_2">Changed</a></li><li class="h2"><a href="#110-2026-08-25">[1.1.0] - 2026-08-25</a></li><li class="h3"><a href="#added_2">Added</a></li><li class="h3"><a href="#changed_3">Changed</a></li><li class="h3"><a href="#known-limitations">Known limitations</a></li><li class="h2"><a href="#100-2026-06-13">[1.0.0] - 2026-06-13</a></li><li class="h3"><a href="#added_3">Added</a></li><li class="h3"><a href="#fixed_9">Fixed</a></li><li class="h3"><a href="#fixed-qa-pass">Fixed (QA pass)</a></li><li class="h3"><a href="#changed_4">Changed</a></li><li class="h2"><a href="#090-2026-06-12">[0.9.0] - 2026-06-12</a></li><li class="h3"><a href="#added_4">Added</a></li><li class="h3"><a href="#fixed_10">Fixed</a></li><li class="h3"><a href="#performance">Performance</a></li><li class="h2"><a href="#081-2026-06-12">[0.8.1] - 2026-06-12</a></li><li class="h3"><a href="#fixed_11">Fixed</a></li><li class="h3"><a href="#added_5">Added</a></li><li class="h2"><a href="#080-2026-06-12">[0.8.0] - 2026-06-12</a></li><li class="h3"><a href="#added_6">Added</a></li><li class="h3"><a href="#changed_5">Changed</a></li><li class="h3"><a href="#known-limitations_1">Known limitations</a></li><li class="h2"><a href="#070-2026-06-11">[0.7.0] - 2026-06-11</a></li><li class="h3"><a href="#added_7">Added</a></li><li class="h3"><a href="#removed_1">Removed</a></li><li class="h2"><a href="#060-2026-06-11">[0.6.0] - 2026-06-11</a></li><li class="h3"><a href="#added_8">Added</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="wrap">

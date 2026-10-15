@@ -61,8 +61,10 @@ URP, HDRP and Built-in.</p>
   and assign any LUT strip texture (width = size², height = size). It appears
   in the filter list automatically.</li>
 <li><strong>At runtime</strong> — drop <code>.cube</code> files or strip PNGs into the <code>LUTs</code> folder
-  next to your photos and press <strong>IMPORT LUTS</strong>: industry-standard cube files
-  from DaVinci Resolve, Premiere or anywhere else load directly.</li>
+  next to your photos. The folder is scanned every time photo mode opens
+  (there is no import button): new files join the FILTER cycle and a toast
+  reports how many loaded. Industry-standard cube files from DaVinci Resolve,
+  Premiere or anywhere else load directly.</li>
 </ul>
 <h2 id="exporting-your-look-as-cube">Exporting your look as .cube<a class="headerlink" href="#exporting-your-look-as-cube" title="Permanent link">¶</a></h2>
 <p><strong>EXPORT .CUBE</strong> bakes the current adjustment chain — exposure, contrast,
@@ -77,7 +79,9 @@ parsed LUT reproduces the baked look exactly at every grid point.</p>
 rig — name them, reload them and delete them from the Presets tab. Looks are
 plain JSON files in a <code>Looks</code> folder beside the photos; the files are the
 export format. Copy a <code>.look.json</code> to another machine or project and it loads
-as-is; the LUT filter travels by name.</p>
+as-is; the LUT filter travels by name. A new look takes the lowest free number
+(deleting Look 2 frees the name), checked against the loaded looks and the files
+on disk.</p>
 <nav class="docs-pager" aria-label="Docs pages"><a class="prev" href="../../docs/presets/"><span class="dir">Previous</span>Presets</a><a class="next" href="../../docs/capture/"><span class="dir">Next</span>Capture</a></nav>
   </main>
   <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#the-24-built-in-filters">The 24 built-in filters</a></li><li class="h2"><a href="#custom-luts">Custom LUTs</a></li><li class="h2"><a href="#exporting-your-look-as-cube">Exporting your look as .cube</a></li><li class="h2"><a href="#my-looks-runtime-user-presets">My Looks (runtime user presets)</a></li></ul></aside>

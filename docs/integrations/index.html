@@ -174,8 +174,9 @@ the free camera: the host listener is disabled on enter and a temporary one is
 added to the photo camera, with the original restored exactly on exit. When
 audio stays audible (<code>None</code>, or an Unscaled game) that has two side effects:
 flying the camera bends the pitch of any 3D source with a non-zero
-<code>dopplerLevel</code>, and <strong>GO TO SHOT</strong> teleports the listener in a single frame,
-which lands as a doppler screech plus a loudness jump-cut near loud sources.
+<code>dopplerLevel</code>, and a scripted <code>PhotoCamera.Teleport</code> moves the listener in a
+single frame, which lands as a doppler screech plus a loudness jump-cut near
+loud sources.
 Set <code>dopplerLevel = 0</code> on sources that will be audible in photo mode; the
 demo's campfire does exactly that.</p>
 <h2 id="pause-menus-and-game-state-machines">Pause menus and game-state machines<a class="headerlink" href="#pause-menus-and-game-state-machines" title="Permanent link">¶</a></h2>

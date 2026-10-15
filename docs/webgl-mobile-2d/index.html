@@ -111,11 +111,12 @@ there is nothing to configure:</p>
 <ul>
 <li><strong>Pan instead of fly.</strong> Move input pans the image plane; pan speed tracks
   the zoom level so framing feels consistent at any magnification. Look input
-  is ignored (a flat scene has no depth axis to swing) and roll still works
-  for dutch angles.</li>
-<li><strong>Zoom instead of FOV.</strong> The FOV slider relabels to <em>Zoom</em> and scales the
-  camera's orthographic size proportionally — lower is tighter, matching the
-  perspective slider's direction.</li>
+  (right-mouse drag, right stick) pans too, keeping the point under the
+  pointer under it, and roll still works for dutch angles.</li>
+<li><strong>Zoom instead of FOV.</strong> The FOV slider relabels to <em>Zoom</em> with a factor
+  readout (1.00x is the framing at open) and scales the camera's orthographic
+  size: left zooms out, right zooms in, and the mouse wheel follows the same
+  direction.</li>
 <li><strong>Orbit and the physical camera hide.</strong> Orbiting a flat scene only shows it
   edge-on, and focal length/aperture have no meaning without a projection, so
   both are hidden for the session.</li>
@@ -125,10 +126,13 @@ there is nothing to configure:</p>
 them by toggling renderers. List the sorting layer names you want the
 <em>Hide 2D Layers</em> toggle to affect in your <code>PhotoModeSettings</code> asset under
 <strong>Hidden Sorting Layer Names</strong> (for example a weather overlay or foreground
-parallax band). Every matching renderer's prior state is restored exactly on
-exit; if nothing in the scene matches, the toggle hides itself.</p>
-<p>The package ships with a small 2D demo scene (<code>PhotoMode2DDemo</code>) built
-entirely from generated sprites.</p>
+parallax band). Names match case-insensitively, and a renderer also matches
+through its root Sorting Group, so one group on a parent hides every child.
+Every matching renderer's prior state is restored exactly on exit; if nothing
+in the scene matches, the toggle hides itself.</p>
+<p>The package ships with a small 2D demo scene (<code>PhotoMode2DDemo</code>) built from
+generated sprites drawn as lit quads, so the LIGHT tab (Scene Lights, Key,
+Sun) works there too.</p>
 <nav class="docs-pager" aria-label="Docs pages"><a class="prev" href="../../docs/theming/"><span class="dir">Previous</span>Theming the UI</a><a class="next" href="../../docs/integrations/"><span class="dir">Next</span>Integrations</a></nav>
   </main>
   <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#webgl">WebGL</a></li><li class="h2"><a href="#mobile-touch">Mobile (touch)</a></li><li class="h2"><a href="#2d-orthographic-games">2D / orthographic games</a></li><li class="h3"><a href="#hiding-2d-layers">Hiding 2D layers</a></li></ul></aside>
