@@ -1982,7 +1982,10 @@ a.card-link {
 @media (max-width: 980px) {
   /* Small screens: stack the picture-in-picture panel instead of overlapping. */
   .hero-show .pip {
-    position: static;
+    /* not static: the pause button is placed against this frame */
+    position: relative;
+    right: auto;
+    bottom: auto;
     width: 100%;
     margin-top: 12px;
   }
@@ -2216,5 +2219,17 @@ a.card-link {
 
   tbody tr:hover {
     background: none;
+  }
+}
+
+/* A wide strip of panels: on a phone it scrolls sideways instead of shrinking. */
+@media (max-width: 800px) {
+  .wide-strip .frame {
+    overflow-x: auto;
+  }
+
+  .wide-strip img {
+    width: 960px;
+    max-width: none;
   }
 }

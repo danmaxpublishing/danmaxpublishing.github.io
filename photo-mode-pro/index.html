@@ -71,7 +71,7 @@
     <p class="meta-note">Unity 2021.3 LTS → Unity 6 · URP, HDRP &amp; Built-in · Mono &amp; IL2CPP · desktop, WebGL &amp; Android touch</p>
     <figure class="shot reveal" style="margin-top:48px">
       <div class="frame glow">
-        <img src="../assets/img/shots/ui_overlay.webp" alt="Photo Mode Pro in the demo scene: the side panel on the Camera tab, the toolbar and the key hints" width="1800" height="1012" data-lightbox data-caption="The photo mode UI, captured from the real product.">
+        <img src="../assets/img/shots/ui_overlay.webp" alt="Photo Mode Pro in the demo scene: the side panel on the Camera tab, the toolbar, the key hints and the thumbnail of a photo just taken" width="1800" height="1012" data-lightbox data-caption="The photo mode UI, captured from the real product.">
       </div>
       <figcaption>An in-game capture of the UI you ship, not a mockup.</figcaption>
     </figure>
@@ -85,7 +85,12 @@
       <h2>What your players can do</h2>
       <p class="lead">One toolbar, seven tabs. Every card links to its page in the manual.</p>
     </div>
-    <!-- picture slot: tabs-strip.webp -->
+    <figure class="shot reveal wide-strip" style="margin-bottom:32px">
+      <div class="frame">
+        <img src="../assets/img/shots/tabs-strip.webp" alt="The seven tabs of the panel side by side: Camera, Light, Effects, Presets, Decorate, Capture and Gallery" width="1920" height="420" data-lightbox data-caption="The seven tabs, here with Advanced Controls on." loading="lazy">
+      </div>
+      <figcaption>The seven tabs, here with Advanced Controls on.</figcaption>
+    </figure>
     <div class="grid grid-3 reveal-stagger" style="margin-bottom:56px">
       <div class="card hoverable">
         <h3>Camera</h3>
@@ -137,7 +142,12 @@
       <p class="eyebrow">You decide</p>
       <h2>Give your game the photo mode it needs</h2>
     </div>
-    <!-- picture slot: feature-layout.webp -->
+    <figure class="shot reveal" style="margin-bottom:32px">
+      <div class="frame">
+        <img src="../assets/img/shots/feature-layout.webp" alt="The FEATURES table in the Inspector beside the Camera tab it produces: Pro Camera, Histogram and Focus Highlight are marked Advanced and do not show on the tab" width="1800" height="797" data-lightbox data-caption="Rows marked Advanced stay off the panel until the player turns on Advanced Controls." loading="lazy">
+      </div>
+      <figcaption>Rows marked Advanced stay off the panel until the player turns on Advanced Controls.</figcaption>
+    </figure>
     <div class="grid grid-3 reveal-stagger" style="margin-bottom:56px">
       <div class="card hoverable">
         <h3>Pick your features</h3>
@@ -207,19 +217,19 @@
     <div class="section-head center">
       <p class="eyebrow" style="justify-content:center">See it in motion</p>
       <h2>The 30-second tour</h2>
-      <p class="lead" style="margin-inline:auto">Freeze the action, fly the camera, grade the
-      shot, press SNAP. One session from start to finish, captured in-engine with the UI
+      <p class="lead" style="margin-inline:auto">Freeze the action, fly the camera, light, grade
+      and decorate the shot, press SNAP. Short scenes, captured in-engine with the UI
       you ship.</p>
     </div>
     <figure class="shot reveal" style="max-width:940px;margin:0 auto">
       <div class="frame glow">
-        <video controls playsinline preload="metadata" width="1920" height="1080"
+        <video controls playsinline preload="none" width="1920" height="1080"
           poster="../assets/vid/tour30_poster.webp"
-          aria-label="Thirty-second tour: photo mode opens over the demo scene, the free camera frames a shot, presets and sliders grade it, and a capture fires with its thumbnail toast">
+          aria-label="Thirty-second tour of Photo Mode Pro in short scenes: freeze a jump, fly the camera, light a room, scrub the animation, change filters, add stickers and frames, take a photo and browse the gallery">
           <source src="../assets/vid/tour30.mp4" type="video/mp4">
         </video>
       </div>
-      <figcaption>Sound on if you want the shutter.</figcaption>
+      <figcaption>With sound. The sky colors in this film are set from script.</figcaption>
     </figure>
   </div>
 </section>
@@ -277,27 +287,28 @@
       <figure class="shot reveal">
         <div class="frame">
           <video autoplay muted loop playsinline preload="metadata" width="1280" height="720"
-            poster="../assets/img/shots/dof_bokeh.webp"
-            aria-label="The aperture slider racking focus onto the adventurer, from f/13 to f/1.2">
-            <source src="../assets/vid/dof.mp4" type="video/mp4">
+            poster="../assets/vid/dof_poster.webp"
+            aria-label="The focus moves from the trees to the adventurer and back while the camera circles">
             <source src="../assets/vid/dof.webm" type="video/webm">
+            <source src="../assets/vid/dof.mp4" type="video/mp4">
           </video>
         </div>
-        <figcaption>The aperture rack, recorded in-engine.</figcaption>
+        <figcaption>A focus pull at f/1, recorded in-engine.</figcaption>
       </figure>
     </div>
     <div class="grid grid-2" style="align-items:center;gap:44px;margin-top:72px">
       <figure class="shot reveal" style="order:0">
         <div class="frame checkerboard">
-          <img src="../assets/img/shots/cutout_transparent.webp" alt="Transparent-background capture of the adventurer character shown over a checkerboard" width="1100" height="1100" data-lightbox data-caption="Transparent capture: the alpha channel comes straight out of the photo mode." loading="lazy">
+          <img src="../assets/img/shots/cutout_transparent.webp" alt="Transparent-background capture of the adventurer, trees and ground, with a checkerboard where the sky was" width="1100" height="1100" data-lightbox data-caption="Transparent capture: the alpha channel comes straight out of the photo mode." loading="lazy">
         </div>
       </figure>
       <div class="reveal">
         <p class="eyebrow">Transparent capture</p>
         <h2>Your photo mode is also your key-art rig</h2>
-        <p class="lead" style="margin-bottom:18px">Flip one toggle and captures come out
-        with a clean alpha channel. Characters and props cut straight out of the world,
-        ready for store capsules, thumbnails and marketing.</p>
+        <p class="lead" style="margin-bottom:18px">Flip one toggle and the sky comes out
+        transparent, with a clean alpha channel. Everything in the scene stays. Frame a
+        character against the sky and you have a cutout for store capsules, thumbnails
+        and marketing.</p>
         <p style="color:var(--muted)">The checkerboard you see is this website; the
         transparency is the PNG. Supported on URP and Built-in. HDRP hides the toggle,
         because it can't produce clean alpha without changing your HDRP asset; better
@@ -313,15 +324,15 @@
         screen resolution, so a 1080p session can write a 7680×4320 PNG. Zoom in later
         and the detail is really there. <a href="../docs/tiled-capture/">Large
         sizes</a> go on to 16K and 32K, up to 30720 pixels on the long edge.</p>
-        <p style="color:var(--muted)">The loupe compares the same spot of one shot at 1×
-        and 4×. Async readback, where the platform supports it, keeps the game responsive
+        <p style="color:var(--muted)">The loupe compares the same spot, taken once at 1×
+        and once at 4×. Async readback, where the platform supports it, keeps the game responsive
         while the big captures are written. In a browser the largest size is 8K.</p>
       </div>
       <figure class="shot reveal">
         <div class="frame">
-          <img src="../assets/img/promo/supersample-zoom.webp" alt="Campfire scene with a magnifier comparing the same detail at 1x and at 4x supersampling" width="1920" height="1080" data-lightbox data-caption="The same pixels at 1× and 4×, from one capture." loading="lazy">
+          <img src="../assets/img/promo/supersample-zoom.webp" alt="The adventurer in mid-jump over the camp, with a magnifier comparing the edge of a log at 1x and at 4x" width="1920" height="1080" data-lightbox data-caption="The same spot, taken once at 1× and once at 4×." loading="lazy">
         </div>
-        <figcaption>Native pixels from a single 4× still.</figcaption>
+        <figcaption>The edge of a log at 1× and at 4×.</figcaption>
       </figure>
     </div>
   </div>
@@ -340,9 +351,9 @@
     </div>
     <figure class="shot reveal" style="margin-bottom:26px">
       <div class="frame">
-        <img src="../assets/img/promo/pipeline-triptych.webp" alt="Three vertical strips of the same campfire scene rendered in URP, HDRP and Built-in" width="1920" height="1080" data-lightbox data-caption="The same demo scene through URP, HDRP and Built-in, from one prefab." loading="lazy">
+        <img src="../assets/img/promo/pipeline-triptych.webp" alt="Three upright pictures of the adventurer in the demo camp at night, rendered in URP, HDRP and Built-in, each with its own light and color" width="1920" height="1080" data-lightbox data-caption="The demo camp in URP, HDRP and Built-in. Each pipeline renders it in its own way." loading="lazy">
       </div>
-      <figcaption>Same scene, same prefab. The backend is detected at runtime.</figcaption>
+      <figcaption>One prefab, and each pipeline renders the camp in its own way. The spot lights are turned down for the Built-in picture, and the night sky is set from script.</figcaption>
     </figure>
     <div class="table-scroll reveal">
       <table class="matrix">
@@ -385,12 +396,12 @@
       scene with the product's own camera. Click any image to enlarge it.</p>
     </div>
     <div class="grid grid-2 reveal-stagger">
-      <figure class="shot"><div class="frame"><img src="../assets/img/shots/hero_vista.webp" alt="Golden-hour campfire clearing in the demo forest" width="2400" height="1350" data-lightbox data-caption="The forest clearing at golden hour, on the Clean preset." loading="lazy"></div></figure>
-      <figure class="shot"><div class="frame"><img src="../assets/img/shots/cinematic_grade.webp" alt="Warm cinematic grade with vignette and film grain over the campfire" width="1800" height="1012" data-lightbox data-caption="Custom grade: EV −0.3, contrast +25, temperature +35, vignette, grain." loading="lazy"></div></figure>
-      <figure class="shot"><div class="frame"><img src="../assets/img/shots/low_angle_forest.webp" alt="Low-angle shot of the adventurer against the sky" width="1800" height="1012" data-lightbox data-caption="Low-angle framing with the free camera." loading="lazy"></div></figure>
+      <figure class="shot"><div class="frame"><img src="../assets/img/shots/hero_vista.webp" alt="The demo camp from above: campfire, log, tent and crates, the adventurer and a fox in front of the trees" width="2400" height="1350" data-lightbox data-caption="The camp in the clearing, with one sun light added." loading="lazy"></div></figure>
+      <figure class="shot"><div class="frame"><img src="../assets/img/shots/cinematic_grade.webp" alt="Warm cinematic grade with vignette and film grain over the campfire" width="1800" height="1012" data-lightbox data-caption="Custom grade: EV +0.6, contrast +25, saturation +12, temperature +42, vignette, grain." loading="lazy"></div></figure>
+      <figure class="shot"><div class="frame"><img src="../assets/img/shots/low_angle_forest.webp" alt="Low-angle shot: the adventurer's hat and the treetops under a wide pale sky" width="1800" height="1012" data-lightbox data-caption="Low-angle framing with the free camera." loading="lazy"></div></figure>
       <figure class="shot"><div class="frame"><img src="../assets/img/shots/preset_vintage.webp" alt="Vintage preset over the campfire scene" width="1400" height="787" data-lightbox data-caption="The Vintage preset." loading="lazy"></div></figure>
-      <figure class="shot"><div class="frame"><img src="../assets/img/shots/dof_midair.webp" alt="The adventurer frozen mid-jump, forest and sky blurred by shallow depth of field" width="1920" height="1080" data-lightbox data-caption="Gameplay frozen mid-jump, shot wide open at a low f-stop." loading="lazy"></div></figure>
-      <figure class="shot"><div class="frame"><img src="../assets/img/promo/polaroids.webp" alt="Three captured photos shown as tilted framed prints: a warm campfire, a Noir grade, a forest walk" width="1920" height="1080" data-lightbox data-caption="Three captures from one session, framed the way players share them." loading="lazy"></div></figure>
+      <figure class="shot"><div class="frame"><img src="../assets/img/shots/dof_midair.webp" alt="The adventurer frozen mid-jump, with the campfire in front and the trees behind out of focus" width="1920" height="1080" data-lightbox data-caption="Gameplay frozen mid-jump, focused on the adventurer at f/1.4." loading="lazy"></div></figure>
+      <figure class="shot"><div class="frame"><img src="../assets/img/promo/polaroids.webp" alt="Three photos shown as tilted prints: the campfire in Vivid, the same view in Noir, and the adventurer by a rock in Warm" width="1920" height="1080" data-lightbox data-caption="Three photos from the demo scene, in Vivid, Noir and Warm." loading="lazy"></div></figure>
     </div>
   </div>
 </section>
@@ -451,7 +462,7 @@ PhotoModeController.Instance.OnPhotoCaptured += (path, thumb) =>
       </figure>
       <figure class="shot">
         <div class="frame">
-          <img src="../assets/img/promo/how-it-works.webp" alt="Four steps from import to PNG: run the setup wizard, open photo mode in Play mode, frame and grade the shot, supersampled PNG on disk" width="1920" height="1080" data-lightbox data-caption="The whole path, from import to a PNG on disk." loading="lazy">
+          <img src="../assets/img/promo/how-it-works.webp" alt="Four steps from import to PNG: run the Setup Wizard, press F in Play Mode, frame, light and grade the shot, press SNAP for the PNG" width="1920" height="1080" data-lightbox data-caption="The whole path, from import to a PNG on disk." loading="lazy">
         </div>
         <figcaption>Prefab in, PNG out. Nothing to script unless you want to.</figcaption>
       </figure>
@@ -473,7 +484,7 @@ PhotoModeController.Instance.OnPhotoCaptured += (path, thumb) =>
       set: exposure, contrast, saturation, tint, vignette, tilt-shift, sharpen, Selective
       Color and the filters. The matrix above is the
       complete picture.</p>
-      <figure class="shot" style="margin-top:14px"><div class="frame"><img src="../assets/img/promo/ui-callouts.webp" alt="The Effects panel annotated: EV, f-stops and temperature use natural units, and unsupported effects hide their controls per pipeline" width="1920" height="1080" data-lightbox data-caption="Grading in natural units. Anything a pipeline can't honor hides its control." loading="lazy"></div></figure></div>
+      <figure class="shot" style="margin-top:14px"><div class="frame"><img src="../assets/img/promo/ui-callouts.webp" alt="The Effects tab with three notes: exposure in EV and blur in f-stops, every value beside its slider, only what your pipeline supports" width="1920" height="1080" data-lightbox data-caption="Grading in natural units. Anything a pipeline can't honor hides its control." loading="lazy"></div></figure></div>
     </details>
     <details class="qa">
       <summary>Will it fight my input setup or Cinemachine?</summary>
@@ -503,7 +514,7 @@ PhotoModeController.Instance.OnPhotoCaptured += (path, thumb) =>
       focus rings and auto-scroll keep the selection visible, and hint chips show the
       real bindings (they update if you remap keys) with Xbox, PlayStation or Switch buttons. See
       <a href="../docs/controls/">Controls &amp; Hotkeys</a>.</p>
-      <figure class="shot" style="margin-top:14px"><div class="frame"><img src="../assets/img/promo/gamepad-card.webp" alt="The camera panel over the demo scene with the control split: sticks fly the camera, D-pad drives the UI" width="1920" height="1080" data-lightbox data-caption="The AAA control split, with focus rings and hint chips." loading="lazy"></div></figure></div>
+      <figure class="shot" style="margin-top:14px"><div class="frame"><img src="../assets/img/promo/gamepad-card.webp" alt="The Camera tab and a toolbar with gamepad buttons as key hints. Text: sticks fly the camera, D-pad drives the UI" width="1920" height="1080" data-lightbox data-caption="The AAA control split, with focus rings and hint chips." loading="lazy"></div></figure></div>
     </details>
     <details class="qa">
       <summary>Can I reskin the UI to match my game?</summary>

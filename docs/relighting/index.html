@@ -53,7 +53,7 @@ add up to six photo lights (<code>PhotoModeSettings.MaxRigLights</code>, 1 to 16
 them around your subject, tune color and
 intensity, dim the scene's own lights — and everything is torn down and
 restored exactly when you leave.</p>
-<figure class="shot"><img src="../../assets/img/docs/light-tab.webp" alt="The Light tab with a key light selected, and round light markers on the picture" width="996" height="560" loading="lazy" decoding="async" data-lightbox data-caption="Four rig lights with the key selected. Every light has a marker on the picture that you can drag."><figcaption>Four rig lights with the key selected. Every light has a marker on the picture that you can drag.</figcaption></figure>
+<figure class="shot"><img src="../../assets/img/docs/light-tab.webp" alt="The Light tab with a key light selected, and round light markers on the picture" width="996" height="560" loading="lazy" decoding="async" data-lightbox data-caption="Four rig lights with the key selected. Every light has a marker on the picture that you can drag. The deep blue sky is set from script."><figcaption>Four rig lights with the key selected. Every light has a marker on the picture that you can drag. The deep blue sky is set from script.</figcaption></figure>
 <p>Rig lights live under a root object the system creates
 (<code>PhotoModePro Light Rig</code>), never inside your scene hierarchy, and are
 destroyed on exit. Scene lights you touch through the rig are snapshotted
@@ -103,7 +103,8 @@ the camera at your subject before you add the first one.</p>
 <ul>
 <li><strong>Finding the subject.</strong> Photo mode looks along the middle of the view, past
   the first 0.5 m, and takes the first thing it meets. Art without colliders
-  counts too, such as the sprites of a 2D scene.</li>
+  counts too, such as the sprites of a 2D scene. With a wall or another collider
+  behind it, it counts when it fills at least a quarter of the view height.</li>
 <li><strong>Angles</strong> count from the view direction, so a key lands ahead-left whichever
   way you look, close enough to be inside the frame.</li>
 <li><strong>The point stays</strong> once the rig holds a light. You can reframe the shot and the

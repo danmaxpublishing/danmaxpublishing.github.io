@@ -56,7 +56,7 @@ thumbnail toast confirms it. The toast shows the photo with its own shape
 ("large sizes are always opaque", "post off for transparent", "game UI not in
 large sizes"). It sits at the bottom-right corner above the toolbar; on a
 portrait screen it sits above the docked panel.</p>
-<figure class="shot"><img src="../../assets/img/docs/capture-tab.webp" alt="The Capture tab with SIZE, LARGE SIZES and OPTIONS" width="737" height="560" loading="lazy" decoding="async" data-lightbox data-caption="The Capture tab. Advanced Controls is on here, so Export Layers shows."><figcaption>The Capture tab. Advanced Controls is on here, so Export Layers shows.</figcaption></figure>
+<figure class="shot"><img src="../../assets/img/docs/capture-tab.webp" alt="The Capture tab with SIZE, LARGE SIZES, OPTIONS and the save folder" width="737" height="560" loading="lazy" decoding="async" data-lightbox data-caption="The Capture tab with Advanced Controls off."><figcaption>The Capture tab with Advanced Controls off.</figcaption></figure>
 <h2 id="the-capture-tab">The Capture tab<a class="headerlink" href="#the-capture-tab" title="Permanent link">¶</a></h2>
 <p>The Capture tab's rows, from the top: SIZE (1x / 2x / 4x),
 <a href="../tiled-capture/">LARGE SIZES</a> (SNAP 8K / 16K / 32K), then OPTIONS:
@@ -151,13 +151,14 @@ sanitized for the file system. Collisions get a counter suffix:
 <h2 id="transparent-background">Transparent background<a class="headerlink" href="#transparent-background" title="Permanent link">¶</a></h2>
 <p>Toggle <strong>Transparent BG</strong> on the Capture tab (or set
 <code>PhotoModeController.TransparentCapture</code>) to capture with a clean alpha channel,
-useful for compositing screenshots over other art.</p>
+useful for compositing screenshots over other art. Only the background (the sky)
+turns transparent. Everything that stands in the scene stays in the photo.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <ul>
 <li>Transparent frames render <strong>without post-processing</strong> (post effects destroy
-  alpha), so your image adjustments do not appear in transparent shots; the
-  toast adds "post off for transparent". Stickers and the frame are still
+  alpha), so the Effects sliders do not appear in transparent shots. The
+  filter and the Selective Color change do. The toast adds "post off for transparent". Stickers and the frame are still
   composited, with correct straight alpha.</li>
 <li><strong>Not available on HDRP</strong>: the toggle is hidden there and a transparent
   request is ignored at the backend boundary. URP and both Built-in backends
