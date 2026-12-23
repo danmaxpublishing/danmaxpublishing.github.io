@@ -250,6 +250,11 @@ path and work on all four backends too.</p>
   (<code>LightingCapabilities.SingleDirectionalShadowCaster</code>): the scene sun's
   shadows are parked while the rig sun casts and restored exactly on exit, so
   the "Cascade Shadow atlasing has failed" error never appears.</li>
+<li><strong>Rig lights</strong> are set in HDRP's physical units and follow the camera
+  exposure the session holds. A rig light or a rig preset lights the subject
+  about 10 to 16 % brighter than on URP with the same number. An area light's
+  lumens are spread over its surface, so a larger one (<code>AreaSize</code>, from script)
+  is softer, not brighter.</li>
 <li><strong>HUD-in-photo needs a lead frame.</strong> HDRP skips a canvas on the frame its
   render mode changed, so a capture that keeps the game HUD waits one frame
   after retargeting the canvases (every pipeline does; only HDRP needs it).
@@ -268,6 +273,20 @@ path and work on all four backends too.</p>
   not suddenly show when photo mode opens.</li>
 <li>The vignette has the same falloff as on URP and HDRP: at 1 the corners go
   dark, the edges darken strongly and the centre stays clean.</li>
+</ul>
+<h2 id="rig-lights-on-built-in-with-and-without-ppv2">Rig lights on Built-in (with and without PPv2)<a class="headerlink" href="#rig-lights-on-built-in-with-and-without-ppv2" title="Permanent link">¶</a></h2>
+<ul>
+<li>A rig light, a rig preset or a saved look lights the subject about as
+  brightly as on URP. Built-in's lights fall off differently, and in a Linear
+  colour space project it takes a light's intensity as a gamma value (14 lights
+  like 332). Photo mode corrects both on the Unity light it draws and leaves
+  the number in the panel alone. A project that sets
+  <code>GraphicsSettings.lightsUseLinearIntensity</code> needs, and gets, only the first
+  correction.</li>
+<li>The match holds at the subject (the point under the frame centre the light
+  aims at), from half a meter up to 80 % of the light's range. Surfaces much
+  nearer to the light than the subject read darker than on URP, surfaces far
+  behind it brighter.</li>
 </ul>
 <h2 id="built-in-fallback-no-ppv2">Built-in fallback (no PPv2)<a class="headerlink" href="#built-in-fallback-no-ppv2" title="Permanent link">¶</a></h2>
 <ul>
@@ -295,7 +314,7 @@ pink.</p>
 <a href="../troubleshooting/">Troubleshooting</a></p>
 <nav class="docs-pager" aria-label="Docs pages"><a class="prev" href="../../docs/webgl-mobile-2d/"><span class="dir">Previous</span>WebGL, Mobile &amp; 2D</a><a class="next" href="../../docs/support-matrix/"><span class="dir">Next</span>Platform &amp; Pipeline Support</a></nav>
   </main>
-  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#effect-availability">Effect availability</a></li><li class="h2"><a href="#urp">URP</a></li><li class="h2"><a href="#hdrp">HDRP</a></li><li class="h2"><a href="#built-in-with-post-processing-stack-v2">Built-in with Post Processing Stack v2</a></li><li class="h2"><a href="#built-in-fallback-no-ppv2">Built-in fallback (no PPv2)</a></li><li class="h2"><a href="#aperture-clamping-all-pipelines">Aperture clamping (all pipelines)</a></li><li class="h2"><a href="#demo-materials">Demo materials</a></li></ul></aside>
+  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#effect-availability">Effect availability</a></li><li class="h2"><a href="#urp">URP</a></li><li class="h2"><a href="#hdrp">HDRP</a></li><li class="h2"><a href="#built-in-with-post-processing-stack-v2">Built-in with Post Processing Stack v2</a></li><li class="h2"><a href="#rig-lights-on-built-in-with-and-without-ppv2">Rig lights on Built-in (with and without PPv2)</a></li><li class="h2"><a href="#built-in-fallback-no-ppv2">Built-in fallback (no PPv2)</a></li><li class="h2"><a href="#aperture-clamping-all-pipelines">Aperture clamping (all pipelines)</a></li><li class="h2"><a href="#demo-materials">Demo materials</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="wrap">

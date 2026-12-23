@@ -60,11 +60,11 @@ delete</em>, so the gallery (and your saved looks) survive page reloads.</p>
 <ul>
 <li><strong>Download button</strong> (WebGL only): with photos selected (or none selected
   for everything on the device) the gallery shows <strong>DOWNLOAD ALL</strong> /
-  <strong>DOWNLOAD X IMAGES</strong>. Exactly one image downloads as a plain PNG; several
+  <strong>DOWNLOAD X</strong>. Exactly one image downloads as a plain PNG; several
   download as one or more zip archives named
   <code>PhotoModePro_Captures_&lt;timestamp&gt;.zip</code> (split into <code>_part1</code>, <code>_part2</code>…
   zips for very large selections, so no single archive risks running the
-  browser out of memory; the button then reads <strong>DOWNLOAD PART 2/N</strong>, one press
+  browser out of memory; the button then reads <strong>GET PART 2/N</strong>, one press
   per part).</li>
 <li><strong>Multi-select</strong>: press SELECT, or hold any thumbnail for 0.6 seconds, then click to tick more photos; Esc, CANCEL or unticking
   the last photo leaves selection mode.</li>
@@ -101,7 +101,16 @@ delete</em>, so the gallery (and your saved looks) survive page reloads.</p>
 <li><strong>The back button</strong> works like Esc.</li>
 <li>Panel controls (sliders, toggles, tabs) respond to taps as normal pointer
   input. On a phone or tablet the UI is about 15 % larger.</li>
+<li><strong>Two buttons in the top corner</strong> stand in for the F and H keys. The <strong>X</strong>
+  leaves photo mode. The <strong>eye</strong> hides the UI; it stays, dimmed, and a second
+  tap brings the UI back. They step aside for the side panel and for the
+  handles of a selected sticker, and they are never in a photo.</li>
 </ul>
+<p>If your game has its own button for either, switch ours off on the settings
+asset under <strong>Bindings</strong>: <strong>Touch close button</strong>
+(<code>PhotoModeSettings.ShowTouchCloseButton</code>) and <strong>Touch hide button</strong>
+(<code>PhotoModeSettings.ShowTouchHideButton</code>). Without the hide button, a UI that
+your code hides needs your code to show it again.</p>
 <figure class="shot"><img src="../../assets/img/docs/mobile-portrait.webp" alt="The Camera, Light and Gallery tabs in the portrait layout, each with the panel docked over the toolbar" width="996" height="560" loading="lazy" decoding="async" data-lightbox data-caption="Three tabs in the portrait layout for touch screens."><figcaption>Three tabs in the portrait layout for touch screens.</figcaption></figure>
 <p>Phones have no F key, so give your players a button that opens photo mode. Call
 <code>PhotoModeController.Instance.EnterPhotoMode()</code> from it, as the demo's <strong>PHOTO</strong>

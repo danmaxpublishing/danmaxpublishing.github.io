@@ -64,9 +64,10 @@ properties drive exposure and depth of field <strong>under HDRP only</strong>; o
 Built-in they are inert with respect to the post stack. Photo Mode Pro's model
 works on all three.</p>
 <figure class="shot"><img src="../../assets/img/docs/pro-camera.webp" alt="The adventurer beside the Camera tab with Pro Camera on: Focal Length, Sensor, F-Stop, Shutter, ISO, Lock Exposure and the EV readout" width="737" height="560" loading="lazy" decoding="async" data-lightbox data-caption="Pro Camera on, with a 50 mm lens at f/2.8."><figcaption>Pro Camera on, with a 50 mm lens at f/2.8.</figcaption></figure>
-<p>The rows carry short captions: F-Stop "Lower is blurrier.", Shutter "Longer
-blurs motion.", ISO "Higher adds grain.", and Lock Exposure explains what
-on and off do.</p>
+<p>The rows carry short captions: F-Stop "Lower is blurrier. Needs Depth of
+Field.", Shutter "Longer blurs motion.", ISO "Higher adds grain.", and Lock
+Exposure explains what on and off do. The F-Stop blur shows only with <strong>Depth of
+Field</strong> ticked on the Effects tab.</p>
 <h2 id="lens-and-sensor">Lens and sensor<a class="headerlink" href="#lens-and-sensor" title="Permanent link">¶</a></h2>
 <ul>
 <li><strong>Focal Length</strong> (12–200 mm) and the <strong>sensor preset</strong> (Full Frame, APS-C,
@@ -131,7 +132,10 @@ depth of field, for example) the row stays and still changes what the pipeline
 can do. See <a href="../pipelines/">Per-Pipeline Notes</a>.</p>
 <ul>
 <li><strong>Blades</strong> shapes the bokeh via the aperture blade count where the pipeline
-  supports it (HDRP): 3 to 11 blades, 7 to start with. The row hides elsewhere.</li>
+  supports it (HDRP): 3 to 11 blades, 7 to start with. The row hides elsewhere.
+  The shape comes in between f/2 and f/11: at f/2 and wider HDRP draws the
+  bokeh round whatever the count, as a lens that is wide open does, and at
+  f/11 and narrower it is the full polygon.</li>
 <li>On HDRP the photo camera itself runs in physical mode (focal length,
   sensor, aperture, shutter, ISO and blade count on the camera), so HDRP's
   own physical depth of field responds too. The scene's exposure stays held

@@ -67,13 +67,25 @@ is frozen) and allocates nothing per frame.</p>
 </tr>
 <tr>
 <td><strong>Orbit</strong></td>
-<td>The camera circles the <em>activation point</em> (where photo mode was opened) at an adjustable distance. Look input orbits; forward/back input changes the orbit distance.</td>
+<td>The camera circles what is in the middle of the view, at an adjustable distance. Look input orbits; forward/back input changes the distance.</td>
 </tr>
 </tbody>
 </table></div>
 <p>Switch in the UI's <strong>Camera</strong> tab (Fly / Orbit buttons) or from script. Switching
 preserves the current framing. The starting mode comes from
 <code>PhotoModeSettings.DefaultCameraMode</code>.</p>
+<p>To circle a character, put it in the middle of the view in Fly and press ORBIT.
+The point is picked at that moment and stays put until you enter Orbit again:</p>
+<ol>
+<li>The nearest thing in the middle of the view, within 40 m: a collider, or an
+   object that is only drawn.</li>
+<li>With nothing there and Depth of Field on: the point at its focus distance.</li>
+<li>Otherwise: a point 4 m ahead.</li>
+</ol>
+<p><code>MaxDistance</code> still counts from where photo mode was opened. A subject further
+away than that can be circled only as far as the sphere reaches. With
+<code>EnableCollision</code> on, something between the camera and the point brings the
+camera closer, and the camera stops at a wall or the ground it circles.</p>
 <h2 id="controls">Controls<a class="headerlink" href="#controls" title="Permanent link">¶</a></h2>
 <div class="table-scroll"><table>
 <thead>
@@ -177,7 +189,7 @@ them in the game:</p>
 <p>The sphere clamp is your spoiler/exploit guard. It keeps players from flying
 the camera across the level. The demo scenes use 22 m outdoors, 6 m in the
 room and 15 m in 2D. The activation point is exposed as
-<code>FreeCameraController.Pivot</code>.</p>
+<code>FreeCameraController.Pivot</code>; the point Orbit circles is <code>OrbitPivot</code>.</p>
 </div>
 <h2 id="driving-the-camera-from-script">Driving the camera from script<a class="headerlink" href="#driving-the-camera-from-script" title="Permanent link">¶</a></h2>
 <p><code>PhotoModeController.PhotoCamera</code> returns the <code>FreeCameraController</code> while photo
@@ -193,7 +205,7 @@ mode is active, and <code>null</code> otherwise:</p>
 <span class="w">    </span><span class="n">cam</span><span class="p">.</span><span class="n">Roll</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">10f</span><span class="p">;</span><span class="w">                         </span><span class="c1">// degrees, wrapped to -180..180</span>
 <span class="w">    </span><span class="n">cam</span><span class="p">.</span><span class="n">MoveSpeed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">12f</span><span class="p">;</span><span class="w">                    </span><span class="c1">// meters/second, min 0.1</span>
 
-<span class="w">    </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;Orbit pivot: {cam.Pivot}&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;Orbit pivot: {cam.OrbitPivot}&quot;</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>The component lives on the spawned photo camera GameObject, so

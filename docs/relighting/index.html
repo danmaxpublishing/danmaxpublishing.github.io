@@ -124,6 +124,11 @@ appears.</p>
 Rembrandt, Rim Only, Golden Hour, Moonlight or Practical Warm. Each one also sets
 how much of the scene's own light, sky and ambient stays. What each brings and how
 to make your own is on <a href="../rig-presets/">Light Rig Presets</a>.</p>
+<p>You can try one preset after another: each applies on the first click as long as
+no light was changed since the last preset. When a preset would replace lights of
+your own (you moved, edited, added or removed a light, or loaded a look), it asks
+first. Scene Lights is not a light of the rig, so moving that slider does not make
+a preset ask; the next preset sets it again.</p>
 <p>Everything here that takes lights away asks first. The first press arms the
 button and starts a countdown from 4 seconds, with a white bar that runs out. A
 second press before it ends does it:</p>
@@ -137,7 +142,7 @@ second press before it ends does it:</p>
 </thead>
 <tbody>
 <tr>
-<td>A preset tile, with lights in the rig</td>
+<td>A preset tile, with lights of your own in the rig</td>
 <td>A strip: <strong>REPLACE 3 LIGHTS WITH MOONLIGHT? · 4s</strong></td>
 <td>Replaces the rig</td>
 </tr>
@@ -197,12 +202,21 @@ moves it.</p>
 <ul>
 <li><strong>Type</strong> cycles Point → Spot → Area → Sun where the active pipeline supports
   them (realtime area lights exist on HDRP only; the option is hidden
-  elsewhere).</li>
-<li><strong>Intensity</strong> is entered in Unity intensity units everywhere. HDRP lights in
+  elsewhere). Each type has its own intensity, so a key at 14 does not turn
+  into a sun that burns the scene white: a light starts at the new type's
+  value (Sun 1.5; Spot and Point the value its + button gives, Area a quarter
+  of that), and stepping back to a type gives the intensity it had there. A
+  light added with <strong>+ SUN</strong> moves in to a key light's distance when it stops
+  being a sun.</li>
+<li><strong>Intensity</strong> is entered in Unity intensity units everywhere, and the same
+  number lights the subject about alike on URP, HDRP and Built-in. On Built-in, whose
+  lights fall off differently from URP's and take intensity as a gamma value,
+  photo mode sets the Unity light it draws so that it matches URP at the
+  subject. The row, saved looks and presets keep your number. HDRP lights in
   physical units, so there the readout converts to real photometric values: lumens for point, spot and area lights, lux for directional (large
   values read as "12.5k lm" or "2.0M lm"). HDRP's camera exposure is taken into account, so
-  the same slider position lights the subject about as brightly as on URP and
-  Built-in, in the preview and in the photo. The readout follows every row
+  the same slider position lights the subject about as brightly as on URP
+  (some 10 to 16 % brighter, for every light type), in the preview and in the photo. The readout follows every row
   that changes it, Spot Angle included: a wider cone at the same slider spends
   more lumens.</li>
 <li><strong>Hue / Color Sat</strong> set the light color (saturation 0 is white); the Hue
@@ -269,12 +283,21 @@ never logs a shadow-atlas error.</p>
 <span class="n">key</span><span class="p">.</span><span class="n">Intensity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3f</span><span class="p">;</span>
 <span class="n">rig</span><span class="p">.</span><span class="n">NotifyLightEdited</span><span class="p">(</span><span class="n">key</span><span class="p">);</span>
 
+<span class="c1">// Change the type as the TYPE row does: the light takes the sun&#39;s own intensity.</span>
+<span class="n">rig</span><span class="p">.</span><span class="n">ChangeLightType</span><span class="p">(</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">PhotoModeLightType</span><span class="p">.</span><span class="n">Directional</span><span class="p">);</span>
+
 <span class="c1">// Modify a scene light under the exact-restore contract.</span>
 <span class="kt">var</span><span class="w"> </span><span class="n">snapshot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rig</span><span class="p">.</span><span class="n">TrackSceneLight</span><span class="p">(</span><span class="n">mySceneLight</span><span class="p">);</span>
 <span class="n">mySceneLight</span><span class="p">.</span><span class="n">intensity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1f</span><span class="p">;</span>
 
 <span class="n">controller</span><span class="p">.</span><span class="n">ExitPhotoMode</span><span class="p">();</span><span class="w"> </span><span class="c1">// rig destroyed, mySceneLight restored exactly</span>
 </code></pre></div>
+<p>Setting <code>Type</code> yourself and calling <code>NotifyLightEdited</code> changes only the type
+and keeps the intensity you set. Saved looks and presets load exactly as saved.
+On Built-in, read a light's strength from the model (<code>Intensity</code>), not from
+<code>rig.GetLight(key).intensity</code>: the Unity light holds the matched value.
+<code>rig.HoldsUneditedPreset</code> tells whether the rig is still exactly what the last
+preset put there.</p>
 <p><code>PhotoModeController.ActiveLightingCapabilities</code> reports what the active
 pipeline supports (point/spot/directional/area lights, shadows, physical
 units), so the Light tab hides itself entirely on pipelines with no lighting backend.</p>

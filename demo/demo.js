@@ -44,6 +44,12 @@
     // Tracks the version the deployed Build/ binaries were built from,
     // not the docs version — update only alongside a rebuilt player.
     productVersion: "1.2.1",
+    // The first touch on a touch laptop is no "user gesture" yet, so the browser
+    // refuses the cursor lock once. The demo plays on without it; without this
+    // handler the loader shows an alert box about it.
+    errorHandler: function (message) {
+      return /pointer lock/i.test(String(message));
+    },
     // Post-startup loader faults (WebGL context lost, memory growth failure)
     // are reported through this banner; without it they go only to the
     // console and the canvas just freezes with no on-page message.

@@ -186,8 +186,8 @@ gamepad navigation walks row to row in the order above.</p>
 </tr>
 <tr>
 <td>Distortion</td>
-<td>−100..+100</td>
-<td>Pincushion to barrel.</td>
+<td>−100..+15</td>
+<td>Pincushion to barrel. Barrel ends where the corners would start to show streaks.</td>
 </tr>
 <tr>
 <td>Tilt-Shift</td>
@@ -225,7 +225,9 @@ raising Midtones never darkens the shadows.</p>
 pick one color in the picture and change only it. <strong>Pick Color</strong> and <strong>Color
 Range</strong> choose the hue range (center and width); <strong>Change Hue</strong>,
 <strong>Saturation</strong> and <strong>Brightness</strong> shift it without touching the rest of the
-frame. Eight swatches (Red, Orange, Yellow, Green, Aqua, Blue, Purple, Magenta)
+frame. Change Hue goes 60 degrees either way, to the next color of the wheel:
+further, a smooth area would show a rainbow at the edge of the range. Eight
+swatches (Red, Orange, Yellow, Green, Aqua, Blue, Purple, Magenta)
 set center and width in one click; Pick Color and Change Hue sit on
 hue-gradient tracks and Pick Color shows the chosen range as a band (a range
 that crosses red, such as Red itself, shows at both ends of the track). Greys
@@ -234,7 +236,7 @@ smooth where it crosses the edge of the picked range: the selection reads each
 pixel together with the matching pixels around it, so it fades without
 contour lines. Edges in the picture stay sharp, because a pixel across an edge
 does not match. Turn the
-one red jacket teal; leave the world alone.</p>
+one red jacket yellow; leave the world alone.</p>
 <h2 id="depth-of-field">Depth of field<a class="headerlink" href="#depth-of-field" title="Permanent link">¶</a></h2>
 <p>Turn on <strong>Depth of Field</strong> and two rows appear: Focus Dist and Aperture. It
 starts at 5 m and f/2.8, which keeps a character at third-person distance sharp
@@ -257,12 +259,13 @@ render. A strong blur therefore comes out weaker in a 2x, 4x or
 <p>Every slider draws its full-width track in a muted dark tone (the theme's
 <code>SliderTrackColor</code>), so the range of a row is visible even when nothing is
 filled. Sliders whose range is symmetric about zero (Exposure, Contrast,
-Saturation, Temperature, Distortion, the curve Shadows / Midtones /
+Saturation, Temperature, the curve Shadows / Midtones /
 Highlights rows, the Selective Color Change Hue, Saturation and Brightness
 rows, and Roll on the Camera tab) fill <strong>outward from a centre
 tick</strong> on that track: at neutral they show no fill at all and the tick stays
 visible, a positive value fills to the right of the tick and a negative one
-to the left. One-sided sliders (Vignette, Film Grain, Bloom, Focus Dist) fill from
+to the left. Distortion works the same way with its tick right of the middle,
+because its two sides differ in length. One-sided sliders (Vignette, Film Grain, Bloom, Focus Dist) fill from
 the left end of the track. Cycle controls such as the sensor
 on the Camera tab or the filter on Presets are <strong>‹ LABEL  VALUE ›</strong>
 steppers: the › end, Enter or A steps forward, the ‹ end, a right-click or
