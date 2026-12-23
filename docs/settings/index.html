@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action https://buttondown.com; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Settings Inspector · Photo Mode Pro Documentation</title>
+<meta name="description" content="Everything you tune without code lives on one asset: PhotoModeSettings . Its Inspector groups the settings by topic, shows the unit beside each number and…">
+<link rel="canonical" href="https://danmaxpublishing.github.io/docs/settings/">
+<meta property="og:title" content="Settings Inspector · Photo Mode Pro Documentation">
+<meta property="og:description" content="Everything you tune without code lives on one asset: PhotoModeSettings . Its Inspector groups the settings by topic, shows the unit beside each number and…">
+<meta property="og:url" content="https://danmaxpublishing.github.io/docs/settings/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DanMaxPublishing">
+<meta property="og:image" content="https://danmaxpublishing.github.io/assets/img/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#060b14">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body data-root="../../">
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main">
+  <div class="bar">
+    <a class="brand" href="../../"><img src="../../assets/img/logo-mark.png" alt="" width="30" height="30">DanMax<span class="pub">Publishing</span></a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-menu">☰</button>
+    <ul class="nav-links" id="site-menu">
+      <li><a href="../../photo-mode-pro/">Photo Mode Pro</a></li>
+      <li><a href="../../docs/" aria-current="true">Docs</a></li>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../support/">Support</a></li>
+      <li><a href="../../about/">About</a></li>
+      <li class="nav-cta"><a class="btn btn-primary btn-sm" href="../../photo-mode-pro/#get" data-store-link>Get Photo Mode Pro</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="docs-shell">
+  <aside class="docs-sidebar" aria-label="Documentation">
+    <div class="docs-search">
+      <svg class="mag" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="Search docs…" aria-label="Search documentation">
+      <div class="results" role="listbox"></div>
+    </div>
+    <div class="group"><span class="grp">Getting started</span><ul><li><a href="../../docs/">Overview</a></li><li><a href="../../docs/quick-start/">Quick Start</a></li><li><a href="../../docs/core-concepts/">Core Concepts</a></li></ul></div><div class="group"><span class="grp">Set it up</span><ul><li><a href="../../docs/feature-layout/">Feature Layout &amp; Advanced Controls</a></li><li><a href="../../docs/settings/" aria-current="page">Settings Inspector</a></li><li><a href="../../docs/controls/">Controls &amp; Hotkeys</a></li><li><a href="../../docs/theming/">Theming the UI</a></li><li><a href="../../docs/editor-tools/">Editor Tools</a></li></ul></div><div class="group"><span class="grp">Photo mode tabs</span><ul><li><a href="../../docs/camera/">Camera</a></li><li><a href="../../docs/framing-aids/">Framing Aids</a></li><li><a href="../../docs/physical-camera/">Pro Camera</a></li><li><a href="../../docs/scrubbing/">Animation Frame</a></li><li><a href="../../docs/relighting/">Runtime Relighting</a></li><li><a href="../../docs/rig-presets/">Light Rig Presets</a></li><li><a href="../../docs/effects/">Effects &amp; Depth of Field</a></li><li><a href="../../docs/presets/">Presets</a></li><li><a href="../../docs/luts-and-looks/">Filters &amp; Looks</a></li><li><a href="../../docs/stickers-and-frames/">Stickers &amp; Frames</a></li><li><a href="../../docs/capture/">Capture</a></li><li><a href="../../docs/tiled-capture/">Large Sizes (Tiled Capture)</a></li><li><a href="../../docs/render-layers/">Render Layers (AOV)</a></li><li><a href="../../docs/gallery/">Gallery</a></li></ul></div><div class="group"><span class="grp">Beyond the panel</span><ul><li><a href="../../docs/capture-studio/">Capture Studio &amp; Shot Lists</a></li><li><a href="../../docs/events-and-api/">Events &amp; Scripting</a></li><li><a href="../../docs/integrations/">Integrations</a></li><li><a href="../../docs/webgl-mobile-2d/">WebGL, Mobile &amp; 2D</a></li></ul></div><div class="group"><span class="grp">Reference</span><ul><li><a href="../../docs/pipelines/">Per-Pipeline Notes</a></li><li><a href="../../docs/support-matrix/">Platform &amp; Pipeline Support</a></li><li><a href="../../docs/performance/">Performance</a></li></ul></div><div class="group"><span class="grp">Help</span><ul><li><a href="../../docs/faq/">FAQ</a></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li><li><a href="../../docs/changelog/">Changelog</a></li><li><a href="../../docs/upgrade-guide/">Upgrade Guide</a></li><li><a href="../../docs/blog/">Blog</a></li></ul></div>
+  </aside>
+  <main class="docs-article" id="main" tabindex="-1">
+    <p class="crumbs"><a href="../../">Home</a> / <a href="../../docs/">Docs</a> / Set it up</p>
+    <h1>Settings Inspector</h1>
+
+<p>Everything you tune without code lives on one asset: <code>PhotoModeSettings</code>. Its
+Inspector groups the settings by topic, shows the unit beside each number and
+warns when two choices clash.</p>
+<figure class="shot"><img src="../../assets/img/docs/settings-inspector.webp" alt="The PhotoModeSettings Inspector with its groups open and a short summary on the right of each header" width="415" height="560" loading="lazy" decoding="async" data-lightbox data-caption="The settings asset. Each header sums up its group, open or closed."><figcaption>The settings asset. Each header sums up its group, open or closed.</figcaption></figure>
+<h2 id="make-your-own-copy-first">Make your own copy first<a class="headerlink" href="#make-your-own-copy-first" title="Permanent link">¶</a></h2>
+<p>The package ships a default asset, and the controller prefab already uses it.
+Make a copy for your game:</p>
+<ol>
+<li>Duplicate <code>Assets/PhotoModePro/Content/PhotoModeSettings.asset</code>, or create a
+   fresh one with <strong>Assets &gt; Create &gt; Photo Mode Pro &gt; Settings</strong>.</li>
+<li>Keep the copy outside <code>Assets/PhotoModePro</code>. Importing the package again puts
+   every file it ships back to its shipped state.</li>
+<li>Assign it to <strong>Settings</strong> on your <code>PhotoModeController</code>.</li>
+</ol>
+<p>You can have several, for example one per platform, and swap them from script
+with <code>controller.Settings</code> while photo mode is closed.</p>
+<p>The groups open and close by their header. The header shows the main values of its
+group, so you can read the whole asset without opening anything. You can
+select several settings assets and edit their groups together; the FEATURES
+table edits one asset at a time.</p>
+<h2 id="bindings">Bindings<a class="headerlink" href="#bindings" title="Permanent link">¶</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Field</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open and close</td>
+<td><code>ToggleKey</code> / <code>ToggleButton</code></td>
+<td>F / View (Share)</td>
+</tr>
+<tr>
+<td>Hide the UI</td>
+<td><code>HideUiKey</code> / <code>HideUiButton</code></td>
+<td>H / Y (Triangle)</td>
+</tr>
+<tr>
+<td>Take a photo</td>
+<td><code>CaptureKey</code> / <code>CaptureButton</code></td>
+<td>P / X (Square)</td>
+</tr>
+<tr>
+<td>Previous tab</td>
+<td><code>PrevCategoryKey</code></td>
+<td>Q (gamepad LB, fixed)</td>
+</tr>
+<tr>
+<td>Next tab</td>
+<td><code>NextCategoryKey</code></td>
+<td>E (gamepad RB, fixed)</td>
+</tr>
+<tr>
+<td>Device hints</td>
+<td><code>AdaptiveInputHints</code></td>
+<td>On</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Inspector warns about a key that will not work well: one that photo mode
+already uses for the camera, two hotkeys on the same key, or a hotkey on Enter
+or gamepad A. The rules behind the warnings are on
+<a href="../controls/#rebind-the-hotkeys">Controls &amp; Hotkeys</a>.</p>
+<h2 id="pause">Pause<a class="headerlink" href="#pause" title="Permanent link">¶</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Field</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pause</td>
+<td><code>PauseMode</code></td>
+<td><code>TimeScaleZero</code> (default) freezes the game. <code>Unscaled</code> lets it run on.</td>
+</tr>
+<tr>
+<td>Audio</td>
+<td><code>AudioPauseMode</code></td>
+<td><code>AudioListenerPause</code> (default) pauses the listener. <code>None</code> leaves audio to you.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both are put back exactly on exit. See <a href="../integrations/#audio">Integrations</a>
+for games that drive audio through mixer snapshots.</p>
+<h2 id="camera">Camera<a class="headerlink" href="#camera" title="Permanent link">¶</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Field</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opens in</td>
+<td><code>DefaultCameraMode</code></td>
+<td>Fly (or Orbit)</td>
+</tr>
+<tr>
+<td>Fly speed</td>
+<td><code>MoveSpeed</code></td>
+<td>5 m/s</td>
+</tr>
+<tr>
+<td>Sprint</td>
+<td><code>SprintMultiplier</code></td>
+<td>3 x speed</td>
+</tr>
+<tr>
+<td>Look sensitivity</td>
+<td><code>LookSensitivity</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td>Smoothing</td>
+<td><code>Smoothing</code></td>
+<td>12. <code>0</code> turns it off, <code>50</code> is the snappiest.</td>
+</tr>
+<tr>
+<td>Max distance</td>
+<td><code>MaxDistance</code></td>
+<td>15 m from where photo mode opened. <code>0</code> is unlimited.</td>
+</tr>
+<tr>
+<td>Field of view</td>
+<td><code>MinFov</code> / <code>MaxFov</code></td>
+<td>10 to 120 degrees</td>
+</tr>
+<tr>
+<td>Roll speed</td>
+<td><code>RollSpeed</code></td>
+<td>45 degrees per second</td>
+</tr>
+<tr>
+<td>Collision</td>
+<td><code>EnableCollision</code></td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Radius</td>
+<td><code>CollisionRadius</code></td>
+<td>0.2 m</td>
+</tr>
+<tr>
+<td>Layers</td>
+<td><code>CollisionMask</code></td>
+<td>Everything</td>
+</tr>
+</tbody>
+</table></div>
+<p>What these do in play is on <a href="../camera/">Camera</a>.</p>
+<h2 id="effects">Effects<a class="headerlink" href="#effects" title="Permanent link">¶</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Field</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Effects backend</td>
+<td><code>BackendOverride</code></td>
+<td>Auto</td>
+</tr>
+</tbody>
+</table></div>
+<p>Auto picks the backend from the active render pipeline, and the Inspector says
+which one that is. Force another one only for testing: a backend that is not
+available logs one warning and falls back to Auto. See
+<a href="../pipelines/">Per-Pipeline Notes</a>.</p>
+<h2 id="capture">Capture<a class="headerlink" href="#capture" title="Permanent link">¶</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Field</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Photo size</td>
+<td><code>DefaultSupersample</code></td>
+<td>1x (screen size), 2x or 4x</td>
+</tr>
+<tr>
+<td>Transparent BG</td>
+<td><code>TransparentBackground</code></td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Save folder</td>
+<td><code>CustomSavePath</code></td>
+<td>Empty: the <code>Photos</code> folder under <code>Application.persistentDataPath</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>These are the values photo mode starts with. Players change them on the
+<a href="../capture/">Capture tab</a>.</p>
+<h2 id="decorate">Decorate<a class="headerlink" href="#decorate" title="Permanent link">¶</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Field</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sticker catalog</td>
+<td><code>DecorCatalog</code></td>
+<td>The shipped catalog. With none assigned the Decorate tab is hidden.</td>
+</tr>
+<tr>
+<td>Largest sticker</td>
+<td><code>MaxStickerScale</code></td>
+<td>1 x photo height (0.02 to 2)</td>
+</tr>
+</tbody>
+</table></div>
+<p>See <a href="../stickers-and-frames/#add-your-own-stickers-and-frames">Stickers &amp; Frames</a>
+for a catalog of your own.</p>
+<h2 id="lighting">Lighting<a class="headerlink" href="#lighting" title="Permanent link">¶</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Field</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Max rig lights</td>
+<td><code>MaxRigLights</code></td>
+<td>6 (1 to 16)</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is how many photo lights a player can add on the
+<a href="../relighting/">Light tab</a>.</p>
+<h2 id="visibility">Visibility<a class="headerlink" href="#visibility" title="Permanent link">¶</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Field</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hide game UI</td>
+<td><code>AutoHideGameUi</code></td>
+<td>On: your registered HUD hides when photo mode opens</td>
+</tr>
+<tr>
+<td>Game UI tag</td>
+<td><code>GameUiTag</code></td>
+<td>Empty. Canvases with this tag count as game UI.</td>
+</tr>
+<tr>
+<td>Player tag</td>
+<td><code>PlayerTag</code></td>
+<td>Empty. Objects with this tag count as the player.</td>
+</tr>
+<tr>
+<td>Layers to hide</td>
+<td><code>HiddenLayers</code></td>
+<td>None. The Hide Layers toggle removes these from the photo.</td>
+</tr>
+<tr>
+<td>2D layers to hide</td>
+<td><code>HiddenSortingLayerNames</code></td>
+<td>None. The Hide 2D Layers toggle hides these sorting layers.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The toggles themselves are on <a href="../capture/#hiding-things-for-the-shot">Capture</a>.</p>
+<h2 id="features">Features<a class="headerlink" href="#features" title="Permanent link">¶</a></h2>
+<p>The <strong>FEATURES</strong> table decides which tabs, sections and rows your game has, in
+what order, under which names, and which ones are advanced. It has its own page:
+<a href="../feature-layout/">Feature Layout &amp; Advanced Controls</a>.</p>
+<p>Related: <a href="../feature-layout/">Feature Layout &amp; Advanced Controls</a> ·
+<a href="../controls/">Controls &amp; Hotkeys</a> · <a href="../core-concepts/">Core Concepts</a> ·
+<a href="../editor-tools/">Editor Tools</a></p>
+<nav class="docs-pager" aria-label="Docs pages"><a class="prev" href="../../docs/feature-layout/"><span class="dir">Previous</span>Feature Layout &amp; Advanced Controls</a><a class="next" href="../../docs/controls/"><span class="dir">Next</span>Controls &amp; Hotkeys</a></nav>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#make-your-own-copy-first">Make your own copy first</a></li><li class="h2"><a href="#bindings">Bindings</a></li><li class="h2"><a href="#pause">Pause</a></li><li class="h2"><a href="#camera">Camera</a></li><li class="h2"><a href="#effects">Effects</a></li><li class="h2"><a href="#capture">Capture</a></li><li class="h2"><a href="#decorate">Decorate</a></li><li class="h2"><a href="#lighting">Lighting</a></li><li class="h2"><a href="#visibility">Visibility</a></li><li class="h2"><a href="#features">Features</a></li></ul></aside>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>DanMaxPublishing</h2>
+        <p>Unity tools from a solo developer with 10+ years of shipped
+        commercial projects. Built, documented and supported to hold up in
+        real production.</p>
+      </div>
+      <div>
+        <h2>Product</h2>
+        <ul>
+          <li><a href="../../photo-mode-pro/">Photo Mode Pro</a></li>
+          <li><a href="../../demo/">WebGL demo</a></li>
+          <li><a href="../../photo-mode-pro/#gallery">Screenshots</a></li>
+          <li><a href="../../docs/changelog/">Changelog</a></li>
+          <li><a href="../../roadmap/">Roadmap</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Documentation</h2>
+        <ul>
+          <li><a href="../../docs/quick-start/">Quick Start</a></li>
+          <li><a href="../../docs/faq/">FAQ</a></li>
+          <li><a href="../../docs/troubleshooting/">Troubleshooting</a></li>
+          <li><a href="../../docs/support-matrix/">Support Matrix</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Support</h2>
+        <ul>
+          <li><a href="mailto:support.dan.max@gmail.com">Email support</a></li>
+          <li><a href="https://github.com/danmaxpublishing/danmaxpublishing.github.io/issues" rel="noopener">GitHub Issues</a></li>
+          <li><a href="../../support/">How to get help</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fineprint">© <span data-year>2026</span> Dan Max · DanMaxPublishing.
+    Demo scene art and audio are CC0 (Quaternius, Kenney, Poly Haven, ambientCG,
+    OpenGameArt); full attributions ship in the package. This site loads no
+    external resources and sets no cookies.</p>
+  </div>
+</footer>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

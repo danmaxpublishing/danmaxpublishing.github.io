@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action https://buttondown.com; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Animator &amp; Timeline Scrubbing — Photo Mode Pro Documentation</title>
-<meta name="description" content="Photo mode freezes the world — the scrubber lets you move it, one frame at a time. While photo mode is open, every Animator and every Timeline…">
+<title>Animation Frame (Animator &amp; Timeline) · Photo Mode Pro Documentation</title>
+<meta name="description" content="Photo mode freezes the world. The ANIMATION section of the Camera tab lets you move it again, one frame at a time. While photo mode is open, every Animator…">
 <link rel="canonical" href="https://danmaxpublishing.github.io/docs/scrubbing/">
-<meta property="og:title" content="Animator &amp; Timeline Scrubbing — Photo Mode Pro Documentation">
-<meta property="og:description" content="Photo mode freezes the world — the scrubber lets you move it, one frame at a time. While photo mode is open, every Animator and every Timeline…">
+<meta property="og:title" content="Animation Frame (Animator &amp; Timeline) · Photo Mode Pro Documentation">
+<meta property="og:description" content="Photo mode freezes the world. The ANIMATION section of the Camera tab lets you move it again, one frame at a time. While photo mode is open, every Animator…">
 <meta property="og:url" content="https://danmaxpublishing.github.io/docs/scrubbing/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="DanMaxPublishing">
@@ -42,33 +42,37 @@
       <input type="search" placeholder="Search docs…" aria-label="Search documentation">
       <div class="results" role="listbox"></div>
     </div>
-    <div class="group"><span class="grp">Getting started</span><ul><li><a href="../../docs/">Overview</a></li><li><a href="../../docs/quick-start/">Quick Start</a></li><li><a href="../../docs/core-concepts/">Core Concepts</a></li></ul></div><div class="group"><span class="grp">Guides</span><ul><li><a href="../../docs/camera/">Camera</a></li><li><a href="../../docs/physical-camera/">Physical Camera</a></li><li><a href="../../docs/relighting/">Runtime Relighting</a></li><li><a href="../../docs/effects/">Effects &amp; Depth of Field</a></li><li><a href="../../docs/presets/">Presets</a></li><li><a href="../../docs/luts-and-looks/">LUT Filters &amp; Looks</a></li><li><a href="../../docs/capture/">Capture</a></li><li><a href="../../docs/capture-studio/">Capture Studio &amp; Shot Lists</a></li><li><a href="../../docs/render-layers/">Render Layers (AOV)</a></li><li><a href="../../docs/tiled-capture/">Tiled Capture</a></li><li><a href="../../docs/stickers-and-frames/">Stickers &amp; Frames</a></li><li><a href="../../docs/gallery/">Gallery</a></li><li><a href="../../docs/scrubbing/" aria-current="page">Animation Scrubbing</a></li><li><a href="../../docs/events-and-api/">Events &amp; Scripting</a></li><li><a href="../../docs/theming/">Theming the UI</a></li><li><a href="../../docs/webgl-mobile-2d/">WebGL, Mobile &amp; 2D</a></li></ul></div><div class="group"><span class="grp">Reference</span><ul><li><a href="../../docs/integrations/">Integrations</a></li><li><a href="../../docs/pipelines/">Per-Pipeline Notes</a></li><li><a href="../../docs/support-matrix/">Platform &amp; Pipeline Support</a></li><li><a href="../../docs/performance/">Performance</a></li></ul></div><div class="group"><span class="grp">Help</span><ul><li><a href="../../docs/faq/">FAQ</a></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li><li><a href="../../docs/changelog/">Changelog</a></li><li><a href="../../docs/upgrade-guide/">Upgrade Guide</a></li><li><a href="../../docs/blog/">Blog</a></li></ul></div>
+    <div class="group"><span class="grp">Getting started</span><ul><li><a href="../../docs/">Overview</a></li><li><a href="../../docs/quick-start/">Quick Start</a></li><li><a href="../../docs/core-concepts/">Core Concepts</a></li></ul></div><div class="group"><span class="grp">Set it up</span><ul><li><a href="../../docs/feature-layout/">Feature Layout &amp; Advanced Controls</a></li><li><a href="../../docs/settings/">Settings Inspector</a></li><li><a href="../../docs/controls/">Controls &amp; Hotkeys</a></li><li><a href="../../docs/theming/">Theming the UI</a></li><li><a href="../../docs/editor-tools/">Editor Tools</a></li></ul></div><div class="group"><span class="grp">Photo mode tabs</span><ul><li><a href="../../docs/camera/">Camera</a></li><li><a href="../../docs/framing-aids/">Framing Aids</a></li><li><a href="../../docs/physical-camera/">Pro Camera</a></li><li><a href="../../docs/scrubbing/" aria-current="page">Animation Frame</a></li><li><a href="../../docs/relighting/">Runtime Relighting</a></li><li><a href="../../docs/rig-presets/">Light Rig Presets</a></li><li><a href="../../docs/effects/">Effects &amp; Depth of Field</a></li><li><a href="../../docs/presets/">Presets</a></li><li><a href="../../docs/luts-and-looks/">Filters &amp; Looks</a></li><li><a href="../../docs/stickers-and-frames/">Stickers &amp; Frames</a></li><li><a href="../../docs/capture/">Capture</a></li><li><a href="../../docs/tiled-capture/">Large Sizes (Tiled Capture)</a></li><li><a href="../../docs/render-layers/">Render Layers (AOV)</a></li><li><a href="../../docs/gallery/">Gallery</a></li></ul></div><div class="group"><span class="grp">Beyond the panel</span><ul><li><a href="../../docs/capture-studio/">Capture Studio &amp; Shot Lists</a></li><li><a href="../../docs/events-and-api/">Events &amp; Scripting</a></li><li><a href="../../docs/integrations/">Integrations</a></li><li><a href="../../docs/webgl-mobile-2d/">WebGL, Mobile &amp; 2D</a></li></ul></div><div class="group"><span class="grp">Reference</span><ul><li><a href="../../docs/pipelines/">Per-Pipeline Notes</a></li><li><a href="../../docs/support-matrix/">Platform &amp; Pipeline Support</a></li><li><a href="../../docs/performance/">Performance</a></li></ul></div><div class="group"><span class="grp">Help</span><ul><li><a href="../../docs/faq/">FAQ</a></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li><li><a href="../../docs/changelog/">Changelog</a></li><li><a href="../../docs/upgrade-guide/">Upgrade Guide</a></li><li><a href="../../docs/blog/">Blog</a></li></ul></div>
   </aside>
   <main class="docs-article" id="main" tabindex="-1">
-    <p class="crumbs"><a href="../../">Home</a> / <a href="../../docs/">Docs</a> / Guides</p>
-    <h1>Animator &amp; Timeline Scrubbing</h1>
+    <p class="crumbs"><a href="../../">Home</a> / <a href="../../docs/">Docs</a> / Photo mode tabs</p>
+    <h1>Animation Frame (Animator &amp; Timeline)</h1>
 
-<p>Photo mode freezes the world — the scrubber lets you move it, one frame at a
-time. While photo mode is open, every Animator and every Timeline
-(PlayableDirector) in the scene is snapshotted and halted, and the Camera
-tab's <strong>SCRUB</strong> controls step any of them to an exact frame: catch the apex of
-a jump, the crack of an impact, the exact blink you want.</p>
+<p>Photo mode freezes the world. The <strong>ANIMATION</strong> section of the
+<a href="../camera/">Camera tab</a> lets you move it again, one frame at a time. While photo mode is open, every Animator
+and every Timeline (PlayableDirector) in the scene is snapshotted and halted,
+and the ANIMATION rows step any of them to an exact frame: catch the apex of
+a jump, the crack of an impact, the exact blink you want. In code this is the
+scrubber (<code>PhotoModeController.Scrubber</code>).</p>
+<figure class="shot"><img src="../../assets/img/docs/animation-section.webp" alt="The ANIMATION section with the adventurer as the target, stopped in the middle of a jump" width="996" height="560" loading="lazy" decoding="async" data-lightbox data-caption="The adventurer picked as the target, held in mid-jump with the Frame slider."><figcaption>The adventurer picked as the target, held in mid-jump with the Frame slider.</figcaption></figure>
 <ul>
-<li><strong>TARGET</strong> cycles the scrubbable things in the scene.</li>
-<li><strong>Scrub</strong> samples the target deterministically — the same slider value
-  always lands on the same pose, even at <code>timeScale = 0</code>, forwards or
+<li><strong>TARGET</strong> cycles NONE, then each animated thing in the scene, then NONE
+  again (a right-click steps back). With a target picked it reads, for example,
+  <strong>TARGET 3/4</strong> and the object's name.</li>
+<li><strong>Frame</strong> moves through the animation; the readout is in seconds. The same
+  slider value always gives the same pose, even at <code>timeScale = 0</code>, forwards or
   backwards.</li>
 <li>Physics is frozen for the session (rigidbodies go kinematic), so ragdolls
   and props hold still while you work.</li>
 </ul>
 <h2 id="what-the-freeze-covers">What the freeze covers<a class="headerlink" href="#what-the-freeze-covers" title="Permanent link">¶</a></h2>
-<p>Animators and directors are the scrubbable targets, but the session freeze
+<p>Animators and directors are the targets you can pose, but the session freeze
 holds more of the scene still: legacy <code>Animation</code> components, particle
 systems, trail renderers (existing points are held and emission is frozen),
 VFX Graph effects, <code>Cloth</code> simulation and <code>NavMeshAgent</code> movement. Those are
-frozen for the session and released on exit; they cannot be scrubbed.
-Animation events are suppressed while you scrub, so stepping through an event
-frame does not fire footstep sounds or gameplay callbacks.</p>
+frozen for the session and released on exit; the Frame slider cannot move
+them. Animation events are suppressed while you move the slider, so stepping
+through an event frame does not fire footstep sounds or gameplay callbacks.</p>
 <h2 id="what-restores-on-exit">What restores on exit<a class="headerlink" href="#what-restores-on-exit" title="Permanent link">¶</a></h2>
 <p>The scrubber undoes its own writes and nothing else:</p>
 <ul>
@@ -77,7 +81,7 @@ frame does not fire footstep sounds or gameplay callbacks.</p>
   velocities, and the paused particle, trail and VFX state.</li>
 <li><strong>Animator update modes are never written</strong>, so they are never restored
   either; whatever your game set stays in force.</li>
-<li><strong>States replay only on targets you actually scrubbed.</strong> A target you never
+<li><strong>States replay only on targets you actually moved.</strong> A target you never
   touched was only slowed, never re-posed, so it resumes from wherever it was
   instead of snapping back to its session-start state. In <code>Unscaled</code> pause
   mode this also means mid-session changes your still-running game made to an
@@ -85,11 +89,11 @@ frame does not fire footstep sounds or gameplay callbacks.</p>
 </ul>
 <h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">¶</a></h2>
 <ul>
-<li><strong>Base layer only.</strong> Scrubbing samples an Animator's layer 0 state; upper
+<li><strong>Base layer only.</strong> The Frame slider samples an Animator's layer 0 state; upper
   layers keep their frozen pose and do not follow the slider.</li>
 <li><strong>Hand-built PlayableGraphs.</strong> Only <code>PlayableDirector</code> components are
   discovered. A <code>PlayableGraph</code> your own code creates and plays is neither
-  frozen nor offered as a scrub target.</li>
+  frozen nor offered as a target.</li>
 <li><strong>Timeline audio goes silent.</strong> Pausing a playing <code>PlayableDirector</code> also
   silences its Timeline <code>AudioTrack</code> output for the whole session, regardless
   of the <code>AudioPauseMode</code> setting. See
@@ -97,7 +101,9 @@ frame does not fire footstep sounds or gameplay callbacks.</p>
 </ul>
 <p>From script: <code>PhotoModeController.Instance.Scrubber</code> exposes <code>Targets</code> and
 <code>Scrub(target, normalizedTime)</code>.</p>
-<nav class="docs-pager" aria-label="Docs pages"><a class="prev" href="../../docs/gallery/"><span class="dir">Previous</span>Gallery</a><a class="next" href="../../docs/events-and-api/"><span class="dir">Next</span>Events &amp; Scripting</a></nav>
+<p>Related: <a href="../camera/">Camera</a> · <a href="../capture/">Capture</a> ·
+<a href="../integrations/#audio">Integrations</a> · <a href="../events-and-api/">Events &amp; Scripting</a></p>
+<nav class="docs-pager" aria-label="Docs pages"><a class="prev" href="../../docs/physical-camera/"><span class="dir">Previous</span>Pro Camera</a><a class="next" href="../../docs/relighting/"><span class="dir">Next</span>Runtime Relighting</a></nav>
   </main>
   <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#what-the-freeze-covers">What the freeze covers</a></li><li class="h2"><a href="#what-restores-on-exit">What restores on exit</a></li><li class="h2"><a href="#limitations">Limitations</a></li></ul></aside>
 </div>

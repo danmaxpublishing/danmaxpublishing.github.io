@@ -26,7 +26,7 @@
   "name": "Photo Mode Pro",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Windows, macOS, Linux (Unity 2021.3 LTS or newer)",
-  "softwareVersion": "1.1.6",
+  "softwareVersion": "1.2.1",
   "description": "A AAA-style photo mode for Unity: pause the game, fly the camera, grade the shot, capture a supersampled PNG. URP, HDRP and Built-in from one prefab.",
   "image": "https://danmaxpublishing.github.io/assets/img/og-share.jpg",
   "url": "https://danmaxpublishing.github.io/photo-mode-pro/",
@@ -58,7 +58,7 @@
   <div class="hero-veil"></div>
   <div class="wrap center">
     <img class="product-mark" src="../assets/img/pmp-logo-mark.webp" alt="" width="76" height="76">
-    <p class="eyebrow" style="justify-content:center">Photo Mode Pro · v1.1.6</p>
+    <p class="eyebrow" style="justify-content:center">Photo Mode Pro</p>
     <h1>One prefab. <em>Every pipeline.</em> <br>The photo mode your players expect.</h1>
     <p class="lead" style="margin-inline:auto">Press one button: the game pauses, a free
     camera takes over, a clean dark UI slides in, and a supersampled PNG lands on disk.
@@ -68,10 +68,10 @@
       <a class="btn btn-orange" href="../demo/">▶ Try it in your browser</a>
       <a class="btn btn-ghost" href="../docs/quick-start/">Quick Start guide</a>
     </div>
-    <p class="meta-note">Unity 2021.3 LTS → Unity 6 · URP, HDRP &amp; Built-in · Mono &amp; IL2CPP · desktop, WebGL &amp; mobile touch</p>
+    <p class="meta-note">Unity 2021.3 LTS → Unity 6 · URP, HDRP &amp; Built-in · Mono &amp; IL2CPP · desktop, WebGL &amp; Android touch</p>
     <figure class="shot reveal" style="margin-top:48px">
       <div class="frame glow">
-        <img src="../assets/img/shots/ui_overlay.webp" alt="Photo Mode Pro in the demo scene: camera panel with fly/orbit toggle, FOV, roll and speed sliders, capture dock and hotkey hint chips" width="1800" height="1012" data-lightbox data-caption="The photo mode UI, captured from the real product.">
+        <img src="../assets/img/shots/ui_overlay.webp" alt="Photo Mode Pro in the demo scene: the side panel on the Camera tab, the toolbar and the key hints" width="1800" height="1012" data-lightbox data-caption="The photo mode UI, captured from the real product.">
       </div>
       <figcaption>An in-game capture of the UI you ship, not a mockup.</figcaption>
     </figure>
@@ -81,45 +81,78 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">New in 1.1</p>
-      <h2>Capture like an offline renderer, on any pipeline</h2>
+      <p class="eyebrow">Seven tabs</p>
+      <h2>What your players can do</h2>
+      <p class="lead">One toolbar, seven tabs. Every card links to its page in the manual.</p>
     </div>
+    <!-- picture slot: tabs-strip.webp -->
     <div class="grid grid-3 reveal-stagger" style="margin-bottom:56px">
       <div class="card hoverable">
-        <h3>Relight the shot, live</h3>
-        <p>A six-light virtual rig players place while the game is paused: key, fill,
-        rim and practical presets in photometric units, orbit-and-aim gizmos, and a
-        scene dimmer so the new lighting reads. Everything restores exactly on exit.</p>
+        <h3>Camera</h3>
+        <p>Fly and orbit modes, sprint, smoothing, FOV zoom, roll, optional collision and a distance clamp. The AAA control split: sticks fly the camera, D-pad drives the UI; on desktop, hold RMB to look. Guides, a horizon line and a warning for blown-out parts help with the framing and are never in the photo.</p>
+        <p style="margin-top:10px"><a href="../docs/camera/">Camera →</a></p>
       </div>
       <div class="card hoverable">
-        <h3>Export render layers</h3>
-        <p>Every capture can also write depth EXR, normals EXR, albedo, per-object ID
-        mattes with a JSON sidecar, and a clean-alpha pass. Unity documents this set
-        as HDRP-only; here it works on URP and Built-in too.</p>
+        <h3>Light</h3>
+        <p>Add key, fill, rim, practical and sun lights around the subject, drag them on the picture, and dim the scene. Or apply one of six rig presets.</p>
+        <p style="margin-top:10px"><a href="../docs/relighting/">Runtime relighting →</a></p>
       </div>
       <div class="card hoverable">
-        <h3>Capture bigger than your GPU</h3>
-        <p>8K, 16K or 32K images rendered as tiles and streamed into one PNG.
-        Screen-space effects that would seam are suppressed with the reason shown,
-        and HDRP's auto-exposure is metered and locked so tiles match.</p>
+        <h3>Effects</h3>
+        <p>Exposure (EV), contrast, saturation, temperature, vignette, film grain and bokeh depth of field with focus distance and a perceptual log f-stop slider. Bloom, tilt-shift and more beside them. Curves and Selective Color for the fine work.</p>
+        <p style="margin-top:10px"><a href="../docs/effects/">Effects &amp; depth of field →</a></p>
       </div>
       <div class="card hoverable">
-        <h3>A physical camera model</h3>
-        <p>Sensor presets, focal length, f-stop, shutter and ISO with real coupling:
-        stop down and the exposure compensates, slow the shutter and motion blur
-        follows, push ISO and grain rises. On HDRP it drives the native physical camera.</p>
+        <h3>Presets</h3>
+        <p>Six built-in looks, 24 filters, and looks that players save themselves, with their lights and stickers.</p>
+        <p style="margin-top:10px"><a href="../docs/presets/">Presets →</a></p>
       </div>
       <div class="card hoverable">
-        <h3>An editor Capture Studio</h3>
-        <p>The same engine drives an editor window: bookmarks, shot lists across
-        resolutions and grades, and headless batch capture for CI. The screenshots on
-        this page came out of it.</p>
+        <h3>Decorate</h3>
+        <p>48 stickers and 12 photo frames. Move, scale, turn, tint and layer them with a mouse, a gamepad or two fingers.</p>
+        <p style="margin-top:10px"><a href="../docs/stickers-and-frames/">Stickers &amp; frames →</a></p>
       </div>
       <div class="card hoverable">
-        <h3>Gallery, scrubbing, LUTs</h3>
-        <p>In-game gallery with reframe-to-shot, animation scrubbing while frozen,
-        RGB curves and an HSL qualifier, 24 LUT filters with .cube import and export,
-        histogram, focus peaking, zebras. WebGL, Android touch and 2D games included.</p>
+        <h3>Capture</h3>
+        <p>1×/2×/4× supersampling, or 8K, 16K and 32K images rendered as tiles and streamed into one PNG while the game keeps running. Async readback where possible, transparent background for key art and collision-safe file names.</p>
+        <p style="margin-top:10px"><a href="../docs/capture/">Capture →</a></p>
+      </div>
+      <div class="card hoverable">
+        <h3>Gallery</h3>
+        <p>Every photo in the game: favorites, sorting, multi-select, a full-size viewer, and downloads in the browser.</p>
+        <p style="margin-top:10px"><a href="../docs/gallery/">Gallery →</a></p>
+      </div>
+      <div class="card hoverable">
+        <h3>Pro Camera</h3>
+        <p>Sensor presets, focal length, f-stop, shutter and ISO with real coupling: stop down and the exposure compensates, slow the shutter and motion blur follows, push ISO and grain rises.</p>
+        <p style="margin-top:10px"><a href="../docs/physical-camera/">Pro Camera →</a></p>
+      </div>
+      <div class="card hoverable">
+        <h3>Animation frame</h3>
+        <p>Everything is frozen, but a character or a Timeline can still be moved to the exact frame you want.</p>
+        <p style="margin-top:10px"><a href="../docs/scrubbing/">Animation frame →</a></p>
+      </div>
+    </div>
+    <div class="section-head">
+      <p class="eyebrow">You decide</p>
+      <h2>Give your game the photo mode it needs</h2>
+    </div>
+    <!-- picture slot: feature-layout.webp -->
+    <div class="grid grid-3 reveal-stagger" style="margin-bottom:56px">
+      <div class="card hoverable">
+        <h3>Pick your features</h3>
+        <p>Switch off any tab, section or row in one table. Reorder and rename the rest, add captions, and add tabs and rows of your own.</p>
+        <p style="margin-top:10px"><a href="../docs/feature-layout/">Feature layout →</a></p>
+      </div>
+      <div class="card hoverable">
+        <h3>Simple first, pro on request</h3>
+        <p>Players start with a short panel. One Advanced Controls switch brings Pro Camera, curves, the histogram and layer export. Your code can lock it, for example behind a paid tier.</p>
+        <p style="margin-top:10px"><a href="../docs/feature-layout/#advanced-controls">Advanced controls →</a></p>
+      </div>
+      <div class="card hoverable">
+        <h3>Make it look like your game</h3>
+        <p>Colors, font, icons, motion and sounds come from one theme asset. Keys, pause behavior and camera limits sit on one settings asset.</p>
+        <p style="margin-top:10px"><a href="../docs/theming/">Theming →</a></p>
       </div>
     </div>
     <div class="section-head">
@@ -128,28 +161,11 @@
     </div>
     <div class="grid grid-3 reveal-stagger">
       <div class="card hoverable">
-        <h3>A real free camera</h3>
-        <p>Fly and orbit modes, sprint, smoothing, FOV zoom, roll, optional collision
-        and a distance clamp. The AAA control split: sticks always fly the camera,
-        D-pad drives the UI; on desktop, hold RMB to look.</p>
-      </div>
-      <div class="card hoverable">
-        <h3>Grade in real units</h3>
-        <p>Exposure (EV), contrast, saturation, temperature, vignette, film grain and
-        bokeh depth of field with focus distance and a perceptual log f-stop slider.
-        Six presets ship with it, and you can add your own as ScriptableObjects.</p>
-      </div>
-      <div class="card hoverable">
-        <h3>Capture done right</h3>
-        <p>1×/2×/4× supersampling, async readback where possible, transparent
-        background for key art, collision-safe file names, capture flash + thumbnail
-        toast, and an <code>OnPhotoCaptured(path, thumbnail)</code> event.</p>
-      </div>
-      <div class="card hoverable">
-        <h3>Your frame rate won't notice</h3>
-        <p>Zero per-frame GC allocations while open, slider drags included. Allocation
-        gates in the release test suite keep the idle paths at zero. While closed,
-        nothing runs but a toggle poll.</p>
+        <h3>Set up in minutes</h3>
+        <p>The Setup Wizard checks your project with green/yellow/red lights and
+        one-click fixes, then adds the configured prefab to your scene. About two
+        minutes in most projects.</p>
+        <p style="margin-top:10px"><a href="../docs/quick-start/">Quick Start →</a></p>
       </div>
       <div class="card hoverable">
         <h3>Exit restores everything, exactly</h3>
@@ -157,12 +173,30 @@
         Renderers are hidden, not GameObjects, so physics never pops. Loading a new
         scene auto-closes it cleanly (additive loads leave it open). Works with or
         without an EventSystem.</p>
+        <p style="margin-top:10px"><a href="../docs/core-concepts/">Core concepts →</a></p>
       </div>
       <div class="card hoverable">
-        <h3>Set up in minutes</h3>
-        <p>The Setup Wizard checks your project with green/yellow/red lights and
-        one-click fixes, then adds the configured prefab to your scene. About two
-        minutes in most projects.</p>
+        <h3>Your frame rate won't notice</h3>
+        <p>Zero per-frame GC allocations while open and idle. Allocation
+        gates in the release test suite keep the idle paths at zero. While closed,
+        nothing runs but a toggle poll.</p>
+        <p style="margin-top:10px"><a href="../docs/performance/">Performance →</a></p>
+      </div>
+      <div class="card hoverable">
+        <h3>Everything from code</h3>
+        <p>Open and close it from your pause menu, get each photo's path in an event, and drive lights, looks and layout from script.</p>
+        <p style="margin-top:10px"><a href="../docs/events-and-api/">Events &amp; scripting →</a></p>
+      </div>
+      <div class="card hoverable">
+        <h3>Capture Studio in the editor</h3>
+        <p>The same engine drives an editor window: bookmarks, shot lists across
+        resolutions and grades, and headless batch capture for CI.</p>
+        <p style="margin-top:10px"><a href="../docs/capture-studio/">Capture Studio →</a></p>
+      </div>
+      <div class="card hoverable">
+        <h3>Layers for editing software</h3>
+        <p>Save depth, normals, albedo and object-ID mattes beside a photo, on URP and Built-in as well as HDRP.</p>
+        <p style="margin-top:10px"><a href="../docs/render-layers/">Render layers →</a></p>
       </div>
     </div>
   </div>
@@ -196,8 +230,9 @@
       <p class="eyebrow">Six looks, one click</p>
       <h2>Six looks that ship in the box</h2>
       <p class="lead">Clean, Noir, Vivid, Warm, Cool and Vintage. Each one is graded in
-      natural units and applied through your pipeline's own post-processing. Every image
-      below is a real capture from the demo scene.</p>
+      natural units and applied through your pipeline's own post-processing. On top of them come
+      <a href="../docs/luts-and-looks/">24 filters</a> and the looks your players save.
+      Every image below is a real capture from the demo scene.</p>
     </div>
     <div data-preset-gallery class="reveal">
       <div class="preset-tabs" role="tablist" aria-label="Preset looks">
@@ -235,8 +270,8 @@
         that walks true log stops from f/0.7 to f/16. Equal slider travel means equal
         stops, the way a real lens behaves. Most assets settle for a linear blur
         amount.</p>
-        <p style="color:var(--muted)">Shot at f/1.4, focused on the adventurer. The
-        depth of field runs through your pipeline's own DoF (URP, HDRP or PPv2), so it
+        <p style="color:var(--muted)"><a href="../docs/effects/#depth-of-field">Depth of
+        field</a> runs through your pipeline's own DoF (URP, HDRP or PPv2), so it
         matches the rest of your game.</p>
       </div>
       <figure class="shot reveal">
@@ -266,7 +301,8 @@
         <p style="color:var(--muted)">The checkerboard you see is this website; the
         transparency is the PNG. Supported on URP and Built-in. HDRP hides the toggle,
         because it can't produce clean alpha without changing your HDRP asset; better
-        to find that out here than in your bug tracker.</p>
+        to find that out here than in your bug tracker. See
+        <a href="../docs/capture/#transparent-background">Transparent background</a>.</p>
       </div>
     </div>
     <div class="grid grid-2" style="align-items:center;gap:44px;margin-top:72px">
@@ -275,10 +311,11 @@
         <h2>More pixels than your monitor has</h2>
         <p class="lead" style="margin-bottom:18px">Captures render at 1×, 2× or 4× of the
         screen resolution, so a 1080p session can write a 7680×4320 PNG. Zoom in later
-        and the detail is really there.</p>
+        and the detail is really there. <a href="../docs/tiled-capture/">Large
+        sizes</a> go on to 16K and 32K, up to 30720 pixels on the long edge.</p>
         <p style="color:var(--muted)">The loupe compares the same spot of one shot at 1×
         and 4×. Async readback, where the platform supports it, keeps the game responsive
-        while the big captures are written.</p>
+        while the big captures are written. In a browser the largest size is 8K.</p>
       </div>
       <figure class="shot reveal">
         <div class="frame">
@@ -316,11 +353,21 @@
           <tr><td>Exposure</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td></tr>
           <tr><td>Contrast</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td></tr>
           <tr><td>Saturation</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td></tr>
-          <tr><td>Temperature</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td><td class="n">—</td></tr>
+          <tr><td>Temperature</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td><td class="n"><span aria-hidden="true">–</span><span class="sr-only">no</span></td></tr>
+          <tr><td>Tint</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td></tr>
           <tr><td>Vignette</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td></tr>
-          <tr><td>Film grain</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td><td class="n">—</td></tr>
-          <tr><td>Depth of field</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td><td class="n">—</td></tr>
-          <tr><td>Transparent capture</td><td class="y">✔</td><td class="n">—</td><td class="y">✔</td><td class="y">✔</td></tr>
+          <tr><td>Film grain</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td><td class="n"><span aria-hidden="true">–</span><span class="sr-only">no</span></td></tr>
+          <tr><td>Depth of field</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td><td class="n"><span aria-hidden="true">–</span><span class="sr-only">no</span></td></tr>
+          <tr><td>Bloom</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td><td class="n"><span aria-hidden="true">–</span><span class="sr-only">no</span></td></tr>
+          <tr><td>Chromatic aberration</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td><td class="n"><span aria-hidden="true">–</span><span class="sr-only">no</span></td></tr>
+          <tr><td>Lens distortion</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td><td class="n"><span aria-hidden="true">–</span><span class="sr-only">no</span></td></tr>
+          <tr><td>Motion blur</td><td class="y">✔</td><td class="y">✔</td><td class="n"><span aria-hidden="true">–</span><span class="sr-only">no</span></td><td class="n"><span aria-hidden="true">–</span><span class="sr-only">no</span></td></tr>
+          <tr><td>RGB curves</td><td class="y">✔</td><td class="y">✔</td><td class="n"><span aria-hidden="true">–</span><span class="sr-only">no</span></td><td class="n"><span aria-hidden="true">–</span><span class="sr-only">no</span></td></tr>
+          <tr><td>Tilt-shift</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td></tr>
+          <tr><td>Sharpen</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td></tr>
+          <tr><td>Selective Color</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td></tr>
+          <tr><td>24 filters</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td><td class="y">✔</td></tr>
+          <tr><td>Transparent capture</td><td class="y">✔</td><td class="n"><span aria-hidden="true">–</span><span class="sr-only">no</span></td><td class="y">✔</td><td class="y">✔</td></tr>
         </tbody>
       </table>
     </div>
@@ -355,18 +402,18 @@
         <p class="eyebrow">Engineering</p>
         <h2>Built like a system, <br>not a script</h2>
         <ul style="list-style:none;display:grid;gap:14px;margin-top:22px">
-          <li class="card" style="padding:16px 20px"><strong>Zero per-frame GC</strong><span style="color:var(--muted)"> while open and idle, and while dragging sliders. Allocation gates in the release tests keep the idle paths at zero.</span></li>
+          <li class="card" style="padding:16px 20px"><strong>Zero per-frame GC</strong><span style="color:var(--muted)"> while open and idle. Allocation gates in the release tests keep the idle paths at zero.</span></li>
           <li class="card" style="padding:16px 20px"><strong>Exact state restoration</strong><span style="color:var(--muted)"> of time scale, audio, cursor and camera; auto-close on full scene loads and unloads (additive streaming leaves the session open).</span></li>
           <li class="card" style="padding:16px 20px"><strong>Plays nice</strong><span style="color:var(--muted)"> with Cinemachine and URP camera stacking. It never moves your gameplay camera; it spawns its own.</span></li>
-          <li class="card" style="padding:16px 20px"><strong>Tested on Unity 2021.3, 2022.3 and Unity 6</strong><span style="color:var(--muted)">, including an IL2CPP build with high managed stripping.</span></li>
-          <li class="card" style="padding:16px 20px"><strong>Both input systems</strong><span style="color:var(--muted)">: new Input System, legacy Input Manager, or Both. Hint chips update when you remap.</span></li>
+          <li class="card" style="padding:16px 20px"><strong>Tested on Unity 2021.3, 2022.3 and Unity 6</strong><span style="color:var(--muted)">, on Unity 6 also with IL2CPP and high managed stripping.</span></li>
+          <li class="card" style="padding:16px 20px"><strong>Both input systems</strong><span style="color:var(--muted)">: new Input System, legacy Input Manager, or Both. Hint chips update when you remap and follow the device in use.</span></li>
         </ul>
       </div>
       <div>
         <p class="eyebrow">Integration</p>
         <h2>Three lines, or none</h2>
         <p class="lead" style="margin:14px 0 18px">Drop the prefab and you're done. If
-        you want to script it, the public API is small, XML-documented and stable.</p>
+        you want to script it, the public API is small and XML-documented.</p>
         <pre><code>using PhotoModePro;
 
 // Open and close from your pause menu:
@@ -393,18 +440,18 @@ PhotoModeController.Instance.OnPhotoCaptured += (path, thumb) =>
       <h2>From import to first photo</h2>
       <p class="lead">The Setup Wizard checks your project, fixes what it can with one
       click, and adds the configured prefab to your scene. Most projects are taking
-      photos about two minutes after import.</p>
+      photos about two minutes after import. See the <a href="../docs/quick-start/">Quick Start</a>.</p>
     </div>
     <div class="grid grid-2 reveal-stagger">
       <figure class="shot">
         <div class="frame">
           <img src="../assets/img/promo/wizard-card.webp" alt="The Setup Wizard window with six green checks: render pipeline, effects backend, input handling, Cinemachine, TextMesh Pro essentials and demo assets" width="1920" height="1080" data-lightbox data-caption="Six project checks, one-click fixes, one button to add it to the scene." loading="lazy">
         </div>
-        <figcaption>The wizard, at Tools → Photo Mode Pro → Setup.</figcaption>
+        <figcaption>The wizard, at Tools → Photo Mode Pro → Setup Wizard.</figcaption>
       </figure>
       <figure class="shot">
         <div class="frame">
-          <img src="../assets/img/promo/how-it-works.webp" alt="Four steps from import to PNG: run the setup wizard, press P in play mode, frame and grade the shot, supersampled PNG on disk" width="1920" height="1080" data-lightbox data-caption="The whole path, from import to a PNG on disk." loading="lazy">
+          <img src="../assets/img/promo/how-it-works.webp" alt="Four steps from import to PNG: run the setup wizard, open photo mode in Play mode, frame and grade the shot, supersampled PNG on disk" width="1920" height="1080" data-lightbox data-caption="The whole path, from import to a PNG on disk." loading="lazy">
         </div>
         <figcaption>Prefab in, PNG out. Nothing to script unless you want to.</figcaption>
       </figure>
@@ -422,8 +469,9 @@ PhotoModeController.Instance.OnPhotoCaptured += (path, thumb) =>
       <summary>Will it work with my render pipeline?</summary>
       <div class="qa-body"><p>URP (12+), HDRP (12+) and Built-in are all supported from the
       same prefab. The backend is detected at runtime; on Built-in you get the full set
-      with Post Processing Stack v2 installed, or a fallback
-      (exposure/contrast/saturation/vignette) without it. The matrix above is the
+      with Post Processing Stack v2 installed, or without it a smaller
+      set: exposure, contrast, saturation, tint, vignette, tilt-shift, sharpen, Selective
+      Color and the filters. The matrix above is the
       complete picture.</p>
       <figure class="shot" style="margin-top:14px"><div class="frame"><img src="../assets/img/promo/ui-callouts.webp" alt="The Effects panel annotated: EV, f-stops and temperature use natural units, and unsupported effects hide their controls per pipeline" width="1920" height="1080" data-lightbox data-caption="Grading in natural units. Anything a pipeline can't honor hides its control." loading="lazy"></div></figure></div>
     </details>
@@ -436,32 +484,32 @@ PhotoModeController.Instance.OnPhotoCaptured += (path, thumb) =>
     </details>
     <details class="qa">
       <summary>Is it safe to add this late in production?</summary>
-      <div class="qa-body"><p>That's the design brief. Zero per-frame GC while open, nothing
+      <div class="qa-body"><p>That's the design brief. Zero per-frame GC while open and idle, nothing
       but a toggle poll while closed, exact state restoration, and auto-close when a
       full scene load replaces the level. Every release passes EditMode and PlayMode suites (allocation, leak
-      and state-restoration gates) before it ships. IL2CPP with high managed stripping
-      is verified.</p></div>
+      and state-restoration gates) before it ships.</p></div>
     </details>
     <details class="qa">
       <summary>What platforms are supported?</summary>
       <div class="qa-body"><p>Windows, macOS and Linux standalone (Mono + IL2CPP), Unity
-      2021.3 LTS through Unity 6. Since v1.1, WebGL is supported (captures save to the
-      in-game gallery, with a download button for PNGs or a zip) and Android/iOS get a
-      touch UI with gesture camera controls. Consoles are untested, so the store page
-      doesn't claim them. Details in the <a href="../docs/support-matrix/">support
+      2021.3 LTS through Unity 6. WebGL is supported: photos go to the in-game
+      gallery, with a download button. Android is supported with touch controls, checked in
+      the emulator. iOS and consoles are untested. Details in the <a href="../docs/support-matrix/">support
       matrix</a>.</p></div>
     </details>
     <details class="qa">
       <summary>Can players use it with a gamepad only?</summary>
       <div class="qa-body"><p>Yes, fully. Sticks fly the camera, D-pad navigates the UI,
       focus rings and auto-scroll keep the selection visible, and hint chips show the
-      real bindings (they update if you remap keys).</p>
+      real bindings (they update if you remap keys) with Xbox, PlayStation or Switch buttons. See
+      <a href="../docs/controls/">Controls &amp; Hotkeys</a>.</p>
       <figure class="shot" style="margin-top:14px"><div class="frame"><img src="../assets/img/promo/gamepad-card.webp" alt="The camera panel over the demo scene with the control split: sticks fly the camera, D-pad drives the UI" width="1920" height="1080" data-lightbox data-caption="The AAA control split, with focus rings and hint chips." loading="lazy"></div></figure></div>
     </details>
     <details class="qa">
       <summary>Can I reskin the UI to match my game?</summary>
       <div class="qa-body"><p>Colors, font, sprites, motion and UI sounds all live on a
-      single theme asset. The panel is standard UGUI underneath. See
+      single theme asset. The panel is standard UGUI underneath, and you
+      choose its tabs and rows in the <a href="../docs/feature-layout/">feature layout</a>. See
       <a href="../docs/theming/">Theming the UI</a>.</p></div>
     </details>
     <details class="qa">

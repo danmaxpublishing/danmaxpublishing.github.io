@@ -5,6 +5,13 @@ own static HTML design. Re-run whenever the source docs change:
     python tools/build_docs.py [--src <unity-project>/docs-site/docs]
 
 Outputs docs/<slug>/index.html plus assets/search-index.json.
+
+Pictures: a line of its own like
+    ![alt text](../img/name.webp "Caption")
+in a page becomes a captioned figure that opens in the image viewer. The file
+is taken from <src>/img and copied to assets/img/docs. While the file does not
+exist yet the figure is left out and the build prints a warning, so a page can
+name its picture before the picture is made.
 No build step is needed to serve the site; the generated HTML is committed.
 
 Trust note: the source markdown is owner-authored and treated as trusted;
@@ -15,6 +22,7 @@ import argparse
 import html as html_mod
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -33,23 +41,29 @@ NAV = [
     ("index.md", "", "Overview", "Getting started"),
     ("quick-start.md", "quick-start", "Quick Start", "Getting started"),
     ("core-concepts.md", "core-concepts", "Core Concepts", "Getting started"),
-    ("how-to/camera.md", "camera", "Camera", "Guides"),
-    ("how-to/physical-camera.md", "physical-camera", "Physical Camera", "Guides"),
-    ("how-to/relighting.md", "relighting", "Runtime Relighting", "Guides"),
-    ("how-to/effects.md", "effects", "Effects & Depth of Field", "Guides"),
-    ("how-to/presets.md", "presets", "Presets", "Guides"),
-    ("how-to/luts-and-looks.md", "luts-and-looks", "LUT Filters & Looks", "Guides"),
-    ("how-to/capture.md", "capture", "Capture", "Guides"),
-    ("how-to/capture-studio.md", "capture-studio", "Capture Studio & Shot Lists", "Guides"),
-    ("how-to/render-layers.md", "render-layers", "Render Layers (AOV)", "Guides"),
-    ("how-to/tiled-capture.md", "tiled-capture", "Tiled Capture", "Guides"),
-    ("how-to/stickers-and-frames.md", "stickers-and-frames", "Stickers & Frames", "Guides"),
-    ("how-to/gallery.md", "gallery", "Gallery", "Guides"),
-    ("how-to/scrubbing.md", "scrubbing", "Animation Scrubbing", "Guides"),
-    ("how-to/events-and-api.md", "events-and-api", "Events & Scripting", "Guides"),
-    ("how-to/theming.md", "theming", "Theming the UI", "Guides"),
-    ("how-to/webgl-mobile-2d.md", "webgl-mobile-2d", "WebGL, Mobile & 2D", "Guides"),
-    ("integrations.md", "integrations", "Integrations", "Reference"),
+    ("how-to/feature-layout.md", "feature-layout", "Feature Layout & Advanced Controls", "Set it up"),
+    ("how-to/settings.md", "settings", "Settings Inspector", "Set it up"),
+    ("how-to/controls.md", "controls", "Controls & Hotkeys", "Set it up"),
+    ("how-to/theming.md", "theming", "Theming the UI", "Set it up"),
+    ("editor-tools.md", "editor-tools", "Editor Tools", "Set it up"),
+    ("how-to/camera.md", "camera", "Camera", "Photo mode tabs"),
+    ("how-to/framing-aids.md", "framing-aids", "Framing Aids", "Photo mode tabs"),
+    ("how-to/physical-camera.md", "physical-camera", "Pro Camera", "Photo mode tabs"),
+    ("how-to/scrubbing.md", "scrubbing", "Animation Frame", "Photo mode tabs"),
+    ("how-to/relighting.md", "relighting", "Runtime Relighting", "Photo mode tabs"),
+    ("how-to/rig-presets.md", "rig-presets", "Light Rig Presets", "Photo mode tabs"),
+    ("how-to/effects.md", "effects", "Effects & Depth of Field", "Photo mode tabs"),
+    ("how-to/presets.md", "presets", "Presets", "Photo mode tabs"),
+    ("how-to/luts-and-looks.md", "luts-and-looks", "Filters & Looks", "Photo mode tabs"),
+    ("how-to/stickers-and-frames.md", "stickers-and-frames", "Stickers & Frames", "Photo mode tabs"),
+    ("how-to/capture.md", "capture", "Capture", "Photo mode tabs"),
+    ("how-to/tiled-capture.md", "tiled-capture", "Large Sizes (Tiled Capture)", "Photo mode tabs"),
+    ("how-to/render-layers.md", "render-layers", "Render Layers (AOV)", "Photo mode tabs"),
+    ("how-to/gallery.md", "gallery", "Gallery", "Photo mode tabs"),
+    ("how-to/capture-studio.md", "capture-studio", "Capture Studio & Shot Lists", "Beyond the panel"),
+    ("how-to/events-and-api.md", "events-and-api", "Events & Scripting", "Beyond the panel"),
+    ("integrations.md", "integrations", "Integrations", "Beyond the panel"),
+    ("how-to/webgl-mobile-2d.md", "webgl-mobile-2d", "WebGL, Mobile & 2D", "Beyond the panel"),
     ("pipelines.md", "pipelines", "Per-Pipeline Notes", "Reference"),
     ("support-matrix.md", "support-matrix", "Platform & Pipeline Support", "Reference"),
     ("performance.md", "performance", "Performance", "Reference"),
@@ -229,6 +243,52 @@ def rewrite_links(body: str, slug: str) -> str:
     return re.sub(r'(href=)"([^"#:]+\.md)(#[^"]*)?"', repl, body)
 
 
+def image_size(path: Path):
+    """(width, height), or None when Pillow is not installed."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return None
+    with Image.open(path) as img:
+        return img.size
+
+
+MAX_SHOT_HEIGHT = 560
+
+
+def place_images(body: str, src_dir: Path, root: str, page: str,
+                 missing: list) -> str:
+    """Turn stand-alone images into figures and copy their files to the site."""
+
+    def attr(tag: str, name: str) -> str:
+        m = re.search(rf'\b{name}="([^"]*)"', tag)
+        return m.group(1) if m else ""
+
+    def repl(m: re.Match) -> str:
+        tag = m.group(1)
+        name = attr(tag, "src").rsplit("/", 1)[-1]
+        src = src_dir / "img" / name
+        if not src.is_file():
+            missing.append((page, name))
+            return ""
+        out = REPO / "assets" / "img" / "docs" / name
+        out.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, out)
+        size = image_size(src)
+        # The shown size: natural, but a tall picture is scaled down so it does
+        # not push the text off the screen. The lightbox opens the full file.
+        fit = min(1.0, MAX_SHOT_HEIGHT / size[1]) if size else 1.0
+        dims = (f' width="{round(size[0] * fit)}" height="{round(size[1] * fit)}"'
+                if size else "")
+        alt, caption = attr(tag, "alt"), attr(tag, "title")
+        cap = f"<figcaption>{caption}</figcaption>" if caption else ""
+        return (f'<figure class="shot"><img src="{root}assets/img/docs/{name}" '
+                f'alt="{alt}"{dims} loading="lazy" decoding="async" '
+                f'data-lightbox data-caption="{caption}">{cap}</figure>')
+
+    return re.sub(r"<p>\s*(<img\b[^>]*>)\s*</p>", repl, body)
+
+
 def extract_toc(body: str) -> list:
     toc = []
     # Attribute order/extras are not guaranteed (attr_list can add classes),
@@ -296,6 +356,7 @@ def main() -> None:
         parser.error(f"source docs folder not found: {args.src}")
 
     search_index = []
+    missing = []
 
     for i, (src_rel, slug, title, group) in enumerate(NAV):
         src = args.src / src_rel
@@ -314,14 +375,15 @@ def main() -> None:
             h1 = strip_tags(m.group(1)).replace("¶", "").strip()
             body = body.replace(m.group(0), "", 1)
 
+        root = "../" if not slug else "../../"
         body = rewrite_links(body, slug)
+        body = place_images(body, args.src, root, slug or "index", missing)
         # Wrap tables (with or without attributes) for horizontal scrolling.
         # Code samples can't false-match: markdown entity-escapes them.
         body = re.sub(r"<table(\s[^>]*)?>",
                       r'<div class="table-scroll"><table\1>', body)
         body = body.replace("</table>", "</table></div>")
 
-        root = "../" if not slug else "../../"
         url = "docs/" if not slug else f"docs/{slug}/"
 
         # Meta description: first paragraph of the page proper — admonition
@@ -359,7 +421,7 @@ def main() -> None:
         pager = (f'<nav class="docs-pager" aria-label="Docs pages">'
                  f"{prev_html}{next_html}</nav>") if (prev_html or next_html) else ""
 
-        page_title = (f"{h1} — {PRODUCT} Documentation" if slug
+        page_title = (f"{h1} · {PRODUCT} Documentation" if slug
                       else f"{PRODUCT} Documentation")
 
         html_out = site_chrome_top(page_title, description, root, "docs", url)
@@ -394,6 +456,8 @@ def main() -> None:
         json.dumps(search_index, ensure_ascii=False), encoding="utf-8"
     )
     print(f"search index: {len(search_index)} entries")
+    for page, name in missing:
+        print(f"picture not there yet: {name} (page {page})")
 
 
 if __name__ == "__main__":

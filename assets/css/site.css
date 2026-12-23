@@ -140,6 +140,12 @@ code {
     white-space: normal;
     overflow-wrap: anywhere;
   }
+
+  /* In a table "anywhere" lets the column shrink to three letters. The table
+     scrolls sideways, so keep the names whole there. */
+  td code {
+    overflow-wrap: break-word;
+  }
 }
 
 pre {
@@ -1172,7 +1178,8 @@ details.qa .qa-body p + p {
 @media (max-width: 800px) {
   .docs-sidebar {
     position: static;
-    max-height: none;
+    /* The whole page list would push the article two screens down. */
+    max-height: 44vh;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: 16px;
@@ -1343,6 +1350,48 @@ details.qa .qa-body p + p {
   border: 1px solid var(--line);
 }
 
+/* Long code lines scroll inside their column instead of widening the page. */
+.grid > * {
+  min-width: 0;
+}
+
+/* Keeps the screen-reader texts in a scrolling table from widening the page. */
+.table-scroll {
+  position: relative;
+}
+
+/* The folded id lists on the Feature Layout page */
+.docs-article details {
+  margin-bottom: 8px;
+}
+
+.docs-article details + p {
+  margin-top: 20px;
+}
+
+/* Text for screen readers only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.docs-article figure.shot {
+  margin: 6px 0 24px;
+}
+
+/* The img attributes carry the shown size (tools/build_docs.py), so a small
+   window shot is not stretched to the column. */
+.docs-article figure.shot img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
 .docs-article .headerlink {
   opacity: 0;
   margin-left: 8px;
@@ -1445,8 +1494,20 @@ details.qa .qa-body p + p {
 /* Docs search */
 
 .docs-search {
-  position: relative;
+  /* Stays in view while the page list scrolls under it. */
+  position: sticky;
+  top: 0;
+  z-index: 5;
   margin-bottom: 24px;
+  background: var(--bg-0);
+  box-shadow: 0 10px 0 var(--bg-0);
+}
+
+@media (max-width: 800px) {
+  .docs-search {
+    background: var(--bg-1);
+    box-shadow: 0 -16px 0 var(--bg-1), 0 10px 0 var(--bg-1);
+  }
 }
 
 /* JS-only controls: without scripting the docs search box accepts typing but
@@ -1500,7 +1561,7 @@ html:not(.js) .preset-tabs {
   background: var(--bg-2);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  max-height: 380px;
+  max-height: min(380px, calc(44vh - 72px));
   overflow-y: auto;
   z-index: 60;
   box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.8);

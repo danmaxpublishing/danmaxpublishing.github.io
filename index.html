@@ -98,7 +98,7 @@
     <div class="stats reveal">
       <div class="stat"><span class="num"><em>10+</em></span><span class="lbl">years shipping commercial Unity projects</span></div>
       <div class="stat"><span class="num"><em>3</em></span><span class="lbl">render pipelines from one prefab</span></div>
-      <div class="stat"><span class="num"><em>398</em></span><span class="lbl">documented public API members</span></div>
+      <div class="stat"><span class="num"><em>32K</em></span><span class="lbl">largest photo, 30720 pixels on the long edge</span></div>
       <div class="stat"><span class="num"><em>0</em></span><span class="lbl">per-frame GC allocations, test-gated</span></div>
     </div>
   </div>
@@ -121,17 +121,21 @@
           <div class="card-body">
             <div class="badge-row">
               <span class="badge badge-orange">Coming soon to the Asset Store</span>
-              <span class="badge">v1.1.6</span>
             </div>
             <h3><img class="h3-mark" src="./assets/img/pmp-logo-mark.webp" alt="" width="22" height="22">Photo Mode Pro</h3>
             <p>A AAA-style, player-facing photo mode: pause, fly, grade, capture a
             supersampled PNG. URP, HDRP and Built-in from one prefab. Gamepad-ready,
-            zero per-frame GC.</p>
+            zero per-frame GC. Photo lights, stickers and photos up to 32K are in, and you
+            choose which parts your game has.</p>
             <div class="badge-row tags">
               <span class="badge">URP · HDRP · Built-in</span>
               <span class="badge">Unity 2021.3 → Unity 6</span>
               <span class="badge">6 presets</span>
               <span class="badge">4× supersampling</span>
+              <span class="badge">Photo lights</span>
+              <span class="badge">24 filters</span>
+              <span class="badge">Stickers &amp; frames</span>
+              <span class="badge">8K to 32K</span>
             </div>
           </div>
         </a>
@@ -174,7 +178,8 @@
         <h3>Tested like production code</h3>
         <p>Every release has to pass EditMode and PlayMode suites first: GC allocation
         gates, state-restoration asserts, leak gates. Releases are tested on Unity
-        2021.3, 2022.3 and Unity 6, including an IL2CPP build with high stripping.</p>
+        2021.3, 2022.3 and Unity 6. On Unity 6 that includes an IL2CPP build with high
+        stripping.</p>
       </div>
       <div class="card hoverable">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
@@ -190,39 +195,44 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Freshness</p>
-      <h2>Latest updates</h2>
+      <p class="eyebrow">Photo Mode Pro today</p>
+      <h2>What it can do</h2>
+      <p class="lead">A few places to start. Each one links to its page in the manual.</p>
     </div>
     <div class="grid grid-3 reveal-stagger">
-      <div class="card">
-        <span class="badge badge-cyan">v1.1.6 · 2026-08-28</span>
-        <h3 style="margin-top:14px">Demo import &amp; capture fidelity fixes</h3>
-        <p>The demo scenes now import clean on legacy-input, Built-in and HDRP
-        projects, captures keep the game's MSAA level and flatten alpha on
-        opaque PNGs, gallery browsing reuses cached metadata instead of
-        rescanning the folder, and hotkeys stand down while a text field has
-        focus.</p>
-        <p style="margin-top:10px"><a href="./docs/changelog/">Full changelog →</a></p>
+      <div class="card hoverable">
+        <h3>Your features, your layout</h3>
+        <p>Switch off any tab, section or row, reorder and rename the rest, and add your own. The pro tools wait behind one Advanced Controls switch.</p>
+        <p style="margin-top:10px"><a href="./docs/feature-layout/">Feature layout →</a></p>
       </div>
-      <div class="card">
-        <span class="badge badge-cyan">v1.1.5 · 2026-08-28</span>
-        <h3 style="margin-top:14px">Compatibility &amp; capture fixes</h3>
-        <p>The package compiles again on Unity 2021.3 and 2022.1 with HDRP 12/13,
-        a failed capture now says so on screen instead of only in the console,
-        Post Processing v2 pauses temporal anti-aliasing for the shot, and URP
-        cameras keep their custom renderer in the preview and in captures.</p>
-        <p style="margin-top:10px"><a href="./docs/changelog/">Full changelog →</a></p>
+      <div class="card hoverable">
+        <h3>Light the shot</h3>
+        <p>Players add photo lights around the subject while the game is paused, or pick one of six rig presets such as Rembrandt or Moonlight.</p>
+        <p style="margin-top:10px"><a href="./docs/relighting/">Relighting →</a></p>
       </div>
-      <div class="card">
-        <span class="badge badge-cyan">v1.1.4 · 2026-08-28</span>
-        <h3 style="margin-top:14px">Robustness &amp; relighting fixes</h3>
-        <p>Photo mode recovers cleanly if opening fails, effects survive custom
-        Volume Mask setups on URP and HDRP, the scene dimmer darkens skyboxes
-        too, gallery browsing no longer freezes on 4K captures, and gamepad
-        focus can no longer strand on a closed panel.</p>
-        <p style="margin-top:10px"><a href="./docs/changelog/">Full changelog →</a></p>
+      <div class="card hoverable">
+        <h3>Photos up to 32K</h3>
+        <p>8K, 16K and 32K photos in the shape of the view. The game keeps running while they render, and Esc cancels.</p>
+        <p style="margin-top:10px"><a href="./docs/tiled-capture/">Large sizes →</a></p>
+      </div>
+      <div class="card hoverable">
+        <h3>Stickers and frames</h3>
+        <p>48 stickers and 12 frames, drawn into the photo at its full resolution. Add your own as plain PNG files.</p>
+        <p style="margin-top:10px"><a href="./docs/stickers-and-frames/">Stickers &amp; frames →</a></p>
+      </div>
+      <div class="card hoverable">
+        <h3>A lens with real numbers</h3>
+        <p>Focal length, sensor, f-stop, shutter and ISO that balance each other, on URP, HDRP and Built-in.</p>
+        <p style="margin-top:10px"><a href="./docs/physical-camera/">Pro Camera →</a></p>
+      </div>
+      <div class="card hoverable">
+        <h3>Browser, touch and 2D</h3>
+        <p>It runs in WebGL and on Android with touch, and gives 2D games a camera that pans and zooms.</p>
+        <p style="margin-top:10px"><a href="./docs/webgl-mobile-2d/">WebGL, mobile &amp; 2D →</a></p>
       </div>
     </div>
+    <p style="margin-top:22px"><a href="./photo-mode-pro/">See the whole feature tour</a> or
+    <a href="./docs/changelog/">read the changelog</a>.</p>
   </div>
 </section>
 

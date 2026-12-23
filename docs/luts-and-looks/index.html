@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action https://buttondown.com; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>LUT Filters, Looks &amp; .cube Export — Photo Mode Pro Documentation</title>
-<meta name="description" content="The Presets tab carries 24 LUT filters — from Teal &amp; Orange and Bleach Bypass to Cyber Neon and Frostbite — with an intensity slider to dial each one in…">
+<title>Filters &amp; Looks · Photo Mode Pro Documentation</title>
+<meta name="description" content="The FILTERS section at the bottom of the Presets tab has 24 filters. The FILTER stepper walks through them and NONE, and Filter Amount sets the strength. A…">
 <link rel="canonical" href="https://danmaxpublishing.github.io/docs/luts-and-looks/">
-<meta property="og:title" content="LUT Filters, Looks &amp; .cube Export — Photo Mode Pro Documentation">
-<meta property="og:description" content="The Presets tab carries 24 LUT filters — from Teal &amp; Orange and Bleach Bypass to Cyber Neon and Frostbite — with an intensity slider to dial each one in…">
+<meta property="og:title" content="Filters &amp; Looks · Photo Mode Pro Documentation">
+<meta property="og:description" content="The FILTERS section at the bottom of the Presets tab has 24 filters. The FILTER stepper walks through them and NONE, and Filter Amount sets the strength. A…">
 <meta property="og:url" content="https://danmaxpublishing.github.io/docs/luts-and-looks/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="DanMaxPublishing">
@@ -42,49 +42,65 @@
       <input type="search" placeholder="Search docs…" aria-label="Search documentation">
       <div class="results" role="listbox"></div>
     </div>
-    <div class="group"><span class="grp">Getting started</span><ul><li><a href="../../docs/">Overview</a></li><li><a href="../../docs/quick-start/">Quick Start</a></li><li><a href="../../docs/core-concepts/">Core Concepts</a></li></ul></div><div class="group"><span class="grp">Guides</span><ul><li><a href="../../docs/camera/">Camera</a></li><li><a href="../../docs/physical-camera/">Physical Camera</a></li><li><a href="../../docs/relighting/">Runtime Relighting</a></li><li><a href="../../docs/effects/">Effects &amp; Depth of Field</a></li><li><a href="../../docs/presets/">Presets</a></li><li><a href="../../docs/luts-and-looks/" aria-current="page">LUT Filters &amp; Looks</a></li><li><a href="../../docs/capture/">Capture</a></li><li><a href="../../docs/capture-studio/">Capture Studio &amp; Shot Lists</a></li><li><a href="../../docs/render-layers/">Render Layers (AOV)</a></li><li><a href="../../docs/tiled-capture/">Tiled Capture</a></li><li><a href="../../docs/stickers-and-frames/">Stickers &amp; Frames</a></li><li><a href="../../docs/gallery/">Gallery</a></li><li><a href="../../docs/scrubbing/">Animation Scrubbing</a></li><li><a href="../../docs/events-and-api/">Events &amp; Scripting</a></li><li><a href="../../docs/theming/">Theming the UI</a></li><li><a href="../../docs/webgl-mobile-2d/">WebGL, Mobile &amp; 2D</a></li></ul></div><div class="group"><span class="grp">Reference</span><ul><li><a href="../../docs/integrations/">Integrations</a></li><li><a href="../../docs/pipelines/">Per-Pipeline Notes</a></li><li><a href="../../docs/support-matrix/">Platform &amp; Pipeline Support</a></li><li><a href="../../docs/performance/">Performance</a></li></ul></div><div class="group"><span class="grp">Help</span><ul><li><a href="../../docs/faq/">FAQ</a></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li><li><a href="../../docs/changelog/">Changelog</a></li><li><a href="../../docs/upgrade-guide/">Upgrade Guide</a></li><li><a href="../../docs/blog/">Blog</a></li></ul></div>
+    <div class="group"><span class="grp">Getting started</span><ul><li><a href="../../docs/">Overview</a></li><li><a href="../../docs/quick-start/">Quick Start</a></li><li><a href="../../docs/core-concepts/">Core Concepts</a></li></ul></div><div class="group"><span class="grp">Set it up</span><ul><li><a href="../../docs/feature-layout/">Feature Layout &amp; Advanced Controls</a></li><li><a href="../../docs/settings/">Settings Inspector</a></li><li><a href="../../docs/controls/">Controls &amp; Hotkeys</a></li><li><a href="../../docs/theming/">Theming the UI</a></li><li><a href="../../docs/editor-tools/">Editor Tools</a></li></ul></div><div class="group"><span class="grp">Photo mode tabs</span><ul><li><a href="../../docs/camera/">Camera</a></li><li><a href="../../docs/framing-aids/">Framing Aids</a></li><li><a href="../../docs/physical-camera/">Pro Camera</a></li><li><a href="../../docs/scrubbing/">Animation Frame</a></li><li><a href="../../docs/relighting/">Runtime Relighting</a></li><li><a href="../../docs/rig-presets/">Light Rig Presets</a></li><li><a href="../../docs/effects/">Effects &amp; Depth of Field</a></li><li><a href="../../docs/presets/">Presets</a></li><li><a href="../../docs/luts-and-looks/" aria-current="page">Filters &amp; Looks</a></li><li><a href="../../docs/stickers-and-frames/">Stickers &amp; Frames</a></li><li><a href="../../docs/capture/">Capture</a></li><li><a href="../../docs/tiled-capture/">Large Sizes (Tiled Capture)</a></li><li><a href="../../docs/render-layers/">Render Layers (AOV)</a></li><li><a href="../../docs/gallery/">Gallery</a></li></ul></div><div class="group"><span class="grp">Beyond the panel</span><ul><li><a href="../../docs/capture-studio/">Capture Studio &amp; Shot Lists</a></li><li><a href="../../docs/events-and-api/">Events &amp; Scripting</a></li><li><a href="../../docs/integrations/">Integrations</a></li><li><a href="../../docs/webgl-mobile-2d/">WebGL, Mobile &amp; 2D</a></li></ul></div><div class="group"><span class="grp">Reference</span><ul><li><a href="../../docs/pipelines/">Per-Pipeline Notes</a></li><li><a href="../../docs/support-matrix/">Platform &amp; Pipeline Support</a></li><li><a href="../../docs/performance/">Performance</a></li></ul></div><div class="group"><span class="grp">Help</span><ul><li><a href="../../docs/faq/">FAQ</a></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li><li><a href="../../docs/changelog/">Changelog</a></li><li><a href="../../docs/upgrade-guide/">Upgrade Guide</a></li><li><a href="../../docs/blog/">Blog</a></li></ul></div>
   </aside>
   <main class="docs-article" id="main" tabindex="-1">
-    <p class="crumbs"><a href="../../">Home</a> / <a href="../../docs/">Docs</a> / Guides</p>
-    <h1>LUT Filters, Looks &amp; .cube Export</h1>
+    <p class="crumbs"><a href="../../">Home</a> / <a href="../../docs/">Docs</a> / Photo mode tabs</p>
+    <h1>Filters &amp; Looks</h1>
 
 <h2 id="the-24-built-in-filters">The 24 built-in filters<a class="headerlink" href="#the-24-built-in-filters" title="Permanent link">¶</a></h2>
-<p>The Presets tab carries 24 LUT filters — from Teal &amp; Orange and Bleach Bypass
-to Cyber Neon and Frostbite — with an intensity slider to dial each one in.
-They are not hand-painted textures: every filter is an adjustment recipe baked
-through the package's own grade pipeline into a 33³ LUT at build time, and they
-apply through the pipeline-independent presenter, so a filter looks the same on
-URP, HDRP and Built-in.</p>
-<h2 id="custom-luts">Custom LUTs<a class="headerlink" href="#custom-luts" title="Permanent link">¶</a></h2>
-<ul>
-<li><strong>In the editor</strong> — create <em>Assets → Create → Photo Mode Pro → LUT Filter</em>
-  and assign any LUT strip texture (width = size², height = size). It appears
-  in the filter list automatically.</li>
-<li><strong>At runtime</strong> — drop <code>.cube</code> files or strip PNGs into the <code>LUTs</code> folder
-  next to your photos. The folder is scanned every time photo mode opens
-  (there is no import button): new files join the FILTER cycle and a toast
-  reports how many loaded. Industry-standard cube files from DaVinci Resolve,
-  Premiere or anywhere else load directly.</li>
-</ul>
-<h2 id="exporting-your-look-as-cube">Exporting your look as .cube<a class="headerlink" href="#exporting-your-look-as-cube" title="Permanent link">¶</a></h2>
-<p><strong>EXPORT .CUBE</strong> bakes the current adjustment chain — exposure, contrast,
-curves, tint, balance, everything color — into a 33³ LUT and writes an
-industry-standard <code>.cube</code> file to the <code>LUTs</code> folder. Import is table stakes;
-the export is the engineering half: grade a shot in photo mode, then carry
-that exact look into DaVinci, Premiere, OBS or another Unity project.</p>
-<p>A round-trip test guards the fidelity: bake → write → re-parse → applying the
-parsed LUT reproduces the baked look exactly at every grid point.</p>
+<p>The <strong>FILTERS</strong> section at the bottom of the <a href="../presets/">Presets tab</a> has 24
+filters. The FILTER stepper walks through them and NONE, and <strong>Filter Amount</strong>
+sets the strength. A filter goes on top of the <a href="../effects/">effects</a>, looks the
+same on URP, HDRP and Built-in, and is in photos of every size.</p>
+<figure class="shot"><img src="../../assets/img/docs/filters.webp" alt="One view four times, each with another filter" width="987" height="560" loading="lazy" decoding="async" data-lightbox data-caption="Teal &amp; Orange, Noir Contrast, Kodalike and Frostbite on the same view."><figcaption>Teal &amp; Orange, Noir Contrast, Kodalike and Frostbite on the same view.</figcaption></figure>
+<p>In the order of the stepper:
+Teal &amp; Orange, Golden Hour, Arctic, Bleach Bypass, Noir Contrast, Silver Screen, Sepia Album, Kodalike, Pastel, Cyber Neon, Emerald, Crimson, Dusk, High Key, Low Key, Faded Film, Verdant, Oceanic, Amber Fade, Punch, Matte Green, Twilight Purple, Desert and Frostbite.</p>
+<p>In code they are LUT filters (<code>PhotoModeLutFilter</code>,
+<code>PhotoModeController.LutFilters</code>). They are not hand-painted textures: every
+filter is an adjustment recipe baked through the package's own grade pipeline
+into a 33³ LUT at build time.</p>
+<h2 id="your-own-filters">Your own filters<a class="headerlink" href="#your-own-filters" title="Permanent link">¶</a></h2>
+<p>Create <em>Assets → Create → Photo Mode Pro → LUT Filter</em> and assign any LUT
+strip texture (width = size², height = size). Add the asset to the
+controller's <strong>Lut Filters</strong> list (the built-in 24 are already there) and it
+joins the Filter cycle. A strip of any other size (for example 200x16) is
+left out of the cycle, and the filter asset's Inspector shows a warning with
+the size it found. The package reads LUT strip textures only: there is no import
+or export of <code>.cube</code> files.</p>
+<p>The strip holds display colours: the colour a pixel shows on screen picks the
+entry, and the entry is the colour it shows with the filter. Import the
+texture with sRGB on, Bilinear filtering and no compression. Each filter
+keeps the picture's brightness about where its recipe puts it.</p>
 <h2 id="my-looks-runtime-user-presets">My Looks (runtime user presets)<a class="headerlink" href="#my-looks-runtime-user-presets" title="Permanent link">¶</a></h2>
-<p>Players can save their own looks — the full adjustment set plus the relight
-rig — name them, reload them and delete them from the Presets tab. Looks are
+<p>Players can save their own looks, apply them again and delete them on the
+<a href="../presets/">Presets tab</a>. A look holds the effects, the filter, the
+<a href="../relighting/">rig lights</a> with the scene and ambient levels, and the
+<a href="../stickers-and-frames/">stickers and frame</a>. It does not move the camera.</p>
+<p>Looks are
 plain JSON files in a <code>Looks</code> folder beside the photos; the files are the
 export format. Copy a <code>.look.json</code> to another machine or project and it loads
-as-is; the LUT filter travels by name. A new look takes the lowest free number
+as it is. The filter travels by name: when the other project does not have that
+filter, the panel says it was not found. A look never brings back a row your
+<a href="../feature-layout/">feature layout</a> hides: that value stays at its default. A new look takes the lowest free number
 (deleting Look 2 frees the name), checked against the loaded looks and the files
-on disk.</p>
-<nav class="docs-pager" aria-label="Docs pages"><a class="prev" href="../../docs/presets/"><span class="dir">Previous</span>Presets</a><a class="next" href="../../docs/capture/"><span class="dir">Next</span>Capture</a></nav>
+on disk. Players do not type names in the game. A look saved through the API or
+edited in its file can carry a longer name: when it is too long for the LOOK
+stepper, the caption under the row shows it whole while that look is selected.</p>
+<p>The <strong>LOOK</strong> stepper walks the saved looks and <strong>NONE</strong>, like the FILTER
+stepper: after the last look comes NONE, and back from NONE lands on the last
+look. At NONE, APPLY and DELETE are disabled and a caption says why. Stepping
+to NONE only clears the selection; a look you applied stays on the picture.
+DELETE is two-step: the first press reads <strong>DELETE? · 4s</strong> over a draining
+countdown bar, and a second press within the window deletes the look file.
+While it is armed, DELETE widens over APPLY, which comes back when the
+confirm ends.</p>
+<p>Related: <a href="../presets/">Presets</a> · <a href="../rig-presets/">Light Rig Presets</a> ·
+<a href="../stickers-and-frames/">Stickers &amp; Frames</a> ·
+<a href="../effects/">Effects &amp; Depth of Field</a></p>
+<nav class="docs-pager" aria-label="Docs pages"><a class="prev" href="../../docs/presets/"><span class="dir">Previous</span>Presets</a><a class="next" href="../../docs/stickers-and-frames/"><span class="dir">Next</span>Stickers &amp; Frames</a></nav>
   </main>
-  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#the-24-built-in-filters">The 24 built-in filters</a></li><li class="h2"><a href="#custom-luts">Custom LUTs</a></li><li class="h2"><a href="#exporting-your-look-as-cube">Exporting your look as .cube</a></li><li class="h2"><a href="#my-looks-runtime-user-presets">My Looks (runtime user presets)</a></li></ul></aside>
+  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#the-24-built-in-filters">The 24 built-in filters</a></li><li class="h2"><a href="#your-own-filters">Your own filters</a></li><li class="h2"><a href="#my-looks-runtime-user-presets">My Looks (runtime user presets)</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="wrap">

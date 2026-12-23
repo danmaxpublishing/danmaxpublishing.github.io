@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action https://buttondown.com; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Capturing Photos — Photo Mode Pro Documentation</title>
+<title>Capture · Photo Mode Pro Documentation</title>
 <meta name="description" content="Press P (keyboard), X / Square (gamepad) or the SNAP button, or call PhotoModeController.CapturePhoto() from script. The UI hides itself for the shot, the…">
 <link rel="canonical" href="https://danmaxpublishing.github.io/docs/capture/">
-<meta property="og:title" content="Capturing Photos — Photo Mode Pro Documentation">
+<meta property="og:title" content="Capture · Photo Mode Pro Documentation">
 <meta property="og:description" content="Press P (keyboard), X / Square (gamepad) or the SNAP button, or call PhotoModeController.CapturePhoto() from script. The UI hides itself for the shot, the…">
 <meta property="og:url" content="https://danmaxpublishing.github.io/docs/capture/">
 <meta property="og:type" content="article">
@@ -42,33 +42,44 @@
       <input type="search" placeholder="Search docs…" aria-label="Search documentation">
       <div class="results" role="listbox"></div>
     </div>
-    <div class="group"><span class="grp">Getting started</span><ul><li><a href="../../docs/">Overview</a></li><li><a href="../../docs/quick-start/">Quick Start</a></li><li><a href="../../docs/core-concepts/">Core Concepts</a></li></ul></div><div class="group"><span class="grp">Guides</span><ul><li><a href="../../docs/camera/">Camera</a></li><li><a href="../../docs/physical-camera/">Physical Camera</a></li><li><a href="../../docs/relighting/">Runtime Relighting</a></li><li><a href="../../docs/effects/">Effects &amp; Depth of Field</a></li><li><a href="../../docs/presets/">Presets</a></li><li><a href="../../docs/luts-and-looks/">LUT Filters &amp; Looks</a></li><li><a href="../../docs/capture/" aria-current="page">Capture</a></li><li><a href="../../docs/capture-studio/">Capture Studio &amp; Shot Lists</a></li><li><a href="../../docs/render-layers/">Render Layers (AOV)</a></li><li><a href="../../docs/tiled-capture/">Tiled Capture</a></li><li><a href="../../docs/stickers-and-frames/">Stickers &amp; Frames</a></li><li><a href="../../docs/gallery/">Gallery</a></li><li><a href="../../docs/scrubbing/">Animation Scrubbing</a></li><li><a href="../../docs/events-and-api/">Events &amp; Scripting</a></li><li><a href="../../docs/theming/">Theming the UI</a></li><li><a href="../../docs/webgl-mobile-2d/">WebGL, Mobile &amp; 2D</a></li></ul></div><div class="group"><span class="grp">Reference</span><ul><li><a href="../../docs/integrations/">Integrations</a></li><li><a href="../../docs/pipelines/">Per-Pipeline Notes</a></li><li><a href="../../docs/support-matrix/">Platform &amp; Pipeline Support</a></li><li><a href="../../docs/performance/">Performance</a></li></ul></div><div class="group"><span class="grp">Help</span><ul><li><a href="../../docs/faq/">FAQ</a></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li><li><a href="../../docs/changelog/">Changelog</a></li><li><a href="../../docs/upgrade-guide/">Upgrade Guide</a></li><li><a href="../../docs/blog/">Blog</a></li></ul></div>
+    <div class="group"><span class="grp">Getting started</span><ul><li><a href="../../docs/">Overview</a></li><li><a href="../../docs/quick-start/">Quick Start</a></li><li><a href="../../docs/core-concepts/">Core Concepts</a></li></ul></div><div class="group"><span class="grp">Set it up</span><ul><li><a href="../../docs/feature-layout/">Feature Layout &amp; Advanced Controls</a></li><li><a href="../../docs/settings/">Settings Inspector</a></li><li><a href="../../docs/controls/">Controls &amp; Hotkeys</a></li><li><a href="../../docs/theming/">Theming the UI</a></li><li><a href="../../docs/editor-tools/">Editor Tools</a></li></ul></div><div class="group"><span class="grp">Photo mode tabs</span><ul><li><a href="../../docs/camera/">Camera</a></li><li><a href="../../docs/framing-aids/">Framing Aids</a></li><li><a href="../../docs/physical-camera/">Pro Camera</a></li><li><a href="../../docs/scrubbing/">Animation Frame</a></li><li><a href="../../docs/relighting/">Runtime Relighting</a></li><li><a href="../../docs/rig-presets/">Light Rig Presets</a></li><li><a href="../../docs/effects/">Effects &amp; Depth of Field</a></li><li><a href="../../docs/presets/">Presets</a></li><li><a href="../../docs/luts-and-looks/">Filters &amp; Looks</a></li><li><a href="../../docs/stickers-and-frames/">Stickers &amp; Frames</a></li><li><a href="../../docs/capture/" aria-current="page">Capture</a></li><li><a href="../../docs/tiled-capture/">Large Sizes (Tiled Capture)</a></li><li><a href="../../docs/render-layers/">Render Layers (AOV)</a></li><li><a href="../../docs/gallery/">Gallery</a></li></ul></div><div class="group"><span class="grp">Beyond the panel</span><ul><li><a href="../../docs/capture-studio/">Capture Studio &amp; Shot Lists</a></li><li><a href="../../docs/events-and-api/">Events &amp; Scripting</a></li><li><a href="../../docs/integrations/">Integrations</a></li><li><a href="../../docs/webgl-mobile-2d/">WebGL, Mobile &amp; 2D</a></li></ul></div><div class="group"><span class="grp">Reference</span><ul><li><a href="../../docs/pipelines/">Per-Pipeline Notes</a></li><li><a href="../../docs/support-matrix/">Platform &amp; Pipeline Support</a></li><li><a href="../../docs/performance/">Performance</a></li></ul></div><div class="group"><span class="grp">Help</span><ul><li><a href="../../docs/faq/">FAQ</a></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li><li><a href="../../docs/changelog/">Changelog</a></li><li><a href="../../docs/upgrade-guide/">Upgrade Guide</a></li><li><a href="../../docs/blog/">Blog</a></li></ul></div>
   </aside>
   <main class="docs-article" id="main" tabindex="-1">
-    <p class="crumbs"><a href="../../">Home</a> / <a href="../../docs/">Docs</a> / Guides</p>
-    <h1>Capturing Photos</h1>
+    <p class="crumbs"><a href="../../">Home</a> / <a href="../../docs/">Docs</a> / Photo mode tabs</p>
+    <h1>Capture</h1>
 
 <p>Press <strong>P</strong> (keyboard), <strong>X / Square</strong> (gamepad) or the <strong>SNAP</strong> button, or call
 <code>PhotoModeController.CapturePhoto()</code> from script. The UI hides itself for the
 shot, the frame is rendered offscreen, encoded to PNG and saved to disk, and a
-thumbnail toast confirms it. The toast shows the file name first and adds one
-line per caveat ("tiled captures are always opaque", "post off for
-transparent", "game UI not in tiled captures").</p>
-<h2 id="supersampling">Supersampling<a class="headerlink" href="#supersampling" title="Permanent link">¶</a></h2>
-<p>The <strong>Capture</strong> tab offers <strong>1× / 2× / 4×</strong> output resolution
+thumbnail toast confirms it. The toast shows the photo with its own shape
+(wide, tall or square) and the file name first, and adds one line per caveat
+("large sizes are always opaque", "post off for transparent", "game UI not in
+large sizes"). It sits at the bottom-right corner above the toolbar; on a
+portrait screen it sits above the docked panel.</p>
+<figure class="shot"><img src="../../assets/img/docs/capture-tab.webp" alt="The Capture tab with SIZE, LARGE SIZES and OPTIONS" width="737" height="560" loading="lazy" decoding="async" data-lightbox data-caption="The Capture tab. Advanced Controls is on here, so Export Layers shows."><figcaption>The Capture tab. Advanced Controls is on here, so Export Layers shows.</figcaption></figure>
+<h2 id="the-capture-tab">The Capture tab<a class="headerlink" href="#the-capture-tab" title="Permanent link">¶</a></h2>
+<p>The Capture tab's rows, from the top: SIZE (1x / 2x / 4x),
+<a href="../tiled-capture/">LARGE SIZES</a> (SNAP 8K / 16K / 32K), then OPTIONS:
+<strong>Advanced Controls</strong> (the player's switch for the pro tools, see
+<a href="../feature-layout/">Feature Layout &amp; Advanced Controls</a>),
+<a href="../render-layers/">Export Layers</a> with its layer rows (advanced, so they
+show right under the switch while it is on), Transparent BG, the Hide toggles
+and the save folder. Any of them can be moved, renamed or switched off in the feature
+layout.</p>
+<h2 id="photo-size">Photo size<a class="headerlink" href="#photo-size" title="Permanent link">¶</a></h2>
+<p><strong>SIZE</strong> offers <strong>1x / 2x / 4x</strong> the screen resolution
 (<code>PhotoModeController.Supersample</code>, default from
-<code>PhotoModeSettings.DefaultSupersample</code>). A 4× capture of a 1080p view renders at
+<code>PhotoModeSettings.DefaultSupersample</code>). A 4x photo of a 1080p view is
 7680×4320. Temporal anti-aliasing and dynamic resolution are disabled for the
 duration of every capture, so the output is artifact-free and exactly the
 requested size.</p>
-<div class="admonition note">
-<p class="admonition-title">Heavy captures show a badge</p>
-<p>Supersampled captures block the main thread for the render + encode. A
-static <strong>PROCESSING…</strong> badge appears automatically for 2×/4× shots. It lives
-on the overlay canvas and can never end up in the photo. Expect multiple
-seconds at 4× from 1080p; measured timings are on the
-<a href="../performance/">Performance</a> page.</p>
-</div>
+<p>At 2x and 4x a <strong>PROCESSING…</strong> badge shows until the file is written. It is never
+in the photo. The PNG is made on a background thread, so the picture keeps moving
+meanwhile: a 4x photo of a 1080p view took about 4 seconds on our test machine,
+and its longest single frame about 0.3 s. In a browser, which has no threads, the
+page waits instead. The measured times are on <a href="../performance/">Performance</a>.</p>
+<p>For anything bigger, use <a href="../tiled-capture/">LARGE SIZES</a>: 8K, 16K and 32K photos
+in the shape of the view.</p>
 <p>The readback uses <code>AsyncGPUReadback</code> where the platform supports it, with a
 synchronous fallback elsewhere.</p>
 <h2 id="where-photos-go">Where photos go<a class="headerlink" href="#where-photos-go" title="Permanent link">¶</a></h2>
@@ -91,10 +102,49 @@ synchronous fallback elsewhere.</p>
 </tbody>
 </table></div>
 <p><code>PhotoModeController.SaveDirectory</code> returns the resolved directory at runtime.
-The save-path row on the Capture tab shows the trailing part of the path (the
+In the <a href="../webgl-mobile-2d/">browser and on phones</a> photos stay in the in-game
+<a href="../gallery/">gallery</a>.</p>
+<p>The save-path row on the Capture tab shows the trailing part of the path (the
 full path on hover) with an <strong>OPEN</strong> chip; the chip and the path itself open
 the folder, and clicking the capture toast reveals the new file (Windows
-Explorer reveal; folder open on other platforms).</p>
+Explorer opens the folder with the file selected; other platforms open the
+folder). On WebGL and mobile the row is not shown, since there is no file
+browser to open.</p>
+<p>When a photo cannot be saved, the toast reads <strong>CAPTURE FAILED</strong> with the
+reason in a few words, for example <em>save folder not found</em> (a missing
+drive), <em>no permission to write the save folder</em> or <em>disk full</em>. The full
+error goes to the console.</p>
+<p>The toast also says when something was left out of the photo:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Toast line</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>large sizes are always opaque</td>
+<td>Transparent BG does not apply to <a href="../tiled-capture/">LARGE SIZES</a>.</td>
+</tr>
+<tr>
+<td>game UI not in large sizes</td>
+<td>The HUD can only be in 1x, 2x and 4x photos.</td>
+</tr>
+<tr>
+<td>no layers for large sizes</td>
+<td><a href="../render-layers/">Export Layers</a> writes files for 1x, 2x and 4x only.</td>
+</tr>
+<tr>
+<td>post off for transparent</td>
+<td>See <a href="#transparent-background">Transparent background</a>.</td>
+</tr>
+<tr>
+<td>lower supersample: GPU size limit</td>
+<td>HDRP could not render the photo that large and used the biggest factor that fits.</td>
+</tr>
+</tbody>
+</table></div>
 <p><strong>File naming:</strong> <code>{ProductName}_{yyyy-MM-dd_HH-mm-ss}.png</code>, with the product name
 sanitized for the file system. Collisions get a counter suffix:
 <code>Game_2026-06-11_12-00-00_001.png</code>.</p>
@@ -111,7 +161,7 @@ useful for compositing screenshots over other art.</p>
   composited, with correct straight alpha.</li>
 <li><strong>Not available on HDRP</strong>: the toggle is hidden there and a transparent
   request is ignored at the backend boundary. URP and both Built-in backends
-  support it. Details on <a href="../pipelines/">Pipelines</a>.</li>
+  support it. Details on <a href="../pipelines/">Per-Pipeline Notes</a>.</li>
 </ul>
 </div>
 <h2 id="hiding-things-for-the-shot">Hiding things for the shot<a class="headerlink" href="#hiding-things-for-the-shot" title="Permanent link">¶</a></h2>
@@ -132,7 +182,7 @@ useful for compositing screenshots over other art.</p>
 <tr>
 <td>Hide Game UI</td>
 <td>Capture tab</td>
-<td>Hides the canvases registered on the controller (<code>GameUiCanvases</code> list + <code>GameUiTag</code>). On by default when <code>AutoHideGameUi</code> is set. Untick it to keep the HUD in the photo: Screen Space - Overlay canvases are rendered into 1x/2x/4x captures at their on-screen proportions (retargeted to the photo camera for the render only, then restored); tiled captures never include game UI and the toast says so. The capture waits one frame after the retarget, which HDRP needs (it skips a canvas on the frame its render mode changed).</td>
+<td>Hides the canvases registered on the controller (<code>GameUiCanvases</code> list + <code>GameUiTag</code>). On by default when <code>AutoHideGameUi</code> is set. Untick it to keep the HUD in the photo: Screen Space - Overlay canvases are rendered into 1x/2x/4x captures at their on-screen proportions (retargeted to the photo camera for the render only, then restored); LARGE SIZES photos never include game UI and the toast says so. The capture waits one frame after the retarget, which HDRP needs (it skips a canvas on the frame its render mode changed).</td>
 </tr>
 <tr>
 <td>Hide Player</td>
@@ -155,7 +205,8 @@ useful for compositing screenshots over other art.</p>
 nothing to act on (no registered game canvas, no player, an empty layer list,
 no matching sorting layer). Scripts can drive them through
 <code>PhotoModeController.Visibility</code>
-(<code>SetGameUiHidden</code> / <code>SetPlayerHidden</code> / <code>SetLayersHidden</code>).</p>
+(<code>SetGameUiHidden</code> / <code>SetPlayerHidden</code> / <code>SetLayersHidden</code> /
+<code>SetSortingLayersHidden</code>).</p>
 <h2 id="reacting-to-captures">Reacting to captures<a class="headerlink" href="#reacting-to-captures" title="Permanent link">¶</a></h2>
 <div class="codehilite"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">PhotoModePro</span><span class="p">;</span>
 <span class="k">using</span><span class="w"> </span><span class="nn">UnityEngine</span><span class="p">;</span>
@@ -183,11 +234,12 @@ null-check before using it.</p>
 <p>The same event exists as a UnityEvent (<code>On Photo Captured</code>) on the controller for
 Inspector wiring. <code>IsCapturing</code> is true while a capture is in flight.
 <code>ExitPhotoMode()</code> no-ops during that window, and the toggle key is ignored.</p>
-<p>Related: <a href="../core-concepts/">Core Concepts</a> ·
-<a href="../events-and-api/">Events &amp; API</a> · <a href="../troubleshooting/">Troubleshooting</a></p>
-<nav class="docs-pager" aria-label="Docs pages"><a class="prev" href="../../docs/luts-and-looks/"><span class="dir">Previous</span>LUT Filters &amp; Looks</a><a class="next" href="../../docs/capture-studio/"><span class="dir">Next</span>Capture Studio &amp; Shot Lists</a></nav>
+<p>Related: <a href="../tiled-capture/">Large Sizes</a> · <a href="../render-layers/">Render Layers</a> ·
+<a href="../gallery/">Gallery</a> · <a href="../stickers-and-frames/">Stickers &amp; Frames</a> ·
+<a href="../events-and-api/">Events &amp; Scripting</a> · <a href="../performance/">Performance</a></p>
+<nav class="docs-pager" aria-label="Docs pages"><a class="prev" href="../../docs/stickers-and-frames/"><span class="dir">Previous</span>Stickers &amp; Frames</a><a class="next" href="../../docs/tiled-capture/"><span class="dir">Next</span>Large Sizes (Tiled Capture)</a></nav>
   </main>
-  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#supersampling">Supersampling</a></li><li class="h2"><a href="#where-photos-go">Where photos go</a></li><li class="h2"><a href="#transparent-background">Transparent background</a></li><li class="h2"><a href="#hiding-things-for-the-shot">Hiding things for the shot</a></li><li class="h2"><a href="#reacting-to-captures">Reacting to captures</a></li></ul></aside>
+  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#the-capture-tab">The Capture tab</a></li><li class="h2"><a href="#photo-size">Photo size</a></li><li class="h2"><a href="#where-photos-go">Where photos go</a></li><li class="h2"><a href="#transparent-background">Transparent background</a></li><li class="h2"><a href="#hiding-things-for-the-shot">Hiding things for the shot</a></li><li class="h2"><a href="#reacting-to-captures">Reacting to captures</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="wrap">

@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action https://buttondown.com; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Feature Layout &amp; Advanced Controls · Photo Mode Pro Documentation</title>
+<meta name="description" content="You decide which photo mode features your game has. Switch off what you don&#x27;t need, put the rest in the order you like, rename it, and mark the pro tools as…">
+<link rel="canonical" href="https://danmaxpublishing.github.io/docs/feature-layout/">
+<meta property="og:title" content="Feature Layout &amp; Advanced Controls · Photo Mode Pro Documentation">
+<meta property="og:description" content="You decide which photo mode features your game has. Switch off what you don&#x27;t need, put the rest in the order you like, rename it, and mark the pro tools as…">
+<meta property="og:url" content="https://danmaxpublishing.github.io/docs/feature-layout/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DanMaxPublishing">
+<meta property="og:image" content="https://danmaxpublishing.github.io/assets/img/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#060b14">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body data-root="../../">
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main">
+  <div class="bar">
+    <a class="brand" href="../../"><img src="../../assets/img/logo-mark.png" alt="" width="30" height="30">DanMax<span class="pub">Publishing</span></a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-menu">☰</button>
+    <ul class="nav-links" id="site-menu">
+      <li><a href="../../photo-mode-pro/">Photo Mode Pro</a></li>
+      <li><a href="../../docs/" aria-current="true">Docs</a></li>
+      <li><a href="../../roadmap/">Roadmap</a></li>
+      <li><a href="../../support/">Support</a></li>
+      <li><a href="../../about/">About</a></li>
+      <li class="nav-cta"><a class="btn btn-primary btn-sm" href="../../photo-mode-pro/#get" data-store-link>Get Photo Mode Pro</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="docs-shell">
+  <aside class="docs-sidebar" aria-label="Documentation">
+    <div class="docs-search">
+      <svg class="mag" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="Search docs…" aria-label="Search documentation">
+      <div class="results" role="listbox"></div>
+    </div>
+    <div class="group"><span class="grp">Getting started</span><ul><li><a href="../../docs/">Overview</a></li><li><a href="../../docs/quick-start/">Quick Start</a></li><li><a href="../../docs/core-concepts/">Core Concepts</a></li></ul></div><div class="group"><span class="grp">Set it up</span><ul><li><a href="../../docs/feature-layout/" aria-current="page">Feature Layout &amp; Advanced Controls</a></li><li><a href="../../docs/settings/">Settings Inspector</a></li><li><a href="../../docs/controls/">Controls &amp; Hotkeys</a></li><li><a href="../../docs/theming/">Theming the UI</a></li><li><a href="../../docs/editor-tools/">Editor Tools</a></li></ul></div><div class="group"><span class="grp">Photo mode tabs</span><ul><li><a href="../../docs/camera/">Camera</a></li><li><a href="../../docs/framing-aids/">Framing Aids</a></li><li><a href="../../docs/physical-camera/">Pro Camera</a></li><li><a href="../../docs/scrubbing/">Animation Frame</a></li><li><a href="../../docs/relighting/">Runtime Relighting</a></li><li><a href="../../docs/rig-presets/">Light Rig Presets</a></li><li><a href="../../docs/effects/">Effects &amp; Depth of Field</a></li><li><a href="../../docs/presets/">Presets</a></li><li><a href="../../docs/luts-and-looks/">Filters &amp; Looks</a></li><li><a href="../../docs/stickers-and-frames/">Stickers &amp; Frames</a></li><li><a href="../../docs/capture/">Capture</a></li><li><a href="../../docs/tiled-capture/">Large Sizes (Tiled Capture)</a></li><li><a href="../../docs/render-layers/">Render Layers (AOV)</a></li><li><a href="../../docs/gallery/">Gallery</a></li></ul></div><div class="group"><span class="grp">Beyond the panel</span><ul><li><a href="../../docs/capture-studio/">Capture Studio &amp; Shot Lists</a></li><li><a href="../../docs/events-and-api/">Events &amp; Scripting</a></li><li><a href="../../docs/integrations/">Integrations</a></li><li><a href="../../docs/webgl-mobile-2d/">WebGL, Mobile &amp; 2D</a></li></ul></div><div class="group"><span class="grp">Reference</span><ul><li><a href="../../docs/pipelines/">Per-Pipeline Notes</a></li><li><a href="../../docs/support-matrix/">Platform &amp; Pipeline Support</a></li><li><a href="../../docs/performance/">Performance</a></li></ul></div><div class="group"><span class="grp">Help</span><ul><li><a href="../../docs/faq/">FAQ</a></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li><li><a href="../../docs/changelog/">Changelog</a></li><li><a href="../../docs/upgrade-guide/">Upgrade Guide</a></li><li><a href="../../docs/blog/">Blog</a></li></ul></div>
+  </aside>
+  <main class="docs-article" id="main" tabindex="-1">
+    <p class="crumbs"><a href="../../">Home</a> / <a href="../../docs/">Docs</a> / Set it up</p>
+    <h1>Feature Layout &amp; Advanced Controls</h1>
+
+<p>You decide which photo mode features your game has. Switch off what you don't
+need, put the rest in the order you like, rename it, and mark the pro tools as
+advanced so players only see them when they ask for them. You can also add
+tabs, sections and rows of your own.</p>
+<p>The layout has three levels:</p>
+<ul>
+<li><strong>Tabs</strong>: the buttons of the bottom bar (Camera, Light, Effects, Presets,
+  Decorate, Capture, Gallery), each with its page.</li>
+<li><strong>Sections</strong>: the groups on a page, usually under a header line (TONE,
+  LENS, OPTIONS ...).</li>
+<li><strong>Rows</strong>: the controls in a section (a slider, a switch, a button, a group
+  of tiles).</li>
+</ul>
+<p>For every tab, section and row you can set:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>On</strong></td>
+<td>Off removes it from your game. A tab or section takes everything inside it along.</td>
+</tr>
+<tr>
+<td><strong>Advanced</strong></td>
+<td>It shows only while the advanced controls are on. Works on rows, sections and whole tabs.</td>
+</tr>
+<tr>
+<td><strong>Place</strong></td>
+<td>Rows move within their section or into another section, on any tab. Sections move within their tab or onto another tab. Tabs move along the bar.</td>
+</tr>
+<tr>
+<td><strong>Name</strong></td>
+<td>The text players see. Empty uses the built-in name.</td>
+</tr>
+<tr>
+<td><strong>Caption</strong></td>
+<td>Rows only: a short line of text under the control. Empty uses the built-in caption, if the row has one. You can also hide a built-in caption.</td>
+</tr>
+<tr>
+<td><strong>Icon</strong></td>
+<td>Tabs only: your own sprite. Empty uses the icon from the UI theme.</td>
+</tr>
+<tr>
+<td><strong>Header line</strong></td>
+<td>Sections only: whether the section's name shows above its rows.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The layout lives on the settings asset (<code>PhotoModeSettings.Features</code>). A new
+settings asset starts with the default layout: every feature at its usual
+place, the pro tools marked advanced. With the default layout and the advanced
+controls on, the player gets every feature the package has.</p>
+<p>The asset stores only what you change: a row you switch off, rename or move,
+your own tabs, sections and rows, and the tabs and sections that hold them.
+Built-in entries you leave alone are not written, so the file stays small and
+a diff shows only your edits. When the asset loads, the rest of the layout is
+filled in from the built-in one.</p>
+<div class="admonition note">
+<p class="admonition-title">Ids name the feature, not its place</p>
+<p>Every built-in tab, section and row has a fixed id, such as
+<code>camera.histogram</code>. The id stays the same when you move or rename the row,
+so your scripts keep working. The full list is at the
+<a href="#built-in-ids">end of this page</a>.</p>
+</div>
+<h2 id="edit-the-layout-in-the-inspector">Edit the layout in the Inspector<a class="headerlink" href="#edit-the-layout-in-the-inspector" title="Permanent link">¶</a></h2>
+<p>Select your <a href="../settings/"><code>PhotoModeSettings</code> asset</a>. The <strong>FEATURES</strong> table shows the tree:
+tabs, the sections in each tab, the rows in each section.</p>
+<ul>
+<li>Tick or untick <strong>On</strong> to keep or remove a tab, section or row.</li>
+<li>Tick <strong>Advanced</strong> to show it only while the advanced controls are on.</li>
+<li>Drag a row to change its place. To send it to another section, on any
+  tab, drag it there or use <strong>Move To</strong> in its right-click menu. Sections
+  move the same way.</li>
+<li>Select a row to edit its name and caption, or a tab to give it another
+  icon. The selected row also shows its id, with a button to copy it, and a
+  line of code to use it from a script.</li>
+<li><strong>Add</strong> creates your own tab, section, or row (toggle, slider, button or
+  prefab).</li>
+<li>The search box and the <strong>View</strong> menu list only some rows, for example the advanced
+  ones or the ones you changed. Clear the search to drag rows.</li>
+<li><strong>Reset</strong> puts the built-in layout back. Like every edit here, you can undo it.</li>
+</ul>
+<figure class="shot"><img src="../../assets/img/docs/feature-layout-inspector.webp" alt="The FEATURES table open on the Camera tab, with the Histogram row selected and its details below" width="676" height="560" loading="lazy" decoding="async" data-lightbox data-caption="The FEATURES table with its On and Advanced columns. Below it, the selected row with its name, caption and id."><figcaption>The FEATURES table with its On and Advanced columns. Below it, the selected row with its name, caption and id.</figcaption></figure>
+<p>A built-in row can only be switched off, never deleted; your own entries can
+be removed. The controller copies the layout from the asset the first time it
+needs it, so a change you make during Play mode shows in the next Play
+session.</p>
+<div class="admonition tip">
+<p class="admonition-title">Settings assets fill in the layout by themselves</p>
+<p>A settings asset without a layout (one made by a script, for example) gets
+the default layout the first time it loads. When a later
+version of the package adds a feature, it appears at its usual place and
+your own changes stay.</p>
+</div>
+<h2 id="what-else-hides-a-row">What else hides a row<a class="headerlink" href="#what-else-hides-a-row" title="Permanent link">¶</a></h2>
+<p>The layout can only hide things. A row it shows can still hide for its own
+reasons:</p>
+<ul>
+<li>The active render pipeline cannot apply the effect (see
+  <a href="../pipelines/">Pipelines</a>).</li>
+<li>It belongs to a switch that is off. The lens rows show only while Pro
+  Camera is on, and Focus Dist and Aperture only while Depth of Field is on.</li>
+<li>It has nothing to act on (no player registered for Hide Player, for
+  example).</li>
+</ul>
+<p>A section's header line shows while at least one of its rows shows. A tab
+shows when the layout shows it and at least one row on its page shows. If
+every tab is off, the side panel hides and only the SNAP button stays.</p>
+<h2 id="advanced-controls">Advanced controls<a class="headerlink" href="#advanced-controls" title="Permanent link">¶</a></h2>
+<p>Advanced rows show only while the advanced controls are on. By default these
+are advanced:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Advanced by default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Camera</td>
+<td>The whole <a href="../physical-camera/">Pro Camera</a> section: the Pro Camera switch, Focal Length, Sensor, F-Stop, Shutter, ISO, Blades, Lock Exposure and the EV readout</td>
+</tr>
+<tr>
+<td>Camera</td>
+<td><a href="../framing-aids/">Histogram, Focus Highlight</a></td>
+</tr>
+<tr>
+<td>Effects</td>
+<td>The whole <a href="../effects/#curves">CURVES</a> section, the whole <a href="../effects/#selective-color">Selective Color</a> section</td>
+</tr>
+<tr>
+<td>Capture</td>
+<td><a href="../render-layers/">Export Layers</a> and its five layer rows</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nothing on the Light, Presets, Decorate and Gallery tabs is advanced by
+default. Mark whatever you like as advanced, or nothing at all.</p>
+<h3 id="the-players-switch">The player's switch<a class="headerlink" href="#the-players-switch" title="Permanent link">¶</a></h3>
+<p>Players turn the advanced controls on with the <strong>Advanced Controls</strong> switch,
+the first row of Capture &gt; OPTIONS. Its caption reads "Shows the pro tools on
+every tab."</p>
+<ul>
+<li>It starts <strong>off</strong> the first time the game runs.</li>
+<li>The player's choice is <strong>remembered</strong> between sessions (in PlayerPrefs,
+  under the key <code>PhotoModePro.AdvancedControls</code>).</li>
+<li>It is a row like any other: move it to another tab, rename it, or give it
+  another caption.</li>
+</ul>
+<figure class="shot"><img src="../../assets/img/docs/feature-layout-advanced-switch.webp" alt="The OPTIONS rows on the Capture tab: Advanced Controls ticked, Export Layers right under it" width="737" height="560" loading="lazy" decoding="async" data-lightbox data-caption="Advanced Controls on. Export Layers is an advanced row, so it shows under the switch."><figcaption>Advanced Controls on. Export Layers is an advanced row, so it shows under the switch.</figcaption></figure>
+<h3 id="your-two-choices">Your two choices<a class="headerlink" href="#your-two-choices" title="Permanent link">¶</a></h3>
+<p>The <strong>Advanced controls</strong> box above the FEATURES table asks <strong>Players get a switch</strong>:</p>
+<ol>
+<li><strong>Yes</strong> (the default). Players have the Advanced Controls switch, and advanced
+   rows follow it.</li>
+<li><strong>No.</strong> Advanced rows stay hidden. Only your code can
+   show them, with <code>controller.Features.AdvancedOn = true</code>.</li>
+</ol>
+<p>The second choice switches off the Advanced Controls row. Switching that row
+off in the table does the same.</p>
+<h3 id="locking-the-advanced-controls">Locking the advanced controls<a class="headerlink" href="#locking-the-advanced-controls" title="Permanent link">¶</a></h3>
+<p>Your code can keep the advanced controls locked, for example while the player
+does not own a paid tier:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">controller</span><span class="p">.</span><span class="n">Features</span><span class="p">.</span><span class="n">AdvancedUnlocked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player</span><span class="p">.</span><span class="n">OwnsProTier</span><span class="p">;</span>
+</code></pre></div>
+<p>While they are locked, the advanced rows <strong>and</strong> the player's switch are
+hidden. Nothing else shows: there is no lock icon out of the box. The
+player's own choice is kept, so it comes back when you unlock. To show locked
+rows with a lock badge instead, see <a href="#give-rows-your-own-design">Give rows your own design</a>.</p>
+<h2 id="hidden-rows-go-back-to-default">Hidden rows go back to default<a class="headerlink" href="#hidden-rows-go-back-to-default" title="Permanent link">¶</a></h2>
+<p>A row the player cannot see never changes the photo. When a row hides
+(switched off, or advanced while the advanced controls are off or locked),
+its value goes back to its default. This happens:</p>
+<ul>
+<li>at the moment the row hides,</li>
+<li>every time photo mode opens,</li>
+<li>after a built-in look, a saved look or a light rig preset is applied.</li>
+</ul>
+<p>So <strong>presets skip hidden rows</strong>: a look that carries a curve or a Selective
+Color setting does not bring it back while that row is hidden. The same goes
+for a locked row, even one your own filter shows. Some examples:</p>
+<ul>
+<li>Advanced controls off: Pro Camera turns off and its lens values return to
+  their defaults, the curves go flat, Selective Color turns off, Histogram and
+  Focus Highlight turn off, and layer export stops. The view goes back to the
+  FOV it had before Pro Camera was ticked, and Exposure, Film Grain, Motion
+  Blur and Aperture go back to the values the player had set before the lens
+  took them over. Rows that are not advanced keep their values.</li>
+<li>Light tab off: the rig lights are removed and Scene Lights returns to 100 %.</li>
+<li>Decorate tab off: the stickers and the frame are removed.</li>
+</ul>
+<p>Your own toggle and slider rows go back to their default value too (and raise
+their changed event). Two exceptions keep their values: the values of each
+light in the rig and of each sticker. The Fly / Orbit, FOV, Roll and Speed rows
+reset only at the moment they hide, because the mouse wheel and the roll keys
+still move the camera.</p>
+<div class="admonition warning">
+<p class="admonition-title">Setting a hidden feature from code</p>
+<p>A value you set from code for a hidden row is also put back, the next time
+one of the moments above comes. For example, with the advanced controls
+off, <code>controller.LayerExportMask</code> returns to <code>None</code> when photo mode opens.
+If your code drives a feature that players do not see, set the value after
+photo mode opens (in an <code>OnEntered</code> handler). A later layout change or
+preset puts it back again.</p>
+</div>
+<h2 id="scripting">Scripting<a class="headerlink" href="#scripting" title="Permanent link">¶</a></h2>
+<p>At runtime the layout is <code>controller.Features</code>, a <code>PhotoModeFeatures</code> object.
+It starts as a copy of the settings asset's layout, so code never changes the
+asset. Change it before photo mode opens or while it is open: the panel
+follows at the end of the frame.</p>
+<ul>
+<li>It lives as long as the controller. Set it up once, in <code>Start</code>.</li>
+<li>Assigning another settings asset to <code>controller.Settings</code> starts again from
+  that asset's layout.</li>
+<li>While photo mode is closed you can replace it with a subclass of your own
+  (see <a href="#change-the-rules-with-a-subclass">Change the rules with a subclass</a>).</li>
+<li>Built-in ids are constants in <code>PhotoModeFeatureIds</code>.</li>
+<li>Methods take the id of a tab, section or row. The <code>Set</code> methods and <code>Move</code>
+  return <code>false</code> when the id does not exist; the <code>Add</code> methods return null.</li>
+</ul>
+<h3 id="lock-the-advanced-controls-behind-a-paid-tier">Lock the advanced controls behind a paid tier<a class="headerlink" href="#lock-the-advanced-controls-behind-a-paid-tier" title="Permanent link">¶</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">PhotoModePro</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">UnityEngine</span><span class="p">;</span>
+
+<span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">ProTierGate</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MonoBehaviour</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="na">[SerializeField]</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="n">PlayerProfile</span><span class="w"> </span><span class="n">player</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Start</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">PhotoModeController</span><span class="w"> </span><span class="n">controller</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PhotoModeController</span><span class="p">.</span><span class="n">Instance</span><span class="p">;</span>
+<span class="w">        </span><span class="n">controller</span><span class="p">.</span><span class="n">Features</span><span class="p">.</span><span class="n">AdvancedUnlocked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player</span><span class="p">.</span><span class="n">OwnsProTier</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Call this when the purchase goes through. An open panel updates at once.</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnProTierBought</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">PhotoModeController</span><span class="p">.</span><span class="n">Instance</span><span class="p">.</span><span class="n">Features</span><span class="p">.</span><span class="n">AdvancedUnlocked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>PlayerProfile</code> stands for your own player data. <code>AdvancedChanged</code> tells you
+when the advanced rows start or stop showing:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">controller</span><span class="p">.</span><span class="n">Features</span><span class="p">.</span><span class="n">AdvancedChanged</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">visible</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">&quot;Advanced rows showing: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">visible</span><span class="p">);</span>
+</code></pre></div>
+<h3 id="turn-advanced-on-from-code">Turn advanced on from code<a class="headerlink" href="#turn-advanced-on-from-code" title="Permanent link">¶</a></h3>
+<p>With no switch for players, your code decides:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">PhotoModeFeatures</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PhotoModeController</span><span class="p">.</span><span class="n">Instance</span><span class="p">.</span><span class="n">Features</span><span class="p">;</span>
+<span class="n">features</span><span class="p">.</span><span class="n">RememberAdvanced</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="p">;</span><span class="w"> </span><span class="c1">// don&#39;t overwrite the player&#39;s saved choice</span>
+<span class="n">features</span><span class="p">.</span><span class="n">AdvancedOn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+</code></pre></div>
+<p><code>AdvancedOn</code> is saved to PlayerPrefs whenever it changes, unless you set
+<code>RememberAdvanced</code> to false first. <code>AdvancedVisible</code> tells you whether advanced
+rows show right now (unlocked and on).</p>
+<h3 id="switch-features-on-and-off">Switch features on and off<a class="headerlink" href="#switch-features-on-and-off" title="Permanent link">¶</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="n">PhotoModeFeatures</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PhotoModeController</span><span class="p">.</span><span class="n">Instance</span><span class="p">.</span><span class="n">Features</span><span class="p">;</span>
+<span class="n">features</span><span class="p">.</span><span class="n">SetEnabled</span><span class="p">(</span><span class="n">PhotoModeFeatureIds</span><span class="p">.</span><span class="n">LIGHT</span><span class="p">,</span><span class="w"> </span><span class="k">false</span><span class="p">);</span><span class="w">            </span><span class="c1">// the whole Light tab</span>
+<span class="n">features</span><span class="p">.</span><span class="n">SetEnabled</span><span class="p">(</span><span class="n">PhotoModeFeatureIds</span><span class="p">.</span><span class="n">CAPTURE_LARGE_SIZES</span><span class="p">,</span><span class="w"> </span><span class="k">false</span><span class="p">);</span><span class="w"> </span><span class="c1">// a section</span>
+<span class="n">features</span><span class="p">.</span><span class="n">SetEnabled</span><span class="p">(</span><span class="n">PhotoModeFeatureIds</span><span class="p">.</span><span class="n">CAMERA_HISTOGRAM</span><span class="p">,</span><span class="w"> </span><span class="k">false</span><span class="p">);</span><span class="w"> </span><span class="c1">// one row</span>
+<span class="n">features</span><span class="p">.</span><span class="n">SetAdvanced</span><span class="p">(</span><span class="n">PhotoModeFeatureIds</span><span class="p">.</span><span class="n">EFFECTS_CURVES</span><span class="p">,</span><span class="w"> </span><span class="k">false</span><span class="p">);</span><span class="w">  </span><span class="c1">// curves for everyone</span>
+</code></pre></div>
+<p><code>IsEnabled</code> and <code>IsAdvanced</code> read an entry's own flag. <code>IsVisible(id)</code> tells
+you whether the layout lets it show right now, with its section and tab taken
+into account.</p>
+<h3 id="rename-caption-and-icon">Rename, caption and icon<a class="headerlink" href="#rename-caption-and-icon" title="Permanent link">¶</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="n">PhotoModeFeatures</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PhotoModeController</span><span class="p">.</span><span class="n">Instance</span><span class="p">.</span><span class="n">Features</span><span class="p">;</span>
+<span class="n">features</span><span class="p">.</span><span class="n">SetLabel</span><span class="p">(</span><span class="n">PhotoModeFeatureIds</span><span class="p">.</span><span class="n">EFFECTS</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Grade&quot;</span><span class="p">);</span>
+<span class="n">features</span><span class="p">.</span><span class="n">SetLabel</span><span class="p">(</span><span class="n">PhotoModeFeatureIds</span><span class="p">.</span><span class="n">CAMERA_PRO_CAMERA</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Lens Mode&quot;</span><span class="p">);</span>
+<span class="n">features</span><span class="p">.</span><span class="n">SetExplanation</span><span class="p">(</span><span class="n">PhotoModeFeatureIds</span><span class="p">.</span><span class="n">CAMERA_FSTOP</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Low numbers blur the background.&quot;</span><span class="p">);</span>
+<span class="n">features</span><span class="p">.</span><span class="n">SetExplanation</span><span class="p">(</span><span class="n">PhotoModeFeatureIds</span><span class="p">.</span><span class="n">CAMERA_ISO</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="p">.</span><span class="n">Empty</span><span class="p">,</span><span class="w"> </span><span class="n">hide</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="p">);</span><span class="w"> </span><span class="c1">// no caption</span>
+<span class="n">features</span><span class="p">.</span><span class="n">SetIcon</span><span class="p">(</span><span class="n">PhotoModeFeatureIds</span><span class="p">.</span><span class="n">GALLERY</span><span class="p">,</span><span class="w"> </span><span class="n">albumIcon</span><span class="p">);</span>
+</code></pre></div>
+<p>An empty name or caption goes back to the built-in text, and a null icon to
+the built-in icon. <code>GetLabel</code> and <code>GetExplanation</code> return what the panel shows.
+The panel writes section headers and tab names in capitals, as it does for the
+built-in ones.</p>
+<h3 id="move-tabs-sections-and-rows">Move tabs, sections and rows<a class="headerlink" href="#move-tabs-sections-and-rows" title="Permanent link">¶</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="n">PhotoModeFeatures</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PhotoModeController</span><span class="p">.</span><span class="n">Instance</span><span class="p">.</span><span class="n">Features</span><span class="p">;</span>
+
+<span class="c1">// The Presets tab first in the bar.</span>
+<span class="n">features</span><span class="p">.</span><span class="n">Move</span><span class="p">(</span><span class="n">PhotoModeFeatureIds</span><span class="p">.</span><span class="n">PRESETS</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+
+<span class="c1">// The Histogram row to the top of the Effects TONE section.</span>
+<span class="n">features</span><span class="p">.</span><span class="n">Move</span><span class="p">(</span><span class="n">PhotoModeFeatureIds</span><span class="p">.</span><span class="n">CAMERA_HISTOGRAM</span><span class="p">,</span><span class="w"> </span><span class="n">PhotoModeFeatureIds</span><span class="p">.</span><span class="n">EFFECTS_TONE</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+
+<span class="c1">// The FILTERS section to the end of the Effects tab.</span>
+<span class="n">features</span><span class="p">.</span><span class="n">Move</span><span class="p">(</span><span class="n">PhotoModeFeatureIds</span><span class="p">.</span><span class="n">PRESETS_FILTERS</span><span class="p">,</span><span class="w"> </span><span class="n">PhotoModeFeatureIds</span><span class="p">.</span><span class="n">EFFECTS</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">);</span>
+
+<span class="c1">// Selective Color one place up, in the same tab.</span>
+<span class="n">features</span><span class="p">.</span><span class="n">Move</span><span class="p">(</span><span class="n">PhotoModeFeatureIds</span><span class="p">.</span><span class="n">EFFECTS_SELECTIVE</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span>
+</code></pre></div>
+<p>The second argument is the new parent: a tab for a section, a section for a
+row, null for a tab or to stay in the same parent. The third is the place
+among the new siblings; a negative number puts it last.</p>
+<h3 id="many-changes-at-once">Many changes at once<a class="headerlink" href="#many-changes-at-once" title="Permanent link">¶</a></h3>
+<p>Every change raises <code>Changed</code>, and every <code>Changed</code> puts hidden rows back to
+default. Wrap a batch in <code>BeginUpdate</code> and <code>EndUpdate</code> so it counts as one
+change, and a state halfway through never resets a value:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">PhotoModeFeatures</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PhotoModeController</span><span class="p">.</span><span class="n">Instance</span><span class="p">.</span><span class="n">Features</span><span class="p">;</span>
+<span class="n">features</span><span class="p">.</span><span class="n">BeginUpdate</span><span class="p">();</span>
+<span class="k">try</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">features</span><span class="p">.</span><span class="n">SetEnabled</span><span class="p">(</span><span class="n">PhotoModeFeatureIds</span><span class="p">.</span><span class="n">DECORATE</span><span class="p">,</span><span class="w"> </span><span class="k">false</span><span class="p">);</span>
+<span class="w">    </span><span class="n">features</span><span class="p">.</span><span class="n">SetEnabled</span><span class="p">(</span><span class="n">PhotoModeFeatureIds</span><span class="p">.</span><span class="n">GALLERY</span><span class="p">,</span><span class="w"> </span><span class="k">false</span><span class="p">);</span>
+<span class="w">    </span><span class="n">features</span><span class="p">.</span><span class="n">SetLabel</span><span class="p">(</span><span class="n">PhotoModeFeatureIds</span><span class="p">.</span><span class="n">CAPTURE</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Save&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">features</span><span class="p">.</span><span class="n">Move</span><span class="p">(</span><span class="n">PhotoModeFeatureIds</span><span class="p">.</span><span class="n">CAPTURE</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="k">finally</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">features</span><span class="p">.</span><span class="n">EndUpdate</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The panel already applies changes at most once per frame. If you need the
+open panel to update right away, call <code>RefreshFeatures()</code> on the
+<code>PhotoModeUIController</code>.</p>
+<h3 id="add-your-own-tab-section-and-rows">Add your own tab, section and rows<a class="headerlink" href="#add-your-own-tab-section-and-rows" title="Permanent link">¶</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">PhotoModePro</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">UnityEngine</span><span class="p">;</span>
+
+<span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">ContestTab</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MonoBehaviour</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="na">[SerializeField]</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="n">Sprite</span><span class="w"> </span><span class="n">contestIcon</span><span class="p">;</span>
+<span class="w">    </span><span class="na">[SerializeField]</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="n">GameObject</span><span class="w"> </span><span class="n">leaderboardPrefab</span><span class="p">;</span>
+<span class="w">    </span><span class="na">[SerializeField]</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="n">GameObject</span><span class="w"> </span><span class="n">entryFrame</span><span class="p">;</span>
+<span class="w">    </span><span class="na">[SerializeField]</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="n">Light</span><span class="w"> </span><span class="n">sun</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Start</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">PhotoModeFeatures</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PhotoModeController</span><span class="p">.</span><span class="n">Instance</span><span class="p">.</span><span class="n">Features</span><span class="p">;</span>
+<span class="w">        </span><span class="n">features</span><span class="p">.</span><span class="n">BeginUpdate</span><span class="p">();</span>
+
+<span class="w">        </span><span class="n">features</span><span class="p">.</span><span class="n">AddTab</span><span class="p">(</span><span class="s">&quot;contest&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Contest&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">contestIcon</span><span class="p">);</span>
+<span class="w">        </span><span class="n">features</span><span class="p">.</span><span class="n">AddSection</span><span class="p">(</span><span class="s">&quot;contest&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;contest.entry&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Your Entry&quot;</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">features</span><span class="p">.</span><span class="n">AddToggle</span><span class="p">(</span><span class="s">&quot;contest.entry&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;contest.showFrame&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Entry Frame&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="n">defaultOn</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="p">,</span><span class="w"> </span><span class="n">onChanged</span><span class="p">:</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">entryFrame</span><span class="p">.</span><span class="n">SetActive</span><span class="p">(</span><span class="k">on</span><span class="p">));</span>
+<span class="w">        </span><span class="n">features</span><span class="p">.</span><span class="n">AddSlider</span><span class="p">(</span><span class="s">&quot;contest.entry&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;contest.sunAngle&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Sun Angle&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="mf">0f</span><span class="p">,</span><span class="w"> </span><span class="mf">180f</span><span class="p">,</span><span class="w"> </span><span class="mf">45f</span><span class="p">,</span><span class="w"> </span><span class="n">onChanged</span><span class="p">:</span><span class="w"> </span><span class="n">angle</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">sun</span><span class="p">.</span><span class="n">transform</span><span class="p">.</span><span class="n">rotation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Quaternion</span><span class="p">.</span><span class="n">Euler</span><span class="p">(</span><span class="n">angle</span><span class="p">,</span><span class="w"> </span><span class="mf">30f</span><span class="p">,</span><span class="w"> </span><span class="mf">0f</span><span class="p">));</span>
+<span class="w">        </span><span class="n">features</span><span class="p">.</span><span class="n">AddButton</span><span class="p">(</span><span class="s">&quot;contest.entry&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;contest.submit&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Submit Photo&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="n">onClick</span><span class="p">:</span><span class="w"> </span><span class="n">SubmitEntry</span><span class="p">);</span>
+<span class="w">        </span><span class="n">features</span><span class="p">.</span><span class="n">AddPrefab</span><span class="p">(</span><span class="s">&quot;contest.entry&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;contest.leaderboard&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Leaderboard&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">leaderboardPrefab</span><span class="p">);</span>
+
+<span class="w">        </span><span class="c1">// Your rows can go into built-in sections too.</span>
+<span class="w">        </span><span class="n">features</span><span class="p">.</span><span class="n">AddToggle</span><span class="p">(</span><span class="n">PhotoModeFeatureIds</span><span class="p">.</span><span class="n">CAPTURE_OPTIONS</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;contest.watermark&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Contest Watermark&quot;</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">features</span><span class="p">.</span><span class="n">EndUpdate</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">SubmitEntry</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">&quot;Submitting the last photo&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li>Pick ids no built-in feature uses; a prefix such as <code>contest.</code> keeps them
+  apart. An <code>Add</code> method returns null when the id is taken or the parent
+  does not exist.</li>
+<li>The callbacks are optional. You can also listen to the events, which fire
+  for all your rows: <code>ToggleChanged</code> (id, value), <code>SliderChanged</code> (id, value)
+  and <code>ButtonClicked</code> (id).</li>
+<li>Read and set the values with <code>GetToggle</code> / <code>SetToggle</code>, <code>GetSlider</code> /
+  <code>SetSlider</code>, and press a button with <code>ClickButton</code>. An open panel follows.
+  The values last as long as the controller; they are not saved.</li>
+<li>A toggle or slider row of yours goes back to its default value while it is
+  hidden, like the built-in rows.</li>
+<li>A prefab row can be any UI object. The panel creates it each time photo
+  mode opens and gives it the row's width. It keeps the height of its
+  <code>LayoutElement</code>, or else its own height (at least one row high). Keep its
+  state in your own scripts, not in the prefab.</li>
+<li>A tab of yours with no icon shows a plain placeholder icon.</li>
+<li><code>Remove(id)</code> removes your own tab, section or row. Built-in ones can only
+  be switched off.</li>
+</ul>
+<p>Rows of your own can also be added in the Inspector (<strong>Add</strong>). They work the
+same way: listen to the events with the row's id.</p>
+<!-- SCREENSHOT: docs-site/docs/img/feature-layout-custom-tab.png | Play mode with the Contest tab of the example above open: the YOUR ENTRY header, the Entry Frame toggle, the Sun Angle slider, the SUBMIT PHOTO button and the leaderboard prefab. -->
+
+<h3 id="give-rows-your-own-design">Give rows your own design<a class="headerlink" href="#give-rows-your-own-design" title="Permanent link">¶</a></h3>
+<p>Two hooks decide what the panel shows and how it looks. Each takes a few
+lines of code:</p>
+<ul>
+<li><code>VisibilityFilter</code> gets the layout's verdict for each tab, section and row
+  (<code>PhotoModeFeatureState</code>: <code>Enabled</code>, <code>Advanced</code>, <code>Locked</code>,
+  <code>DefaultVisible</code>) and returns whether it shows.</li>
+<li><code>ElementPresented</code> hands you every tab button, section header and row each
+  time the panel lays out, with its id, its state, whether it shows, its
+  object (<code>Root</code>), its name text (<code>Label</code>) and its caption text (<code>Caption</code>).</li>
+</ul>
+<p>This example shows the locked advanced rows with a lock badge instead of
+hiding them. The rows are read-only, and the badge opens your store:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">System.Collections.Generic</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">PhotoModePro</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">UnityEngine</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">UnityEngine.UI</span><span class="p">;</span>
+
+<span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">LockedRowsWithBadge</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MonoBehaviour</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="na">[SerializeField]</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="n">Sprite</span><span class="w"> </span><span class="n">lockIcon</span><span class="p">;</span>
+<span class="w">    </span><span class="na">[SerializeField]</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="n">GameObject</span><span class="w"> </span><span class="n">storeScreen</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">BADGE_NAME</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;LockBadge&quot;</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// The groups this script dimmed, so it only ever restores its own changes.</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">HashSet</span><span class="o">&lt;</span><span class="n">CanvasGroup</span><span class="o">&gt;</span><span class="w"> </span><span class="n">dimmedGroups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HashSet</span><span class="o">&lt;</span><span class="n">CanvasGroup</span><span class="o">&gt;</span><span class="p">();</span>
+
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Start</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">PhotoModeController</span><span class="w"> </span><span class="n">controller</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PhotoModeController</span><span class="p">.</span><span class="n">Instance</span><span class="p">;</span>
+<span class="w">        </span><span class="n">PhotoModeFeatures</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">controller</span><span class="p">.</span><span class="n">Features</span><span class="p">;</span>
+
+<span class="w">        </span><span class="c1">// Show what the layout shows, plus the locked advanced rows.</span>
+<span class="w">        </span><span class="c1">// The player&#39;s switch stays hidden while locked.</span>
+<span class="w">        </span><span class="n">features</span><span class="p">.</span><span class="n">VisibilityFilter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="n">DefaultVisible</span>
+<span class="w">            </span><span class="o">||</span><span class="w"> </span><span class="p">(</span><span class="n">state</span><span class="p">.</span><span class="n">Enabled</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="n">Locked</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="n">Id</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">PhotoModeFeatureIds</span><span class="p">.</span><span class="n">ADVANCED_SWITCH</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">features</span><span class="p">.</span><span class="n">ElementPresented</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">OnElementPresented</span><span class="p">;</span>
+
+<span class="w">        </span><span class="c1">// The next open may show the same panel again (a browser build keeps</span>
+<span class="w">        </span><span class="c1">// it) or a new one; forget only the objects that are gone.</span>
+<span class="w">        </span><span class="n">controller</span><span class="p">.</span><span class="n">OnEntered</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">dimmedGroups</span><span class="p">.</span><span class="n">RemoveWhere</span><span class="p">(</span><span class="k">group</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">group</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnElementPresented</span><span class="p">(</span><span class="n">PhotoModeFeatureElement</span><span class="w"> </span><span class="n">element</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">element</span><span class="p">.</span><span class="n">Root</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="kt">bool</span><span class="w"> </span><span class="n">locked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">element</span><span class="p">.</span><span class="n">Visible</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">element</span><span class="p">.</span><span class="n">State</span><span class="p">.</span><span class="n">Locked</span><span class="p">;</span>
+
+<span class="w">        </span><span class="c1">// Read-only and dimmed while locked, back to normal when unlocked.</span>
+<span class="w">        </span><span class="n">CanvasGroup</span><span class="w"> </span><span class="k">group</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">element</span><span class="p">.</span><span class="n">Root</span><span class="p">.</span><span class="n">GetComponent</span><span class="o">&lt;</span><span class="n">CanvasGroup</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">locked</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="k">group</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="p">)</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="k">group</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">element</span><span class="p">.</span><span class="n">Root</span><span class="p">.</span><span class="n">gameObject</span><span class="p">.</span><span class="n">AddComponent</span><span class="o">&lt;</span><span class="n">CanvasGroup</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">            </span><span class="p">}</span>
+
+<span class="w">            </span><span class="k">group</span><span class="p">.</span><span class="n">interactable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="w">            </span><span class="k">group</span><span class="p">.</span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5f</span><span class="p">;</span>
+<span class="w">            </span><span class="n">dimmedGroups</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="k">group</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="nf">if</span><span class="w"> </span><span class="p">(</span><span class="k">group</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">dimmedGroups</span><span class="p">.</span><span class="n">Remove</span><span class="p">(</span><span class="k">group</span><span class="p">))</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">group</span><span class="p">.</span><span class="n">interactable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">            </span><span class="k">group</span><span class="p">.</span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1f</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="c1">// One badge per object, made once and reused. It ignores the row&#39;s</span>
+<span class="w">        </span><span class="c1">// group, so it stays bright and clickable while the row is locked.</span>
+<span class="w">        </span><span class="n">Transform</span><span class="w"> </span><span class="n">badge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">element</span><span class="p">.</span><span class="n">Root</span><span class="p">.</span><span class="n">Find</span><span class="p">(</span><span class="n">BADGE_NAME</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">badge</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">locked</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">var</span><span class="w"> </span><span class="n">badgeObject</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">GameObject</span><span class="p">(</span><span class="n">BADGE_NAME</span><span class="p">,</span><span class="w"> </span><span class="k">typeof</span><span class="p">(</span><span class="n">RectTransform</span><span class="p">),</span><span class="w"> </span><span class="k">typeof</span><span class="p">(</span><span class="n">Image</span><span class="p">),</span>
+<span class="w">                </span><span class="k">typeof</span><span class="p">(</span><span class="n">Button</span><span class="p">),</span><span class="w"> </span><span class="k">typeof</span><span class="p">(</span><span class="n">CanvasGroup</span><span class="p">),</span><span class="w"> </span><span class="k">typeof</span><span class="p">(</span><span class="n">LayoutElement</span><span class="p">));</span>
+<span class="w">            </span><span class="n">badgeObject</span><span class="p">.</span><span class="n">GetComponent</span><span class="o">&lt;</span><span class="n">LayoutElement</span><span class="o">&gt;</span><span class="p">().</span><span class="n">ignoreLayout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">            </span><span class="n">badgeObject</span><span class="p">.</span><span class="n">GetComponent</span><span class="o">&lt;</span><span class="n">CanvasGroup</span><span class="o">&gt;</span><span class="p">().</span><span class="n">ignoreParentGroups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">            </span><span class="n">badgeObject</span><span class="p">.</span><span class="n">GetComponent</span><span class="o">&lt;</span><span class="n">Image</span><span class="o">&gt;</span><span class="p">().</span><span class="n">sprite</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lockIcon</span><span class="p">;</span>
+<span class="w">            </span><span class="n">badgeObject</span><span class="p">.</span><span class="n">GetComponent</span><span class="o">&lt;</span><span class="n">Button</span><span class="o">&gt;</span><span class="p">().</span><span class="n">onClick</span><span class="p">.</span><span class="n">AddListener</span><span class="p">(</span><span class="n">OpenStore</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">var</span><span class="w"> </span><span class="n">rect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">RectTransform</span><span class="p">)</span><span class="n">badgeObject</span><span class="p">.</span><span class="n">transform</span><span class="p">;</span>
+<span class="w">            </span><span class="n">rect</span><span class="p">.</span><span class="n">SetParent</span><span class="p">(</span><span class="n">element</span><span class="p">.</span><span class="n">Root</span><span class="p">,</span><span class="w"> </span><span class="k">false</span><span class="p">);</span>
+<span class="w">            </span><span class="n">rect</span><span class="p">.</span><span class="n">anchorMin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rect</span><span class="p">.</span><span class="n">anchorMax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector2</span><span class="p">(</span><span class="mf">1f</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5f</span><span class="p">);</span>
+<span class="w">            </span><span class="n">rect</span><span class="p">.</span><span class="n">pivot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector2</span><span class="p">(</span><span class="mf">1f</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5f</span><span class="p">);</span>
+<span class="w">            </span><span class="n">rect</span><span class="p">.</span><span class="n">sizeDelta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector2</span><span class="p">(</span><span class="mf">16f</span><span class="p">,</span><span class="w"> </span><span class="mf">16f</span><span class="p">);</span>
+<span class="w">            </span><span class="n">badge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rect</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">badge</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">null</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">badge</span><span class="p">.</span><span class="n">gameObject</span><span class="p">.</span><span class="n">SetActive</span><span class="p">(</span><span class="n">locked</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OpenStore</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">storeScreen</span><span class="p">.</span><span class="n">SetActive</span><span class="p">(</span><span class="k">true</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Things to know:</p>
+<ul>
+<li>The panel never undoes what you change, so set both looks (locked and
+  normal) in the same handler, as above.</li>
+<li>The panel reuses one element object for every call. Read it during the
+  call; don't keep it.</li>
+<li>Subscribe before photo mode opens. If you subscribe while it is open, call
+  <code>controller.Features.NotifyChanged()</code> to lay the panel out again.</li>
+<li>A locked row stays at its default value even when your filter shows it,
+  and presets skip it (<code>IsUsable(id)</code> is false for it). The package does not
+  block input on a shown locked row, though: make it read-only yourself, as
+  the example does with a <code>CanvasGroup</code>.</li>
+<li>The filter can also hide more than the layout does. Return
+  <code>state.DefaultVisible &amp;&amp; YourRule(state.Id)</code> to add a condition of your own.</li>
+</ul>
+<h3 id="change-the-rules-with-a-subclass">Change the rules with a subclass<a class="headerlink" href="#change-the-rules-with-a-subclass" title="Permanent link">¶</a></h3>
+<p>For a rule that a filter cannot express, subclass <code>PhotoModeFeatures</code> and
+override <code>GetState</code>, <code>IsVisible</code> or <code>IsUsable</code> (whether a row may carry a
+value into a photo; hidden and locked rows may not). Assign it while photo
+mode is closed:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">PhotoModePro</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">UnityEngine</span><span class="p">;</span>
+
+<span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">SeasonalFeatures</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">PhotoModeFeatures</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">SeasonalFeatures</span><span class="p">(</span><span class="n">PhotoModeFeatureLayout</span><span class="w"> </span><span class="n">source</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="k">base</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">WinterEvent</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// The Seasonal sticker group exists only during the winter event.</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="n">PhotoModeFeatureState</span><span class="w"> </span><span class="nf">GetState</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">id</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">PhotoModeFeatureState</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">base</span><span class="p">.</span><span class="n">GetState</span><span class="p">(</span><span class="n">id</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">PhotoModeFeatureIds</span><span class="p">.</span><span class="n">DECORATE_SEASONAL</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">WinterEvent</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">state</span><span class="p">.</span><span class="n">Enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="w">            </span><span class="n">state</span><span class="p">.</span><span class="n">DefaultVisible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">state</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">SeasonalSetup</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MonoBehaviour</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Start</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">PhotoModeController</span><span class="w"> </span><span class="n">controller</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PhotoModeController</span><span class="p">.</span><span class="n">Instance</span><span class="p">;</span>
+<span class="w">        </span><span class="n">controller</span><span class="p">.</span><span class="n">Features</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">SeasonalFeatures</span><span class="p">(</span><span class="n">controller</span><span class="p">.</span><span class="n">Settings</span><span class="p">.</span><span class="n">Features</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">WinterEvent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Setting <code>controller.Features</code> while photo mode is open logs a warning and
+does nothing. Setting it to null goes back to a fresh copy of the settings
+asset's layout. Call <code>NotifyChanged()</code> after you change a rule of your own
+(such as <code>WinterEvent</code> above) so the panel and the value reset follow.</p>
+<!-- SCREENSHOT: docs-site/docs/img/feature-layout-lock-badge.png | The Camera tab with the advanced controls locked and the example above active: the Pro Camera, Histogram and Focus Highlight rows dimmed with a lock badge at their right edge. -->
+
+<h3 id="members-at-a-glance">Members at a glance<a class="headerlink" href="#members-at-a-glance" title="Permanent link">¶</a></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AdvancedUnlocked</code></td>
+<td>Off hides the advanced rows and the player's switch (a paid tier not owned). On by default.</td>
+</tr>
+<tr>
+<td><code>AdvancedOn</code></td>
+<td>The advanced controls are switched on. The player's switch writes it.</td>
+</tr>
+<tr>
+<td><code>RememberAdvanced</code></td>
+<td>Save <code>AdvancedOn</code> to PlayerPrefs when it changes. On by default.</td>
+</tr>
+<tr>
+<td><code>AdvancedVisible</code></td>
+<td>Advanced rows show right now (unlocked and on).</td>
+</tr>
+<tr>
+<td><code>HasAdvancedSwitch</code></td>
+<td>The layout gives players the switch.</td>
+</tr>
+<tr>
+<td><code>IsEnabled</code> / <code>SetEnabled</code></td>
+<td>An entry's own On flag.</td>
+</tr>
+<tr>
+<td><code>IsAdvanced</code> / <code>SetAdvanced</code></td>
+<td>An entry's own Advanced flag.</td>
+</tr>
+<tr>
+<td><code>GetState</code> / <code>IsVisible</code> / <code>IsUsable</code></td>
+<td>The layout's verdict, whether the entry shows (after <code>VisibilityFilter</code>), and whether it may carry a value (shows and is not locked). All three are virtual.</td>
+</tr>
+<tr>
+<td><code>GetLabel</code> / <code>SetLabel</code></td>
+<td>The name.</td>
+</tr>
+<tr>
+<td><code>GetExplanation</code> / <code>SetExplanation</code></td>
+<td>A row's caption.</td>
+</tr>
+<tr>
+<td><code>GetIcon</code> / <code>SetIcon</code></td>
+<td>A tab's icon.</td>
+</tr>
+<tr>
+<td><code>Move</code></td>
+<td>Change a tab's, section's or row's place.</td>
+</tr>
+<tr>
+<td><code>AddTab</code> / <code>AddSection</code> / <code>AddToggle</code> / <code>AddSlider</code> / <code>AddButton</code> / <code>AddPrefab</code> / <code>Remove</code></td>
+<td>Your own entries.</td>
+</tr>
+<tr>
+<td><code>GetToggle</code> / <code>SetToggle</code> / <code>GetSlider</code> / <code>SetSlider</code> / <code>ClickButton</code> / <code>ResetValue</code></td>
+<td>Your own rows' values.</td>
+</tr>
+<tr>
+<td><code>BeginUpdate</code> / <code>EndUpdate</code> / <code>NotifyChanged</code></td>
+<td>Batch changes; tell the panel after editing <code>Layout</code> directly.</td>
+</tr>
+<tr>
+<td><code>VisibilityFilter</code> / <code>ElementPresented</code></td>
+<td>Your own rule and your own design.</td>
+</tr>
+<tr>
+<td><code>Changed</code> / <code>AdvancedChanged</code> / <code>ToggleChanged</code> / <code>SliderChanged</code> / <code>ButtonClicked</code></td>
+<td>Events.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>PhotoModeUIController</code> adds <code>ActiveCategoryId</code>, <code>SetCategory(tabId)</code>,
+<code>GetCategoryIndex(tabId)</code>, <code>GetCategoryId(index)</code> and <code>RefreshFeatures()</code>.
+Every member is in the API reference.</p>
+<h2 id="built-in-ids">Built-in ids<a class="headerlink" href="#built-in-ids" title="Permanent link">¶</a></h2>
+<p>Generated from <code>PhotoModeFeatureCatalog</code>. <strong>Advanced</strong> marks what is advanced
+by default; <strong>caption</strong> marks rows with a built-in caption.</p>
+<!-- ids:start (generated from PhotoModeFeatureCatalog.cs; do not edit by hand) -->
+
+<details class="note">
+<summary>Camera tab: <code>camera</code></summary>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Constant in <code>PhotoModeFeatureIds</code></th>
+<th>Name</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>camera</code></td>
+<td><code>CAMERA</code></td>
+<td>Camera</td>
+<td>tab</td>
+</tr>
+<tr>
+<td><code>camera.view</code></td>
+<td><code>CAMERA_VIEW</code></td>
+<td>View</td>
+<td>section, no header line</td>
+</tr>
+<tr>
+<td><code>camera.mode</code></td>
+<td><code>CAMERA_MODE</code></td>
+<td>Fly / Orbit</td>
+<td></td>
+</tr>
+<tr>
+<td><code>camera.fov</code></td>
+<td><code>CAMERA_FOV</code></td>
+<td>FOV</td>
+<td></td>
+</tr>
+<tr>
+<td><code>camera.roll</code></td>
+<td><code>CAMERA_ROLL</code></td>
+<td>Roll</td>
+<td></td>
+</tr>
+<tr>
+<td><code>camera.speed</code></td>
+<td><code>CAMERA_SPEED</code></td>
+<td>Speed</td>
+<td></td>
+</tr>
+<tr>
+<td><code>camera.pro</code></td>
+<td><code>CAMERA_PRO</code></td>
+<td>Pro Camera</td>
+<td>section, no header line, <strong>advanced</strong></td>
+</tr>
+<tr>
+<td><code>camera.proCamera</code></td>
+<td><code>CAMERA_PRO_CAMERA</code></td>
+<td>Pro Camera</td>
+<td>advanced (section), caption</td>
+</tr>
+<tr>
+<td><code>camera.focalLength</code></td>
+<td><code>CAMERA_FOCAL_LENGTH</code></td>
+<td>Focal Length</td>
+<td>advanced (section)</td>
+</tr>
+<tr>
+<td><code>camera.sensor</code></td>
+<td><code>CAMERA_SENSOR</code></td>
+<td>Sensor</td>
+<td>advanced (section)</td>
+</tr>
+<tr>
+<td><code>camera.fstop</code></td>
+<td><code>CAMERA_FSTOP</code></td>
+<td>F-Stop</td>
+<td>advanced (section), caption</td>
+</tr>
+<tr>
+<td><code>camera.shutter</code></td>
+<td><code>CAMERA_SHUTTER</code></td>
+<td>Shutter</td>
+<td>advanced (section), caption</td>
+</tr>
+<tr>
+<td><code>camera.iso</code></td>
+<td><code>CAMERA_ISO</code></td>
+<td>ISO</td>
+<td>advanced (section), caption</td>
+</tr>
+<tr>
+<td><code>camera.blades</code></td>
+<td><code>CAMERA_BLADES</code></td>
+<td>Blades</td>
+<td>advanced (section)</td>
+</tr>
+<tr>
+<td><code>camera.lockExposure</code></td>
+<td><code>CAMERA_LOCK_EXPOSURE</code></td>
+<td>Lock Exposure</td>
+<td>advanced (section), caption</td>
+</tr>
+<tr>
+<td><code>camera.ev</code></td>
+<td><code>CAMERA_EV</code></td>
+<td>EV Readout</td>
+<td>advanced (section)</td>
+</tr>
+<tr>
+<td><code>camera.guides</code></td>
+<td><code>CAMERA_GUIDES</code></td>
+<td>Guides</td>
+<td>section, no header line</td>
+</tr>
+<tr>
+<td><code>camera.guideLines</code></td>
+<td><code>CAMERA_GUIDE_LINES</code></td>
+<td>Guides</td>
+<td></td>
+</tr>
+<tr>
+<td><code>camera.horizon</code></td>
+<td><code>CAMERA_HORIZON</code></td>
+<td>Horizon Level</td>
+<td>caption</td>
+</tr>
+<tr>
+<td><code>camera.histogram</code></td>
+<td><code>CAMERA_HISTOGRAM</code></td>
+<td>Histogram</td>
+<td><strong>advanced</strong>, caption</td>
+</tr>
+<tr>
+<td><code>camera.focusHighlight</code></td>
+<td><code>CAMERA_FOCUS_HIGHLIGHT</code></td>
+<td>Focus Highlight</td>
+<td><strong>advanced</strong>, caption</td>
+</tr>
+<tr>
+<td><code>camera.highlightWarning</code></td>
+<td><code>CAMERA_HIGHLIGHT_WARNING</code></td>
+<td>Highlight Warning</td>
+<td>caption</td>
+</tr>
+<tr>
+<td><code>camera.animation</code></td>
+<td><code>CAMERA_ANIMATION</code></td>
+<td>Animation</td>
+<td>section</td>
+</tr>
+<tr>
+<td><code>camera.animationTarget</code></td>
+<td><code>CAMERA_ANIMATION_TARGET</code></td>
+<td>Target</td>
+<td></td>
+</tr>
+<tr>
+<td><code>camera.animationFrame</code></td>
+<td><code>CAMERA_ANIMATION_FRAME</code></td>
+<td>Frame</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details class="note">
+<summary>Light tab: <code>light</code></summary>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Constant in <code>PhotoModeFeatureIds</code></th>
+<th>Name</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>light</code></td>
+<td><code>LIGHT</code></td>
+<td>Light</td>
+<td>tab</td>
+</tr>
+<tr>
+<td><code>light.scene</code></td>
+<td><code>LIGHT_SCENE</code></td>
+<td>Scene</td>
+<td>section</td>
+</tr>
+<tr>
+<td><code>light.sceneLights</code></td>
+<td><code>LIGHT_SCENE_LIGHTS</code></td>
+<td>Scene Lights</td>
+<td></td>
+</tr>
+<tr>
+<td><code>light.add</code></td>
+<td><code>LIGHT_ADD</code></td>
+<td>Add Light</td>
+<td>section</td>
+</tr>
+<tr>
+<td><code>light.addLight</code></td>
+<td><code>LIGHT_ADD_LIGHT</code></td>
+<td>Add Light</td>
+<td></td>
+</tr>
+<tr>
+<td><code>light.presets</code></td>
+<td><code>LIGHT_PRESETS</code></td>
+<td>Rig Presets</td>
+<td>section</td>
+</tr>
+<tr>
+<td><code>light.rigPresets</code></td>
+<td><code>LIGHT_RIG_PRESETS</code></td>
+<td>Rig Presets</td>
+<td></td>
+</tr>
+<tr>
+<td><code>light.status</code></td>
+<td><code>LIGHT_STATUS</code></td>
+<td>Status</td>
+<td>section, no header line</td>
+</tr>
+<tr>
+<td><code>light.emptyHint</code></td>
+<td><code>LIGHT_EMPTY_HINT</code></td>
+<td>Empty Rig Hint</td>
+<td></td>
+</tr>
+<tr>
+<td><code>light.editing</code></td>
+<td><code>LIGHT_EDITING</code></td>
+<td>Editing</td>
+<td>section</td>
+</tr>
+<tr>
+<td><code>light.position</code></td>
+<td><code>LIGHT_POSITION</code></td>
+<td>Position</td>
+<td></td>
+</tr>
+<tr>
+<td><code>light.distance</code></td>
+<td><code>LIGHT_DISTANCE</code></td>
+<td>Distance</td>
+<td></td>
+</tr>
+<tr>
+<td><code>light.intensity</code></td>
+<td><code>LIGHT_INTENSITY</code></td>
+<td>Intensity</td>
+<td></td>
+</tr>
+<tr>
+<td><code>light.range</code></td>
+<td><code>LIGHT_RANGE</code></td>
+<td>Range</td>
+<td></td>
+</tr>
+<tr>
+<td><code>light.spotAngle</code></td>
+<td><code>LIGHT_SPOT_ANGLE</code></td>
+<td>Spot Angle</td>
+<td></td>
+</tr>
+<tr>
+<td><code>light.hue</code></td>
+<td><code>LIGHT_HUE</code></td>
+<td>Hue</td>
+<td></td>
+</tr>
+<tr>
+<td><code>light.colorSaturation</code></td>
+<td><code>LIGHT_COLOR_SATURATION</code></td>
+<td>Color Sat</td>
+<td></td>
+</tr>
+<tr>
+<td><code>light.enabled</code></td>
+<td><code>LIGHT_ENABLED</code></td>
+<td>Enabled</td>
+<td></td>
+</tr>
+<tr>
+<td><code>light.shadows</code></td>
+<td><code>LIGHT_SHADOWS</code></td>
+<td>Shadows</td>
+<td></td>
+</tr>
+<tr>
+<td><code>light.followCamera</code></td>
+<td><code>LIGHT_FOLLOW_CAMERA</code></td>
+<td>Follow Camera</td>
+<td></td>
+</tr>
+<tr>
+<td><code>light.footer</code></td>
+<td><code>LIGHT_FOOTER</code></td>
+<td>Clear All</td>
+<td>section, no header line</td>
+</tr>
+<tr>
+<td><code>light.clearAll</code></td>
+<td><code>LIGHT_CLEAR_ALL</code></td>
+<td>Clear All Lights</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details class="note">
+<summary>Effects tab: <code>effects</code></summary>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Constant in <code>PhotoModeFeatureIds</code></th>
+<th>Name</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>effects</code></td>
+<td><code>EFFECTS</code></td>
+<td>Effects</td>
+<td>tab</td>
+</tr>
+<tr>
+<td><code>effects.tone</code></td>
+<td><code>EFFECTS_TONE</code></td>
+<td>Tone</td>
+<td>section</td>
+</tr>
+<tr>
+<td><code>effects.exposure</code></td>
+<td><code>EFFECTS_EXPOSURE</code></td>
+<td>Exposure</td>
+<td></td>
+</tr>
+<tr>
+<td><code>effects.contrast</code></td>
+<td><code>EFFECTS_CONTRAST</code></td>
+<td>Contrast</td>
+<td></td>
+</tr>
+<tr>
+<td><code>effects.saturation</code></td>
+<td><code>EFFECTS_SATURATION</code></td>
+<td>Saturation</td>
+<td></td>
+</tr>
+<tr>
+<td><code>effects.temperature</code></td>
+<td><code>EFFECTS_TEMPERATURE</code></td>
+<td>Temperature</td>
+<td></td>
+</tr>
+<tr>
+<td><code>effects.lens</code></td>
+<td><code>EFFECTS_LENS</code></td>
+<td>Lens</td>
+<td>section</td>
+</tr>
+<tr>
+<td><code>effects.vignette</code></td>
+<td><code>EFFECTS_VIGNETTE</code></td>
+<td>Vignette</td>
+<td></td>
+</tr>
+<tr>
+<td><code>effects.grain</code></td>
+<td><code>EFFECTS_GRAIN</code></td>
+<td>Film Grain</td>
+<td></td>
+</tr>
+<tr>
+<td><code>effects.bloom</code></td>
+<td><code>EFFECTS_BLOOM</code></td>
+<td>Bloom</td>
+<td></td>
+</tr>
+<tr>
+<td><code>effects.chromatic</code></td>
+<td><code>EFFECTS_CHROMATIC</code></td>
+<td>Chromatic Ab</td>
+<td></td>
+</tr>
+<tr>
+<td><code>effects.distortion</code></td>
+<td><code>EFFECTS_DISTORTION</code></td>
+<td>Distortion</td>
+<td></td>
+</tr>
+<tr>
+<td><code>effects.tiltShift</code></td>
+<td><code>EFFECTS_TILT_SHIFT</code></td>
+<td>Tilt-Shift</td>
+<td></td>
+</tr>
+<tr>
+<td><code>effects.sharpen</code></td>
+<td><code>EFFECTS_SHARPEN</code></td>
+<td>Sharpen</td>
+<td></td>
+</tr>
+<tr>
+<td><code>effects.motionBlur</code></td>
+<td><code>EFFECTS_MOTION_BLUR</code></td>
+<td>Motion Blur</td>
+<td></td>
+</tr>
+<tr>
+<td><code>effects.dof</code></td>
+<td><code>EFFECTS_DOF</code></td>
+<td>Depth of Field</td>
+<td>section</td>
+</tr>
+<tr>
+<td><code>effects.depthOfField</code></td>
+<td><code>EFFECTS_DEPTH_OF_FIELD</code></td>
+<td>Depth of Field</td>
+<td></td>
+</tr>
+<tr>
+<td><code>effects.focusDistance</code></td>
+<td><code>EFFECTS_FOCUS_DISTANCE</code></td>
+<td>Focus Dist</td>
+<td></td>
+</tr>
+<tr>
+<td><code>effects.aperture</code></td>
+<td><code>EFFECTS_APERTURE</code></td>
+<td>Aperture</td>
+<td></td>
+</tr>
+<tr>
+<td><code>effects.color</code></td>
+<td><code>EFFECTS_COLOR</code></td>
+<td>Color</td>
+<td>section</td>
+</tr>
+<tr>
+<td><code>effects.tintHue</code></td>
+<td><code>EFFECTS_TINT_HUE</code></td>
+<td>Tint Hue</td>
+<td></td>
+</tr>
+<tr>
+<td><code>effects.tintAmount</code></td>
+<td><code>EFFECTS_TINT_AMOUNT</code></td>
+<td>Tint Amount</td>
+<td></td>
+</tr>
+<tr>
+<td><code>effects.curves</code></td>
+<td><code>EFFECTS_CURVES</code></td>
+<td>Curves</td>
+<td>section, <strong>advanced</strong></td>
+</tr>
+<tr>
+<td><code>effects.curveChannel</code></td>
+<td><code>EFFECTS_CURVE_CHANNEL</code></td>
+<td>Channel</td>
+<td>advanced (section)</td>
+</tr>
+<tr>
+<td><code>effects.curveGraph</code></td>
+<td><code>EFFECTS_CURVE_GRAPH</code></td>
+<td>Curve Graph</td>
+<td>advanced (section), caption</td>
+</tr>
+<tr>
+<td><code>effects.curveShadows</code></td>
+<td><code>EFFECTS_CURVE_SHADOWS</code></td>
+<td>Shadows</td>
+<td>advanced (section)</td>
+</tr>
+<tr>
+<td><code>effects.curveMidtones</code></td>
+<td><code>EFFECTS_CURVE_MIDTONES</code></td>
+<td>Midtones</td>
+<td>advanced (section)</td>
+</tr>
+<tr>
+<td><code>effects.curveHighlights</code></td>
+<td><code>EFFECTS_CURVE_HIGHLIGHTS</code></td>
+<td>Highlights</td>
+<td>advanced (section)</td>
+</tr>
+<tr>
+<td><code>effects.selective</code></td>
+<td><code>EFFECTS_SELECTIVE</code></td>
+<td>Selective Color</td>
+<td>section, no header line, <strong>advanced</strong></td>
+</tr>
+<tr>
+<td><code>effects.selectiveColor</code></td>
+<td><code>EFFECTS_SELECTIVE_COLOR</code></td>
+<td>Selective Color</td>
+<td>advanced (section), caption</td>
+</tr>
+<tr>
+<td><code>effects.selectiveSwatches</code></td>
+<td><code>EFFECTS_SELECTIVE_SWATCHES</code></td>
+<td>Color Swatches</td>
+<td>advanced (section)</td>
+</tr>
+<tr>
+<td><code>effects.selectivePick</code></td>
+<td><code>EFFECTS_SELECTIVE_PICK</code></td>
+<td>Pick Color</td>
+<td>advanced (section)</td>
+</tr>
+<tr>
+<td><code>effects.selectiveRange</code></td>
+<td><code>EFFECTS_SELECTIVE_RANGE</code></td>
+<td>Color Range</td>
+<td>advanced (section)</td>
+</tr>
+<tr>
+<td><code>effects.selectiveHue</code></td>
+<td><code>EFFECTS_SELECTIVE_HUE</code></td>
+<td>Change Hue</td>
+<td>advanced (section)</td>
+</tr>
+<tr>
+<td><code>effects.selectiveSaturation</code></td>
+<td><code>EFFECTS_SELECTIVE_SATURATION</code></td>
+<td>Saturation</td>
+<td>advanced (section)</td>
+</tr>
+<tr>
+<td><code>effects.selectiveBrightness</code></td>
+<td><code>EFFECTS_SELECTIVE_BRIGHTNESS</code></td>
+<td>Brightness</td>
+<td>advanced (section)</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details class="note">
+<summary>Presets tab: <code>presets</code></summary>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Constant in <code>PhotoModeFeatureIds</code></th>
+<th>Name</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>presets</code></td>
+<td><code>PRESETS</code></td>
+<td>Presets</td>
+<td>tab</td>
+</tr>
+<tr>
+<td><code>presets.builtIn</code></td>
+<td><code>PRESETS_BUILT_IN</code></td>
+<td>Built-in Looks</td>
+<td>section</td>
+</tr>
+<tr>
+<td><code>presets.lookTiles</code></td>
+<td><code>PRESETS_LOOK_TILES</code></td>
+<td>Look Tiles</td>
+<td></td>
+</tr>
+<tr>
+<td><code>presets.myLooks</code></td>
+<td><code>PRESETS_MY_LOOKS</code></td>
+<td>My Looks</td>
+<td>section</td>
+</tr>
+<tr>
+<td><code>presets.saveLook</code></td>
+<td><code>PRESETS_SAVE_LOOK</code></td>
+<td>Save Look</td>
+<td></td>
+</tr>
+<tr>
+<td><code>presets.savedLooks</code></td>
+<td><code>PRESETS_SAVED_LOOKS</code></td>
+<td>Saved Looks</td>
+<td></td>
+</tr>
+<tr>
+<td><code>presets.filters</code></td>
+<td><code>PRESETS_FILTERS</code></td>
+<td>Filters</td>
+<td>section</td>
+</tr>
+<tr>
+<td><code>presets.filter</code></td>
+<td><code>PRESETS_FILTER</code></td>
+<td>Filter</td>
+<td></td>
+</tr>
+<tr>
+<td><code>presets.filterAmount</code></td>
+<td><code>PRESETS_FILTER_AMOUNT</code></td>
+<td>Filter Amount</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details class="note">
+<summary>Decorate tab: <code>decorate</code></summary>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Constant in <code>PhotoModeFeatureIds</code></th>
+<th>Name</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>decorate</code></td>
+<td><code>DECORATE</code></td>
+<td>Decorate</td>
+<td>tab</td>
+</tr>
+<tr>
+<td><code>decorate.stickers</code></td>
+<td><code>DECORATE_STICKERS</code></td>
+<td>Stickers</td>
+<td>section, no header line</td>
+</tr>
+<tr>
+<td><code>decorate.stickerBar</code></td>
+<td><code>DECORATE_STICKER_BAR</code></td>
+<td>Stickers</td>
+<td></td>
+</tr>
+<tr>
+<td><code>decorate.selection</code></td>
+<td><code>DECORATE_SELECTION</code></td>
+<td>Selected Sticker</td>
+<td>section, no header line</td>
+</tr>
+<tr>
+<td><code>decorate.picker</code></td>
+<td><code>DECORATE_PICKER</code></td>
+<td>Sticker Picker</td>
+<td></td>
+</tr>
+<tr>
+<td><code>decorate.flipDuplicate</code></td>
+<td><code>DECORATE_FLIP_DUPLICATE</code></td>
+<td>Flip and Duplicate</td>
+<td></td>
+</tr>
+<tr>
+<td><code>decorate.layerOrder</code></td>
+<td><code>DECORATE_LAYER_ORDER</code></td>
+<td>Layer Order</td>
+<td></td>
+</tr>
+<tr>
+<td><code>decorate.opacity</code></td>
+<td><code>DECORATE_OPACITY</code></td>
+<td>Opacity</td>
+<td></td>
+</tr>
+<tr>
+<td><code>decorate.tint</code></td>
+<td><code>DECORATE_TINT</code></td>
+<td>Tint</td>
+<td></td>
+</tr>
+<tr>
+<td><code>decorate.library</code></td>
+<td><code>DECORATE_LIBRARY</code></td>
+<td>Sticker Library</td>
+<td>section, no header line</td>
+</tr>
+<tr>
+<td><code>decorate.emotes</code></td>
+<td><code>DECORATE_EMOTES</code></td>
+<td>Emotes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>decorate.shapes</code></td>
+<td><code>DECORATE_SHAPES</code></td>
+<td>Shapes &amp; Badges</td>
+<td></td>
+</tr>
+<tr>
+<td><code>decorate.speech</code></td>
+<td><code>DECORATE_SPEECH</code></td>
+<td>Speech Bubbles</td>
+<td></td>
+</tr>
+<tr>
+<td><code>decorate.props</code></td>
+<td><code>DECORATE_PROPS</code></td>
+<td>Props</td>
+<td></td>
+</tr>
+<tr>
+<td><code>decorate.seasonal</code></td>
+<td><code>DECORATE_SEASONAL</code></td>
+<td>Seasonal</td>
+<td></td>
+</tr>
+<tr>
+<td><code>decorate.frames</code></td>
+<td><code>DECORATE_FRAMES</code></td>
+<td>Frames</td>
+<td>section, no header line</td>
+</tr>
+<tr>
+<td><code>decorate.frameGrid</code></td>
+<td><code>DECORATE_FRAME_GRID</code></td>
+<td>Frames</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details class="note">
+<summary>Capture tab: <code>capture</code></summary>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Constant in <code>PhotoModeFeatureIds</code></th>
+<th>Name</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>capture</code></td>
+<td><code>CAPTURE</code></td>
+<td>Capture</td>
+<td>tab</td>
+</tr>
+<tr>
+<td><code>capture.size</code></td>
+<td><code>CAPTURE_SIZE</code></td>
+<td>Size</td>
+<td>section</td>
+</tr>
+<tr>
+<td><code>capture.supersample</code></td>
+<td><code>CAPTURE_SUPERSAMPLE</code></td>
+<td>1x / 2x / 4x</td>
+<td></td>
+</tr>
+<tr>
+<td><code>capture.largeSizes</code></td>
+<td><code>CAPTURE_LARGE_SIZES</code></td>
+<td>Large Sizes</td>
+<td>section</td>
+</tr>
+<tr>
+<td><code>capture.largeSnap</code></td>
+<td><code>CAPTURE_LARGE_SNAP</code></td>
+<td>Snap 8K / 16K / 32K</td>
+<td>caption</td>
+</tr>
+<tr>
+<td><code>capture.options</code></td>
+<td><code>CAPTURE_OPTIONS</code></td>
+<td>Options</td>
+<td>section</td>
+</tr>
+<tr>
+<td><code>capture.advancedSwitch</code></td>
+<td><code>ADVANCED_SWITCH</code></td>
+<td>Advanced Controls</td>
+<td>caption</td>
+</tr>
+<tr>
+<td><code>capture.exportLayers</code></td>
+<td><code>CAPTURE_EXPORT_LAYERS</code></td>
+<td>Export Layers</td>
+<td><strong>advanced</strong>, caption</td>
+</tr>
+<tr>
+<td><code>capture.layerDepth</code></td>
+<td><code>CAPTURE_LAYER_DEPTH</code></td>
+<td>Depth (EXR)</td>
+<td><strong>advanced</strong></td>
+</tr>
+<tr>
+<td><code>capture.layerNormals</code></td>
+<td><code>CAPTURE_LAYER_NORMALS</code></td>
+<td>Normals (EXR)</td>
+<td><strong>advanced</strong></td>
+</tr>
+<tr>
+<td><code>capture.layerAlbedo</code></td>
+<td><code>CAPTURE_LAYER_ALBEDO</code></td>
+<td>Albedo</td>
+<td><strong>advanced</strong></td>
+</tr>
+<tr>
+<td><code>capture.layerIds</code></td>
+<td><code>CAPTURE_LAYER_IDS</code></td>
+<td>Object IDs</td>
+<td><strong>advanced</strong></td>
+</tr>
+<tr>
+<td><code>capture.layerAlpha</code></td>
+<td><code>CAPTURE_LAYER_ALPHA</code></td>
+<td>Alpha</td>
+<td><strong>advanced</strong></td>
+</tr>
+<tr>
+<td><code>capture.transparent</code></td>
+<td><code>CAPTURE_TRANSPARENT</code></td>
+<td>Transparent BG</td>
+<td></td>
+</tr>
+<tr>
+<td><code>capture.hideGameUi</code></td>
+<td><code>CAPTURE_HIDE_GAME_UI</code></td>
+<td>Hide Game UI</td>
+<td></td>
+</tr>
+<tr>
+<td><code>capture.hidePlayer</code></td>
+<td><code>CAPTURE_HIDE_PLAYER</code></td>
+<td>Hide Player</td>
+<td></td>
+</tr>
+<tr>
+<td><code>capture.hideLayers</code></td>
+<td><code>CAPTURE_HIDE_LAYERS</code></td>
+<td>Hide Layers</td>
+<td></td>
+</tr>
+<tr>
+<td><code>capture.hide2dLayers</code></td>
+<td><code>CAPTURE_HIDE_2D_LAYERS</code></td>
+<td>Hide 2D Layers</td>
+<td></td>
+</tr>
+<tr>
+<td><code>capture.savePath</code></td>
+<td><code>CAPTURE_SAVE_PATH</code></td>
+<td>Save Folder</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details class="note">
+<summary>Gallery tab: <code>gallery</code></summary>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Constant in <code>PhotoModeFeatureIds</code></th>
+<th>Name</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gallery</code></td>
+<td><code>GALLERY</code></td>
+<td>Gallery</td>
+<td>tab</td>
+</tr>
+<tr>
+<td><code>gallery.photos</code></td>
+<td><code>GALLERY_PHOTOS</code></td>
+<td>Photos</td>
+<td>section, no header line</td>
+</tr>
+<tr>
+<td><code>gallery.browser</code></td>
+<td><code>GALLERY_BROWSER</code></td>
+<td>Photos</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<!-- ids:end -->
+
+<p>Related: <a href="../settings/">Settings Inspector</a> · <a href="../theming/">Theming the UI</a> ·
+<a href="../events-and-api/">Events &amp; Scripting</a> · <a href="../troubleshooting/">Troubleshooting</a></p>
+<nav class="docs-pager" aria-label="Docs pages"><a class="prev" href="../../docs/core-concepts/"><span class="dir">Previous</span>Core Concepts</a><a class="next" href="../../docs/settings/"><span class="dir">Next</span>Settings Inspector</a></nav>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#edit-the-layout-in-the-inspector">Edit the layout in the Inspector</a></li><li class="h2"><a href="#what-else-hides-a-row">What else hides a row</a></li><li class="h2"><a href="#advanced-controls">Advanced controls</a></li><li class="h3"><a href="#the-players-switch">The player&#x27;s switch</a></li><li class="h3"><a href="#your-two-choices">Your two choices</a></li><li class="h3"><a href="#locking-the-advanced-controls">Locking the advanced controls</a></li><li class="h2"><a href="#hidden-rows-go-back-to-default">Hidden rows go back to default</a></li><li class="h2"><a href="#scripting">Scripting</a></li><li class="h3"><a href="#lock-the-advanced-controls-behind-a-paid-tier">Lock the advanced controls behind a paid tier</a></li><li class="h3"><a href="#turn-advanced-on-from-code">Turn advanced on from code</a></li><li class="h3"><a href="#switch-features-on-and-off">Switch features on and off</a></li><li class="h3"><a href="#rename-caption-and-icon">Rename, caption and icon</a></li><li class="h3"><a href="#move-tabs-sections-and-rows">Move tabs, sections and rows</a></li><li class="h3"><a href="#many-changes-at-once">Many changes at once</a></li><li class="h3"><a href="#add-your-own-tab-section-and-rows">Add your own tab, section and rows</a></li><li class="h3"><a href="#give-rows-your-own-design">Give rows your own design</a></li><li class="h3"><a href="#change-the-rules-with-a-subclass">Change the rules with a subclass</a></li><li class="h3"><a href="#members-at-a-glance">Members at a glance</a></li><li class="h2"><a href="#built-in-ids">Built-in ids</a></li></ul></aside>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>DanMaxPublishing</h2>
+        <p>Unity tools from a solo developer with 10+ years of shipped
+        commercial projects. Built, documented and supported to hold up in
+        real production.</p>
+      </div>
+      <div>
+        <h2>Product</h2>
+        <ul>
+          <li><a href="../../photo-mode-pro/">Photo Mode Pro</a></li>
+          <li><a href="../../demo/">WebGL demo</a></li>
+          <li><a href="../../photo-mode-pro/#gallery">Screenshots</a></li>
+          <li><a href="../../docs/changelog/">Changelog</a></li>
+          <li><a href="../../roadmap/">Roadmap</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Documentation</h2>
+        <ul>
+          <li><a href="../../docs/quick-start/">Quick Start</a></li>
+          <li><a href="../../docs/faq/">FAQ</a></li>
+          <li><a href="../../docs/troubleshooting/">Troubleshooting</a></li>
+          <li><a href="../../docs/support-matrix/">Support Matrix</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Support</h2>
+        <ul>
+          <li><a href="mailto:support.dan.max@gmail.com">Email support</a></li>
+          <li><a href="https://github.com/danmaxpublishing/danmaxpublishing.github.io/issues" rel="noopener">GitHub Issues</a></li>
+          <li><a href="../../support/">How to get help</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fineprint">© <span data-year>2026</span> Dan Max · DanMaxPublishing.
+    Demo scene art and audio are CC0 (Quaternius, Kenney, Poly Haven, ambientCG,
+    OpenGameArt); full attributions ship in the package. This site loads no
+    external resources and sets no cookies.</p>
+  </div>
+</footer>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

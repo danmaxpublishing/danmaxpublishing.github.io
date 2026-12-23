@@ -24,7 +24,11 @@ The manual is ported from the Unity project's MkDocs sources
 python tools/build_docs.py [--src <path-to-docs>]
 ```
 
-Requires Python 3.10+ with `markdown` and `pymdown-extensions`. The output
+Requires Python 3.10+ with `markdown` and `pymdown-extensions` (and `Pillow` for
+the picture sizes). Pictures for the manual go to `<unity-project>/docs-site/docs/img`;
+the script copies them to `assets/img/docs` and prints the ones a page names that
+are not there yet. A new page needs an entry in the script's `NAV` list and in
+`sitemap.xml`. The output
 is committed; the site itself has no build step.
 
 ## Deploying

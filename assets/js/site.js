@@ -871,6 +871,17 @@ var MAILING_LIST_URL = "https://buttondown.com/api/emails/embed-subscribe/danmax
     tick();
   })();
 
+  /* ---------------- Docs sidebar: show the current page ---------------- */
+  // The page list is longer than most windows, so bring the current entry
+  // into the sidebar's own view. Never scrolls the page itself.
+  var sidebar = document.querySelector(".docs-sidebar");
+  var currentDoc = sidebar && sidebar.querySelector('a[aria-current="page"]');
+  if (currentDoc && sidebar.scrollHeight > sidebar.clientHeight) {
+    var offset = currentDoc.getBoundingClientRect().top -
+      sidebar.getBoundingClientRect().top;
+    sidebar.scrollTop = Math.max(0, offset - sidebar.clientHeight / 2);
+  }
+
   /* ---------------- Footer year ---------------- */
   var yearEl = document.querySelector("[data-year]");
   if (yearEl) {

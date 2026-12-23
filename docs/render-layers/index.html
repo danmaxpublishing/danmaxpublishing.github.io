@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action https://buttondown.com; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Render Layers (AOV Export) — Photo Mode Pro Documentation</title>
-<meta name="description" content="Beside every capture, Photo Mode Pro can export the render layers a compositor works with — depth, normals, albedo, object-ID mattes and alpha — as EXR and…">
+<title>Render Layers (AOV Export) · Photo Mode Pro Documentation</title>
+<meta name="description" content="Beside a 1x, 2x or 4x photo, Photo Mode Pro can save the extra images that editing software works with: depth, normals, albedo, object-ID mattes and alpha…">
 <link rel="canonical" href="https://danmaxpublishing.github.io/docs/render-layers/">
-<meta property="og:title" content="Render Layers (AOV Export) — Photo Mode Pro Documentation">
-<meta property="og:description" content="Beside every capture, Photo Mode Pro can export the render layers a compositor works with — depth, normals, albedo, object-ID mattes and alpha — as EXR and…">
+<meta property="og:title" content="Render Layers (AOV Export) · Photo Mode Pro Documentation">
+<meta property="og:description" content="Beside a 1x, 2x or 4x photo, Photo Mode Pro can save the extra images that editing software works with: depth, normals, albedo, object-ID mattes and alpha…">
 <meta property="og:url" content="https://danmaxpublishing.github.io/docs/render-layers/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="DanMaxPublishing">
@@ -42,18 +42,24 @@
       <input type="search" placeholder="Search docs…" aria-label="Search documentation">
       <div class="results" role="listbox"></div>
     </div>
-    <div class="group"><span class="grp">Getting started</span><ul><li><a href="../../docs/">Overview</a></li><li><a href="../../docs/quick-start/">Quick Start</a></li><li><a href="../../docs/core-concepts/">Core Concepts</a></li></ul></div><div class="group"><span class="grp">Guides</span><ul><li><a href="../../docs/camera/">Camera</a></li><li><a href="../../docs/physical-camera/">Physical Camera</a></li><li><a href="../../docs/relighting/">Runtime Relighting</a></li><li><a href="../../docs/effects/">Effects &amp; Depth of Field</a></li><li><a href="../../docs/presets/">Presets</a></li><li><a href="../../docs/luts-and-looks/">LUT Filters &amp; Looks</a></li><li><a href="../../docs/capture/">Capture</a></li><li><a href="../../docs/capture-studio/">Capture Studio &amp; Shot Lists</a></li><li><a href="../../docs/render-layers/" aria-current="page">Render Layers (AOV)</a></li><li><a href="../../docs/tiled-capture/">Tiled Capture</a></li><li><a href="../../docs/stickers-and-frames/">Stickers &amp; Frames</a></li><li><a href="../../docs/gallery/">Gallery</a></li><li><a href="../../docs/scrubbing/">Animation Scrubbing</a></li><li><a href="../../docs/events-and-api/">Events &amp; Scripting</a></li><li><a href="../../docs/theming/">Theming the UI</a></li><li><a href="../../docs/webgl-mobile-2d/">WebGL, Mobile &amp; 2D</a></li></ul></div><div class="group"><span class="grp">Reference</span><ul><li><a href="../../docs/integrations/">Integrations</a></li><li><a href="../../docs/pipelines/">Per-Pipeline Notes</a></li><li><a href="../../docs/support-matrix/">Platform &amp; Pipeline Support</a></li><li><a href="../../docs/performance/">Performance</a></li></ul></div><div class="group"><span class="grp">Help</span><ul><li><a href="../../docs/faq/">FAQ</a></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li><li><a href="../../docs/changelog/">Changelog</a></li><li><a href="../../docs/upgrade-guide/">Upgrade Guide</a></li><li><a href="../../docs/blog/">Blog</a></li></ul></div>
+    <div class="group"><span class="grp">Getting started</span><ul><li><a href="../../docs/">Overview</a></li><li><a href="../../docs/quick-start/">Quick Start</a></li><li><a href="../../docs/core-concepts/">Core Concepts</a></li></ul></div><div class="group"><span class="grp">Set it up</span><ul><li><a href="../../docs/feature-layout/">Feature Layout &amp; Advanced Controls</a></li><li><a href="../../docs/settings/">Settings Inspector</a></li><li><a href="../../docs/controls/">Controls &amp; Hotkeys</a></li><li><a href="../../docs/theming/">Theming the UI</a></li><li><a href="../../docs/editor-tools/">Editor Tools</a></li></ul></div><div class="group"><span class="grp">Photo mode tabs</span><ul><li><a href="../../docs/camera/">Camera</a></li><li><a href="../../docs/framing-aids/">Framing Aids</a></li><li><a href="../../docs/physical-camera/">Pro Camera</a></li><li><a href="../../docs/scrubbing/">Animation Frame</a></li><li><a href="../../docs/relighting/">Runtime Relighting</a></li><li><a href="../../docs/rig-presets/">Light Rig Presets</a></li><li><a href="../../docs/effects/">Effects &amp; Depth of Field</a></li><li><a href="../../docs/presets/">Presets</a></li><li><a href="../../docs/luts-and-looks/">Filters &amp; Looks</a></li><li><a href="../../docs/stickers-and-frames/">Stickers &amp; Frames</a></li><li><a href="../../docs/capture/">Capture</a></li><li><a href="../../docs/tiled-capture/">Large Sizes (Tiled Capture)</a></li><li><a href="../../docs/render-layers/" aria-current="page">Render Layers (AOV)</a></li><li><a href="../../docs/gallery/">Gallery</a></li></ul></div><div class="group"><span class="grp">Beyond the panel</span><ul><li><a href="../../docs/capture-studio/">Capture Studio &amp; Shot Lists</a></li><li><a href="../../docs/events-and-api/">Events &amp; Scripting</a></li><li><a href="../../docs/integrations/">Integrations</a></li><li><a href="../../docs/webgl-mobile-2d/">WebGL, Mobile &amp; 2D</a></li></ul></div><div class="group"><span class="grp">Reference</span><ul><li><a href="../../docs/pipelines/">Per-Pipeline Notes</a></li><li><a href="../../docs/support-matrix/">Platform &amp; Pipeline Support</a></li><li><a href="../../docs/performance/">Performance</a></li></ul></div><div class="group"><span class="grp">Help</span><ul><li><a href="../../docs/faq/">FAQ</a></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li><li><a href="../../docs/changelog/">Changelog</a></li><li><a href="../../docs/upgrade-guide/">Upgrade Guide</a></li><li><a href="../../docs/blog/">Blog</a></li></ul></div>
   </aside>
   <main class="docs-article" id="main" tabindex="-1">
-    <p class="crumbs"><a href="../../">Home</a> / <a href="../../docs/">Docs</a> / Guides</p>
+    <p class="crumbs"><a href="../../">Home</a> / <a href="../../docs/">Docs</a> / Photo mode tabs</p>
     <h1>Render Layers (AOV Export)</h1>
 
-<p>Beside every capture, Photo Mode Pro can export the render layers a compositor
-works with — depth, normals, albedo, object-ID mattes and alpha — as EXR and
-PNG files. Unity itself ships arbitrary output variables (AOVs) <strong>HDRP-only</strong>;
-Photo Mode Pro brings the layer set to <strong>URP and the Built-in pipeline</strong>
-through its own capture path, with per-pipeline capability gating and zero
-changes to your renderer assets.</p>
+<div class="admonition note">
+<p class="admonition-title">Advanced control</p>
+<p>Export Layers and its five layer rows are advanced by default: players see
+them after they turn on <strong>Advanced Controls</strong> (Capture &gt; OPTIONS). Untick
+Advanced on those rows in the settings asset's FEATURES table to show them
+to everyone. See <a href="../feature-layout/">Feature Layout &amp; Advanced Controls</a>.</p>
+</div>
+<p>Beside a 1x, 2x or 4x photo, Photo Mode Pro can save the extra images that
+editing software works with: depth, normals, albedo, object-ID mattes and alpha,
+as EXR and PNG files. Unity has such outputs (AOVs) on HDRP only. Here they work
+on <strong>URP and Built-in</strong> too, and your renderer assets stay as they are.</p>
+<figure class="shot"><img src="../../assets/img/docs/render-layers.webp" alt="Five images of one shot: the photo, depth, normals, albedo and object IDs" width="1600" height="520" loading="lazy" decoding="async" data-lightbox data-caption="One shot and its layers. Depth is drawn here with near parts white. In the file, near is dark and far is bright."><figcaption>One shot and its layers. Depth is drawn here with near parts white. In the file, near is dark and far is bright.</figcaption></figure>
 <h2 id="the-layers">The layers<a class="headerlink" href="#the-layers" title="Permanent link">¶</a></h2>
 <div class="table-scroll"><table>
 <thead>
@@ -117,16 +123,27 @@ changes to your renderer assets.</p>
 </table></div>
 <p>Files are named from the beauty capture plus a layer suffix, with the same
 collision-safe counter naming as photos. Unity's EXR encoder writes
-single-part files, so layers are per-pass files by design — the naming keeps
-them grouped.</p>
+single-part files, so each layer is a file of its own, and the shared name keeps
+them together. Deleting the photo in the <a href="../gallery/">gallery</a> deletes its
+layers too.</p>
 <h2 id="exporting">Exporting<a class="headerlink" href="#exporting" title="Permanent link">¶</a></h2>
-<p><strong>At runtime</strong> — Capture tab → <strong>Export Layers</strong>, then tick the layers you
-want. Unsupported layers on the active pipeline simply don't appear.</p>
-<p><strong>In the Capture Studio / shot lists</strong> — every output preset has a <em>Layers</em>
+<p><strong>At runtime</strong>: Capture tab → <strong>Export Layers</strong>, then tick the layers you
+want. Its caption reads "Also saves extra images for editing software, like
+depth and a cut-out mask. Not for large sizes." Layers the active pipeline cannot
+make don't appear. Export Layers starts off each time photo mode opens.</p>
+<div class="admonition note">
+<p class="admonition-title">Not for large sizes</p>
+<p><a href="../tiled-capture/">LARGE SIZES</a> save the photo alone, and the toast says "no
+layers for large sizes".</p>
+</div>
+<p><strong>In the <a href="../capture-studio/">Capture Studio</a></strong>, every output preset has a <em>Layers</em>
 mask (plus matte tag / layer-mask fields); "Render All" writes the layer set
 beside every shot in the matrix, headless runs included.</p>
 <p><strong>From script:</strong></p>
-<div class="codehilite"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">controller</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PhotoModeController</span><span class="p">.</span><span class="n">Instance</span><span class="p">;</span>
+<div class="codehilite"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">PhotoModePro</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">PhotoModePro.Capture.Layers</span><span class="p">;</span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">controller</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PhotoModeController</span><span class="p">.</span><span class="n">Instance</span><span class="p">;</span>
 <span class="n">controller</span><span class="p">.</span><span class="n">LayerExportMask</span><span class="w"> </span><span class="o">=</span>
 <span class="w">    </span><span class="n">PhotoModeRenderLayerMask</span><span class="p">.</span><span class="n">Depth</span>
 <span class="w">    </span><span class="o">|</span><span class="w"> </span><span class="n">PhotoModeRenderLayerMask</span><span class="p">.</span><span class="n">Normal</span>
@@ -137,6 +154,11 @@ beside every shot in the matrix, headless runs included.</p>
 </code></pre></div>
 <p><code>PhotoModeController.ActiveLayerCapabilities</code> reports what the active pipeline
 can produce.</p>
+<p>While the Export Layers row is hidden (advanced controls off, or the row
+switched off), photo mode sets <code>LayerExportMask</code> back to <code>None</code> each time it
+opens, the layout changes or a preset applies. Set the mask while photo mode
+is open, right before you capture as the script above does, or turn the
+advanced controls on first.</p>
 <h2 id="in-the-compositor">In the compositor<a class="headerlink" href="#in-the-compositor" title="Permanent link">¶</a></h2>
 <p>The exported set is a standard multi-pass workflow — here is the classic
 routine in any node compositor (Nuke, Fusion, After Effects with plugins,
@@ -158,18 +180,20 @@ Blender's compositor):</p>
 </ol>
 <h2 id="per-pipeline-notes">Per-pipeline notes<a class="headerlink" href="#per-pipeline-notes" title="Permanent link">¶</a></h2>
 <ul>
-<li><strong>URP / Built-in</strong> — depth, normals, albedo, object IDs, alpha and mattes
-  all ship. The capture path executes directly on the graphics device: no
-  renderer feature is installed and your URP renderer asset is untouched
-  (byte-identical, asserted by test).</li>
-<li><strong>HDRP</strong> — albedo, normals, depth and motion vectors go through Unity's own
-  AOV pipeline; object IDs and mattes use the shared capture path. Alpha is
-  gated (HDRP has no clean-alpha capture, matching transparent capture).</li>
+<li><strong>URP / Built-in</strong>: depth, normals, albedo, object IDs, alpha and mattes
+  all work. No renderer feature is installed and your URP renderer asset is not
+  changed.</li>
+<li><strong>HDRP</strong>: albedo, normals, depth and motion vectors go through Unity's own
+  AOV pipeline; object IDs and mattes use the package's own path. There is no
+  alpha layer, because HDRP has no clean-alpha capture.</li>
 <li>Albedo and normals read the standard material properties (<code>_MainTex</code> /
   <code>_BaseMap</code>, <code>_BumpMap</code>); heavily custom shaders fall back to white albedo /
   geometric normals for those objects.</li>
 </ul>
-<nav class="docs-pager" aria-label="Docs pages"><a class="prev" href="../../docs/capture-studio/"><span class="dir">Previous</span>Capture Studio &amp; Shot Lists</a><a class="next" href="../../docs/tiled-capture/"><span class="dir">Next</span>Tiled Capture</a></nav>
+<p>Related: <a href="../capture/">Capture</a> · <a href="../capture-studio/">Capture Studio &amp; Shot Lists</a> ·
+<a href="../feature-layout/">Feature Layout &amp; Advanced Controls</a> ·
+<a href="../pipelines/">Per-Pipeline Notes</a></p>
+<nav class="docs-pager" aria-label="Docs pages"><a class="prev" href="../../docs/tiled-capture/"><span class="dir">Previous</span>Large Sizes (Tiled Capture)</a><a class="next" href="../../docs/gallery/"><span class="dir">Next</span>Gallery</a></nav>
   </main>
   <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#the-layers">The layers</a></li><li class="h2"><a href="#exporting">Exporting</a></li><li class="h2"><a href="#in-the-compositor">In the compositor</a></li><li class="h2"><a href="#per-pipeline-notes">Per-pipeline notes</a></li></ul></aside>
 </div>

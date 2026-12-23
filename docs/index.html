@@ -42,7 +42,7 @@
       <input type="search" placeholder="Search docs…" aria-label="Search documentation">
       <div class="results" role="listbox"></div>
     </div>
-    <div class="group"><span class="grp">Getting started</span><ul><li><a href="../docs/" aria-current="page">Overview</a></li><li><a href="../docs/quick-start/">Quick Start</a></li><li><a href="../docs/core-concepts/">Core Concepts</a></li></ul></div><div class="group"><span class="grp">Guides</span><ul><li><a href="../docs/camera/">Camera</a></li><li><a href="../docs/physical-camera/">Physical Camera</a></li><li><a href="../docs/relighting/">Runtime Relighting</a></li><li><a href="../docs/effects/">Effects &amp; Depth of Field</a></li><li><a href="../docs/presets/">Presets</a></li><li><a href="../docs/luts-and-looks/">LUT Filters &amp; Looks</a></li><li><a href="../docs/capture/">Capture</a></li><li><a href="../docs/capture-studio/">Capture Studio &amp; Shot Lists</a></li><li><a href="../docs/render-layers/">Render Layers (AOV)</a></li><li><a href="../docs/tiled-capture/">Tiled Capture</a></li><li><a href="../docs/stickers-and-frames/">Stickers &amp; Frames</a></li><li><a href="../docs/gallery/">Gallery</a></li><li><a href="../docs/scrubbing/">Animation Scrubbing</a></li><li><a href="../docs/events-and-api/">Events &amp; Scripting</a></li><li><a href="../docs/theming/">Theming the UI</a></li><li><a href="../docs/webgl-mobile-2d/">WebGL, Mobile &amp; 2D</a></li></ul></div><div class="group"><span class="grp">Reference</span><ul><li><a href="../docs/integrations/">Integrations</a></li><li><a href="../docs/pipelines/">Per-Pipeline Notes</a></li><li><a href="../docs/support-matrix/">Platform &amp; Pipeline Support</a></li><li><a href="../docs/performance/">Performance</a></li></ul></div><div class="group"><span class="grp">Help</span><ul><li><a href="../docs/faq/">FAQ</a></li><li><a href="../docs/troubleshooting/">Troubleshooting</a></li><li><a href="../docs/changelog/">Changelog</a></li><li><a href="../docs/upgrade-guide/">Upgrade Guide</a></li><li><a href="../docs/blog/">Blog</a></li></ul></div>
+    <div class="group"><span class="grp">Getting started</span><ul><li><a href="../docs/" aria-current="page">Overview</a></li><li><a href="../docs/quick-start/">Quick Start</a></li><li><a href="../docs/core-concepts/">Core Concepts</a></li></ul></div><div class="group"><span class="grp">Set it up</span><ul><li><a href="../docs/feature-layout/">Feature Layout &amp; Advanced Controls</a></li><li><a href="../docs/settings/">Settings Inspector</a></li><li><a href="../docs/controls/">Controls &amp; Hotkeys</a></li><li><a href="../docs/theming/">Theming the UI</a></li><li><a href="../docs/editor-tools/">Editor Tools</a></li></ul></div><div class="group"><span class="grp">Photo mode tabs</span><ul><li><a href="../docs/camera/">Camera</a></li><li><a href="../docs/framing-aids/">Framing Aids</a></li><li><a href="../docs/physical-camera/">Pro Camera</a></li><li><a href="../docs/scrubbing/">Animation Frame</a></li><li><a href="../docs/relighting/">Runtime Relighting</a></li><li><a href="../docs/rig-presets/">Light Rig Presets</a></li><li><a href="../docs/effects/">Effects &amp; Depth of Field</a></li><li><a href="../docs/presets/">Presets</a></li><li><a href="../docs/luts-and-looks/">Filters &amp; Looks</a></li><li><a href="../docs/stickers-and-frames/">Stickers &amp; Frames</a></li><li><a href="../docs/capture/">Capture</a></li><li><a href="../docs/tiled-capture/">Large Sizes (Tiled Capture)</a></li><li><a href="../docs/render-layers/">Render Layers (AOV)</a></li><li><a href="../docs/gallery/">Gallery</a></li></ul></div><div class="group"><span class="grp">Beyond the panel</span><ul><li><a href="../docs/capture-studio/">Capture Studio &amp; Shot Lists</a></li><li><a href="../docs/events-and-api/">Events &amp; Scripting</a></li><li><a href="../docs/integrations/">Integrations</a></li><li><a href="../docs/webgl-mobile-2d/">WebGL, Mobile &amp; 2D</a></li></ul></div><div class="group"><span class="grp">Reference</span><ul><li><a href="../docs/pipelines/">Per-Pipeline Notes</a></li><li><a href="../docs/support-matrix/">Platform &amp; Pipeline Support</a></li><li><a href="../docs/performance/">Performance</a></li></ul></div><div class="group"><span class="grp">Help</span><ul><li><a href="../docs/faq/">FAQ</a></li><li><a href="../docs/troubleshooting/">Troubleshooting</a></li><li><a href="../docs/changelog/">Changelog</a></li><li><a href="../docs/upgrade-guide/">Upgrade Guide</a></li><li><a href="../docs/blog/">Blog</a></li></ul></div>
   </aside>
   <main class="docs-article" id="main" tabindex="-1">
     <p class="crumbs"><a href="../">Home</a> / <a href="../docs/">Docs</a> / Getting started</p>
@@ -50,66 +50,105 @@
 
 <p>AAA-style, player-facing photo mode for Unity: pause the game, fly a free camera,
 grade the image, apply filter presets and capture supersampled screenshots. The UI
-is reskinnable and gamepad-ready.</p>
+is reskinnable and gamepad-ready. Players can also light the subject, add stickers
+and a frame, and save photos up to 32K, and you decide which parts your game has.</p>
 <p><strong>Unity 2021.3 LTS or newer · URP, HDRP and the Built-in Render Pipeline.</strong></p>
+<figure class="shot"><img src="../assets/img/docs/panel-overview.webp" alt="Photo mode open over the demo camp, with the side panel, the toolbar and the hint bar" width="996" height="560" loading="lazy" decoding="async" data-lightbox data-caption="Photo mode in the demo scene, with the side panel, the toolbar and its seven tabs, and the hint bar. Advanced Controls is on."><figcaption>Photo mode in the demo scene, with the side panel, the toolbar and its seven tabs, and the hint bar. Advanced Controls is on.</figcaption></figure>
 <h2 id="what-you-get">What you get<a class="headerlink" href="#what-you-get" title="Permanent link">¶</a></h2>
 <ul>
 <li><strong>One-component integration</strong>: drop the configured prefab into a scene (or use
-  the Setup Wizard's <em>Add Photo Mode To Scene</em> button) and press your toggle key.</li>
-<li><strong>Free camera</strong> with fly and orbit modes, sprint, roll, FOV zoom, optional
-  collision and a configurable wander radius — plus Animator/Timeline scrubbing
-  to step the frozen scene to the exact frame you want.</li>
-<li><strong>A full grade stack in natural units</strong>: exposure (EV), contrast, saturation,
+  the Setup Wizard's <em>Add Photo Mode To Scene</em> button) and press your toggle key. See the
+  <a href="quick-start/">Quick Start</a>.</li>
+<li><strong><a href="camera/">Free camera</a></strong> with fly and orbit modes, sprint, roll, FOV zoom, optional
+  collision and a wander radius you set, plus an
+  <a href="scrubbing/">ANIMATION section</a> that steps a frozen Animator or
+  Timeline to the exact frame you want.</li>
+<li><strong><a href="framing-aids/">Framing aids</a></strong>: guides, a horizon line, a
+  histogram, focus highlight and a warning for blown-out parts. None of them is
+  ever in the photo.</li>
+<li><strong><a href="effects/">Effects in natural units</a></strong>: exposure (EV), contrast, saturation,
   temperature, tint, vignette, film grain, bloom, chromatic aberration, lens
-  distortion, color balance, RGB curves, motion blur, tilt-shift, sharpen, an
-  HSL qualifier and bokeh depth of field with a perceptual f-stop slider
+  distortion, RGB curves, motion blur, tilt-shift, sharpen, Selective Color
+  and bokeh depth of field with a perceptual f-stop slider
   (per-pipeline availability in the <a href="pipelines/">pipeline notes</a>).</li>
-<li><strong>Runtime relighting</strong>: up to six photo lights (key, fill, rim and more) you
-  orbit around your subject, with scene-light dimming — all torn down and
-  restored exactly on exit.</li>
-<li><strong>Physical camera</strong>: focal length in millimeters on real sensor presets and a
+<li><strong><a href="relighting/">Runtime relighting</a></strong>: photo lights (key, fill, rim
+  and more) you place around your subject, a dimmer for the scene's own light,
+  and six <a href="rig-presets/">rig presets</a>. Everything is put back exactly
+  on exit.</li>
+<li><strong><a href="physical-camera/">Pro Camera</a></strong>: focal length in millimeters on real sensor presets and a
   coupled f-stop / shutter / ISO exposure triangle with a live EV readout, on
   all three pipelines.</li>
-<li><strong>Six filter presets</strong> (Clean, Noir, Vivid, Warm, Cool, Vintage) and <strong>24 LUT
-  filters</strong> with an intensity slider, plus <code>.cube</code> loading (drop files in the
-  LUTs folder) and export of your current look, your own preset assets and an automatic <em>Custom</em> state.</li>
-<li><strong>Supersampled and tiled capture</strong>: 1×/2×/4× supersampling with async GPU
-  readback, and tiled 8K/16K/32K capture past the GPU texture limit; PNG
-  output, optional transparent background, thumbnail toast and a capture event
-  for your own pipelines.</li>
-<li><strong>Render layer (AOV) export</strong>: depth, normals, albedo, object-ID mattes and
-  alpha beside every capture — on URP and Built-in as well as HDRP.</li>
-<li><strong>In-game gallery</strong>: favorites with a star badge, multi-select, two-step
-  delete and per-photo metadata in a fixed-tile grid.</li>
-<li><strong>Capture Studio</strong>: a dockable editor window that composes and renders shot
+<li><strong><a href="presets/">Six built-in looks</a></strong> (Clean, Noir, Vivid, Warm, Cool,
+  Vintage), <strong><a href="luts-and-looks/">24 filters</a></strong> with an amount slider,
+  looks that players save themselves, and your own preset and filter assets.</li>
+<li><strong><a href="stickers-and-frames/">Stickers and frames</a></strong>: 48 stickers and 12
+  frames to put on the picture, drawn into the photo at full resolution.</li>
+<li><strong>Your features, your layout</strong>: switch off any tab, section or row, reorder
+  and rename them, add short captions, and add tabs and rows of your own. The
+  pro tools sit behind an <strong>Advanced Controls</strong> switch for players, and your
+  code can lock them behind a paid tier. See
+  <a href="feature-layout/">Feature Layout &amp; Advanced Controls</a>.</li>
+<li><strong><a href="capture/">Capture</a></strong> at 1x, 2x or 4x the screen size, and
+  <a href="tiled-capture/">LARGE SIZES</a> of 8K, 16K and 32K that render while
+  the game keeps running. PNG files, an optional transparent background, and an
+  event for your own code.</li>
+<li><strong><a href="render-layers/">Render layers</a></strong>: depth, normals, albedo and
+  object-ID mattes beside a 1x, 2x or 4x photo, on URP, HDRP and Built-in.</li>
+<li><strong><a href="gallery/">In-game gallery</a></strong>: favorites with a star badge, multi-select, two-step
+  delete and a full-size viewer.</li>
+<li><strong><a href="capture-studio/">Capture Studio</a></strong>: a dockable editor window that composes and renders shot
   lists in Edit Mode, with a headless command-line entry point for CI.</li>
-<li><strong>All three render pipelines</strong>: URP, HDRP and Built-in (Post Processing Stack
+<li><strong><a href="pipelines/">All three render pipelines</a></strong>: URP, HDRP and Built-in (Post Processing Stack
   v2 or a minimal fallback). The backend is detected automatically, and controls
   hide themselves when the active pipeline can't apply an effect.</li>
-<li><strong>WebGL, Android touch and 2D games</strong>: WebGL captures persist in the gallery
+<li><strong><a href="webgl-mobile-2d/">WebGL, Android touch and 2D games</a></strong>: WebGL captures persist in the gallery
   across page reloads and download on demand, the UI works with touch gestures,
   and orthographic games get a pan/zoom camera that behaves like one.</li>
-<li><strong>Both input systems</strong>: the new Input System, the legacy Input Manager, or
+<li><strong><a href="controls/">Both input systems</a></strong>: the new Input System, the legacy Input Manager, or
   <em>Both</em>. Keyboard + mouse and gamepad, with full UI navigation.</li>
-<li><strong>Zero per-frame GC allocations</strong> while open and idle or dragging sliders, and
-  no per-frame work while closed. IL2CPP + high stripping verified.</li>
+<li><strong><a href="performance/">Zero per-frame GC allocations</a></strong> while open and idle, and
+  no per-frame work while closed beyond a check of the toggle key.</li>
 </ul>
 <h2 id="start-here">Start here<a class="headerlink" href="#start-here" title="Permanent link">¶</a></h2>
 <ol>
 <li><a href="quick-start/">Quick Start</a>: the 2-minute wizard path and the manual path.</li>
 <li><a href="core-concepts/">Core Concepts</a>: how the controller, backends and UI fit together.</li>
+<li><a href="settings/">Settings Inspector</a>: keys, pause, camera limits and the
+   rest of the options.</li>
 <li><a href="troubleshooting/">Troubleshooting</a>: if something looks wrong.</li>
 </ol>
+<h2 id="all-pages">All pages<a class="headerlink" href="#all-pages" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Getting started:</strong> <a href="quick-start/">Quick Start</a> · <a href="core-concepts/">Core Concepts</a></li>
+<li><strong>Set it up:</strong> <a href="feature-layout/">Feature Layout &amp; Advanced Controls</a> · <a href="settings/">Settings Inspector</a> ·
+  <a href="controls/">Controls &amp; Hotkeys</a> · <a href="theming/">Theming the UI</a> ·
+  <a href="editor-tools/">Editor Tools</a></li>
+<li><strong>Photo mode tabs:</strong> <a href="camera/">Camera</a> · <a href="framing-aids/">Framing Aids</a> ·
+  <a href="physical-camera/">Pro Camera</a> · <a href="scrubbing/">Animation Frame</a> ·
+  <a href="relighting/">Runtime Relighting</a> · <a href="rig-presets/">Light Rig Presets</a> ·
+  <a href="effects/">Effects &amp; Depth of Field</a> · <a href="presets/">Presets</a> ·
+  <a href="luts-and-looks/">Filters &amp; Looks</a> · <a href="stickers-and-frames/">Stickers &amp; Frames</a> ·
+  <a href="capture/">Capture</a> · <a href="tiled-capture/">Large Sizes (Tiled Capture)</a> ·
+  <a href="render-layers/">Render Layers (AOV)</a> · <a href="gallery/">Gallery</a></li>
+<li><strong>Beyond the panel:</strong> <a href="capture-studio/">Capture Studio &amp; Shot Lists</a> · <a href="events-and-api/">Events &amp; Scripting</a> ·
+  <a href="integrations/">Integrations</a> · <a href="webgl-mobile-2d/">WebGL, Mobile &amp; 2D</a></li>
+<li><strong>Reference:</strong> <a href="pipelines/">Per-Pipeline Notes</a> · <a href="support-matrix/">Platform &amp; Pipeline Support</a> ·
+  <a href="performance/">Performance</a></li>
+<li><strong>Help:</strong> <a href="faq/">FAQ</a> · <a href="troubleshooting/">Troubleshooting</a> ·
+  <a href="changelog/">Changelog</a> · <a href="upgrade-guide/">Upgrade Guide</a> ·
+  <a href="blog/">Blog</a></li>
+</ul>
 <h2 id="support">Support<a class="headerlink" href="#support" title="Permanent link">¶</a></h2>
 <ul>
-<li>In the editor: <strong>Tools → Photo Mode Pro → Report a Bug</strong> (pre-filled email), or
+<li>In the editor: <strong>Tools → Photo Mode Pro → Report a Bug</strong> (an email with your
+  Unity version and render pipeline filled in), or
   write to <a href="mailto:support.dan.max@gmail.com">support.dan.max@gmail.com</a>.</li>
 <li><strong>Tools → Photo Mode Pro → Run Self-Test</strong> writes a <code>PhotoModeSelfTest.json</code>
-  you can attach to any report.</li>
+  you can attach to any report. See <a href="editor-tools/">Editor Tools</a>.</li>
 </ul>
 <nav class="docs-pager" aria-label="Docs pages"><a class="next" href="../docs/quick-start/"><span class="dir">Next</span>Quick Start</a></nav>
   </main>
-  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#what-you-get">What you get</a></li><li class="h2"><a href="#start-here">Start here</a></li><li class="h2"><a href="#support">Support</a></li></ul></aside>
+  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#what-you-get">What you get</a></li><li class="h2"><a href="#start-here">Start here</a></li><li class="h2"><a href="#all-pages">All pages</a></li><li class="h2"><a href="#support">Support</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="wrap">

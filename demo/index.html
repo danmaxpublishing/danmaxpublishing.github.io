@@ -6,10 +6,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; form-action https://buttondown.com; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Try Photo Mode Pro in Your Browser — DanMaxPublishing</title>
-<meta name="description" content="Playable WebGL demo of Photo Mode Pro: walk the demo forest, press F, and try the free camera, presets and grading right in your browser.">
+<meta name="description" content="Playable WebGL demo of Photo Mode Pro: walk the demo camp, press F, and try the camera, lights, effects, stickers and gallery in your browser.">
 <link rel="canonical" href="https://danmaxpublishing.github.io/demo/">
 <meta property="og:title" content="Try Photo Mode Pro in Your Browser — DanMaxPublishing">
-<meta property="og:description" content="Playable WebGL demo of Photo Mode Pro: walk the demo forest, press F, and try the free camera, presets and grading right in your browser.">
+<meta property="og:description" content="Playable WebGL demo of Photo Mode Pro: walk the demo camp, press F, and try the camera, lights, effects, stickers and gallery in your browser.">
 <meta property="og:image" content="https://danmaxpublishing.github.io/assets/img/og-share.jpg">
 <meta property="og:url" content="https://danmaxpublishing.github.io/demo/">
 <meta property="og:type" content="website">
@@ -78,6 +78,11 @@
     margin-top: 14px;
   }
 
+  #demo-scenes [aria-pressed="true"] {
+    border-color: var(--cyan);
+    color: var(--ink);
+  }
+
   .controls-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -130,20 +135,41 @@
       <div class="demo-loading" id="demo-loading">
         <img src="../assets/img/logo-mark.png" alt="" width="56" height="56" style="border-radius:14px">
         <div class="bar" aria-hidden="true"><div class="fill" id="demo-progress"></div></div>
-        <span id="demo-status" role="status" aria-live="polite">Loading the forest… (~25 MB)</span>
+        <span id="demo-status" role="status" aria-live="polite">Loading the demo… (~31 MB)</span>
       </div>
     </div>
     <div class="demo-toolbar">
       <button class="btn btn-ghost btn-sm" id="btn-fullscreen" disabled>⛶ Fullscreen</button>
+      <span id="demo-scenes" role="group" aria-label="Demo scene">
+        <button class="btn btn-ghost btn-sm" data-scene="exterior" aria-pressed="true" disabled>Camp</button>
+        <button class="btn btn-ghost btn-sm" data-scene="interior" aria-pressed="false" disabled>Interior</button>
+        <button class="btn btn-ghost btn-sm" data-scene="2d" aria-pressed="false" disabled>2D scene</button>
+      </span>
       <span style="color:var(--muted-2);font-size:.86rem">Desktop browser + keyboard/mouse or gamepad recommended.</span>
     </div>
 
     <div class="controls-grid">
-      <div class="card"><strong>Explore</strong><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk · mouse look</div>
+      <div class="card"><strong>Explore</strong><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk · <kbd>Shift</kbd> run · <kbd>Space</kbd> jump · mouse look</div>
       <div class="card"><strong>Photo mode</strong><kbd>F</kbd> enter/exit · <kbd>Q</kbd>/<kbd>E</kbd> switch tabs</div>
-      <div class="card"><strong>Camera</strong>hold <kbd>RMB</kbd> look · <kbd>Space</kbd>/<kbd>Ctrl</kbd> up/down · <kbd>Z</kbd>/<kbd>C</kbd> roll</div>
+      <div class="card"><strong>Camera</strong>hold <kbd>RMB</kbd> look · <kbd>Space</kbd>/<kbd>Ctrl</kbd> up/down · <kbd>Z</kbd>/<kbd>C</kbd> roll · wheel zoom</div>
       <div class="card"><strong>Shoot</strong><kbd>P</kbd> capture · <kbd>H</kbd> hide UI</div>
     </div>
+
+    <h2 style="margin:34px 0 14px;font-size:1.3rem">Five things to try</h2>
+    <ol style="color:var(--muted);padding-left:22px;display:grid;gap:8px;max-width:760px">
+      <li>Put the adventurer at the centre of the frame, open <strong>LIGHT</strong> and click a
+        <a href="../docs/rig-presets/">rig preset</a>.</li>
+      <li>On <strong>EFFECTS</strong> turn on Depth of Field and move
+        <a href="../docs/effects/#depth-of-field">Focus Dist</a>.</li>
+      <li>Walk through the 24 <a href="../docs/luts-and-looks/">filters</a> at the bottom of
+        <strong>PRESETS</strong>.</li>
+      <li>Add a <a href="../docs/stickers-and-frames/">sticker and a frame</a> on
+        <strong>DECORATE</strong>.</li>
+      <li>On <strong>CAPTURE</strong> turn on
+        <a href="../docs/feature-layout/#advanced-controls">Advanced Controls</a>. Pro Camera,
+        curves and the histogram appear.</li>
+    </ol>
+    <p style="margin-top:14px">Every key is on <a href="../docs/controls/">Controls &amp; Hotkeys</a>.</p>
 
     <figure class="shot" style="margin-top:26px;max-width:760px">
       <div class="frame">
@@ -154,12 +180,12 @@
     </figure>
 
     <div class="admonition" style="margin-top:22px">
-      <p class="admonition-title">Before you buy</p>
-      <p>This demo runs the asset's real WebGL support (v1.1): captures save to the
-      in-game gallery (browser storage) and the gallery's <strong>DOWNLOAD</strong>
-      button exports PNGs or a zip — see the
-      <a href="../docs/support-matrix/">support matrix</a>. On a desktop build, captures
-      additionally save straight to a folder on disk.</p>
+      <p class="admonition-title">What is different in the browser</p>
+      <p>Photos go to the in-game gallery, which your browser keeps. The gallery's
+      <strong>DOWNLOAD</strong> button saves them to your computer as a PNG, or a zip for
+      several. 8K is the largest size here; a desktop game goes up to 32K and saves
+      straight to a folder. More on
+      <a href="../docs/webgl-mobile-2d/#webgl">WebGL, Mobile &amp; 2D</a>.</p>
     </div>
   </div>
 </section>

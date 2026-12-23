@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action https://buttondown.com; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Tiled Capture (Beyond the GPU Limit) — Photo Mode Pro Documentation</title>
-<meta name="description" content="GPUs cap single textures around 16K; Photo Mode Pro renders past that by splitting the frame into a grid of frustum-offset tiles and streaming them straight…">
+<title>Large Sizes (Tiled Capture) · Photo Mode Pro Documentation</title>
+<meta name="description" content="The Capture tab &#x27;s LARGE SIZES section takes photos bigger than the graphics card can hold in one texture: 8K, 16K and 32K. The photo is rendered in tiles…">
 <link rel="canonical" href="https://danmaxpublishing.github.io/docs/tiled-capture/">
-<meta property="og:title" content="Tiled Capture (Beyond the GPU Limit) — Photo Mode Pro Documentation">
-<meta property="og:description" content="GPUs cap single textures around 16K; Photo Mode Pro renders past that by splitting the frame into a grid of frustum-offset tiles and streaming them straight…">
+<meta property="og:title" content="Large Sizes (Tiled Capture) · Photo Mode Pro Documentation">
+<meta property="og:description" content="The Capture tab &#x27;s LARGE SIZES section takes photos bigger than the graphics card can hold in one texture: 8K, 16K and 32K. The photo is rendered in tiles…">
 <meta property="og:url" content="https://danmaxpublishing.github.io/docs/tiled-capture/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="DanMaxPublishing">
@@ -42,77 +42,158 @@
       <input type="search" placeholder="Search docs…" aria-label="Search documentation">
       <div class="results" role="listbox"></div>
     </div>
-    <div class="group"><span class="grp">Getting started</span><ul><li><a href="../../docs/">Overview</a></li><li><a href="../../docs/quick-start/">Quick Start</a></li><li><a href="../../docs/core-concepts/">Core Concepts</a></li></ul></div><div class="group"><span class="grp">Guides</span><ul><li><a href="../../docs/camera/">Camera</a></li><li><a href="../../docs/physical-camera/">Physical Camera</a></li><li><a href="../../docs/relighting/">Runtime Relighting</a></li><li><a href="../../docs/effects/">Effects &amp; Depth of Field</a></li><li><a href="../../docs/presets/">Presets</a></li><li><a href="../../docs/luts-and-looks/">LUT Filters &amp; Looks</a></li><li><a href="../../docs/capture/">Capture</a></li><li><a href="../../docs/capture-studio/">Capture Studio &amp; Shot Lists</a></li><li><a href="../../docs/render-layers/">Render Layers (AOV)</a></li><li><a href="../../docs/tiled-capture/" aria-current="page">Tiled Capture</a></li><li><a href="../../docs/stickers-and-frames/">Stickers &amp; Frames</a></li><li><a href="../../docs/gallery/">Gallery</a></li><li><a href="../../docs/scrubbing/">Animation Scrubbing</a></li><li><a href="../../docs/events-and-api/">Events &amp; Scripting</a></li><li><a href="../../docs/theming/">Theming the UI</a></li><li><a href="../../docs/webgl-mobile-2d/">WebGL, Mobile &amp; 2D</a></li></ul></div><div class="group"><span class="grp">Reference</span><ul><li><a href="../../docs/integrations/">Integrations</a></li><li><a href="../../docs/pipelines/">Per-Pipeline Notes</a></li><li><a href="../../docs/support-matrix/">Platform &amp; Pipeline Support</a></li><li><a href="../../docs/performance/">Performance</a></li></ul></div><div class="group"><span class="grp">Help</span><ul><li><a href="../../docs/faq/">FAQ</a></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li><li><a href="../../docs/changelog/">Changelog</a></li><li><a href="../../docs/upgrade-guide/">Upgrade Guide</a></li><li><a href="../../docs/blog/">Blog</a></li></ul></div>
+    <div class="group"><span class="grp">Getting started</span><ul><li><a href="../../docs/">Overview</a></li><li><a href="../../docs/quick-start/">Quick Start</a></li><li><a href="../../docs/core-concepts/">Core Concepts</a></li></ul></div><div class="group"><span class="grp">Set it up</span><ul><li><a href="../../docs/feature-layout/">Feature Layout &amp; Advanced Controls</a></li><li><a href="../../docs/settings/">Settings Inspector</a></li><li><a href="../../docs/controls/">Controls &amp; Hotkeys</a></li><li><a href="../../docs/theming/">Theming the UI</a></li><li><a href="../../docs/editor-tools/">Editor Tools</a></li></ul></div><div class="group"><span class="grp">Photo mode tabs</span><ul><li><a href="../../docs/camera/">Camera</a></li><li><a href="../../docs/framing-aids/">Framing Aids</a></li><li><a href="../../docs/physical-camera/">Pro Camera</a></li><li><a href="../../docs/scrubbing/">Animation Frame</a></li><li><a href="../../docs/relighting/">Runtime Relighting</a></li><li><a href="../../docs/rig-presets/">Light Rig Presets</a></li><li><a href="../../docs/effects/">Effects &amp; Depth of Field</a></li><li><a href="../../docs/presets/">Presets</a></li><li><a href="../../docs/luts-and-looks/">Filters &amp; Looks</a></li><li><a href="../../docs/stickers-and-frames/">Stickers &amp; Frames</a></li><li><a href="../../docs/capture/">Capture</a></li><li><a href="../../docs/tiled-capture/" aria-current="page">Large Sizes (Tiled Capture)</a></li><li><a href="../../docs/render-layers/">Render Layers (AOV)</a></li><li><a href="../../docs/gallery/">Gallery</a></li></ul></div><div class="group"><span class="grp">Beyond the panel</span><ul><li><a href="../../docs/capture-studio/">Capture Studio &amp; Shot Lists</a></li><li><a href="../../docs/events-and-api/">Events &amp; Scripting</a></li><li><a href="../../docs/integrations/">Integrations</a></li><li><a href="../../docs/webgl-mobile-2d/">WebGL, Mobile &amp; 2D</a></li></ul></div><div class="group"><span class="grp">Reference</span><ul><li><a href="../../docs/pipelines/">Per-Pipeline Notes</a></li><li><a href="../../docs/support-matrix/">Platform &amp; Pipeline Support</a></li><li><a href="../../docs/performance/">Performance</a></li></ul></div><div class="group"><span class="grp">Help</span><ul><li><a href="../../docs/faq/">FAQ</a></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li><li><a href="../../docs/changelog/">Changelog</a></li><li><a href="../../docs/upgrade-guide/">Upgrade Guide</a></li><li><a href="../../docs/blog/">Blog</a></li></ul></div>
   </aside>
   <main class="docs-article" id="main" tabindex="-1">
-    <p class="crumbs"><a href="../../">Home</a> / <a href="../../docs/">Docs</a> / Guides</p>
-    <h1>Tiled Capture (Beyond the GPU Limit)</h1>
+    <p class="crumbs"><a href="../../">Home</a> / <a href="../../docs/">Docs</a> / Photo mode tabs</p>
+    <h1>Large Sizes (Tiled Capture)</h1>
 
-<p>GPUs cap single textures around 16K; Photo Mode Pro renders past that by
-splitting the frame into a grid of frustum-offset tiles and streaming them
-straight into the PNG on disk — <strong>32,768 × 32,768 and beyond on commodity
-hardware</strong>, with peak memory bounded by one tile row, not the image.</p>
-<p>Other capture assets are supersampling wrappers capped by what the GPU can
-allocate in one texture. The one true tiler on GitHub is an Editor-only Unity
-Recorder plugin — and it does not solve post-processing across tile seams,
-which is the actually hard part. Photo Mode Pro does; the rules below are the
-engineering.</p>
-<h2 id="using-it">Using it<a class="headerlink" href="#using-it" title="Permanent link">¶</a></h2>
+<p>The <a href="../capture/">Capture tab</a>'s <strong>LARGE SIZES</strong> section takes photos bigger than
+the graphics card can hold in one texture: 8K, 16K and 32K. The photo is rendered
+in tiles and written to the PNG piece by piece, so the whole image is never in
+memory. In code this is tiled capture (<code>PhotoModeController.CaptureLargePhoto</code>,
+<code>PhotoModeTiledCapture</code>).</p>
+<figure class="shot"><img src="../../assets/img/docs/large-sizes.webp" alt="The LARGE SIZES buttons SNAP 8K, SNAP 16K and SNAP 32K, with the photo sizes under them" width="1000" height="413" loading="lazy" decoding="async" data-lightbox data-caption="LARGE SIZES in a 16:9 view. The caption shows the exact size of each photo."><figcaption>LARGE SIZES in a 16:9 view. The caption shows the exact size of each photo.</figcaption></figure>
+<h2 id="take-one">Take one<a class="headerlink" href="#take-one" title="Permanent link">¶</a></h2>
+<p>Press <strong>SNAP 8K</strong>, <strong>SNAP 16K</strong> or <strong>SNAP 32K</strong>. The button takes the photo right
+away. The game keeps running while it renders.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Long edge</th>
+<th>In a 16:9 view</th>
+<th>In a 9:16 portrait view</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SNAP 8K</td>
+<td>7680</td>
+<td>7680×4320</td>
+<td>4320×7680</td>
+</tr>
+<tr>
+<td>SNAP 16K</td>
+<td>15360</td>
+<td>15360×8640</td>
+<td>8640×15360</td>
+</tr>
+<tr>
+<td>SNAP 32K</td>
+<td>30720</td>
+<td>30720×17280</td>
+<td>17280×30720</td>
+</tr>
+</tbody>
+</table></div>
+<p>The name gives the long edge and the other edge follows the shape of the view.
+The caption under the buttons shows the sizes for the view you have now.</p>
 <ul>
-<li><strong>Runtime</strong> — Capture tab → the <strong>TILED</strong> row: 8K (7680×4320), 16K
-  (15360×8640) or 32K (30720×17280). The processing badge shows while the
-  grid renders; wall time, tile count and measured peak memory are logged.</li>
-<li><strong>Capture Studio / shot lists</strong> — tick <strong>Tiled</strong> on an output preset (or
-  just set dimensions beyond the GPU limit; the studio routes automatically).
-  Tiled outputs stream to PNG — EXR needs the whole frame in memory, so the
-  combination is reported rather than silently degraded.</li>
-<li><strong>Script</strong> — <code>PhotoModeTiledCapture.Capture(camera, adjustments, backend,
-  width, height, directory, fileName)</code> returns the path, tile count, wall
-  time and measured peak memory.</li>
+<li><strong>Progress:</strong> a badge counts up, for example <strong>PROCESSING 42%</strong>.</li>
+<li><strong>Stop it:</strong> press Esc, the photo mode key or B on a gamepad. The toast reads
+  <strong>CAPTURE CANCELLED</strong>, nothing is saved and photo mode stays open.</li>
+<li><strong>Time:</strong> a 32K photo takes a few minutes and used about 1.3 GB of memory at
+  its peak on our test machine. 8K is much faster.</li>
+<li><strong>Browser and phones:</strong> only SNAP 8K is there. See
+  <a href="../webgl-mobile-2d/">WebGL, Mobile &amp; 2D</a>.</li>
 </ul>
-<h2 id="the-seam-rules">The seam rules<a class="headerlink" href="#the-seam-rules" title="Permanent link">¶</a></h2>
-<p>Screen-space post-processing is wrong at naive tile boundaries: a vignette
-evaluated per tile darkens every tile's edges; grain restarts its noise field
-at every seam; a depth-of-field kernel at a tile border blurs against nothing.
-Photo Mode Pro applies one rule per effect class:</p>
-<ol>
-<li><strong>Full-frame-UV effects</strong> (vignette, grain) are taken out of the pipeline
-   during tile renders and re-evaluated <strong>against full-frame coordinates</strong> in
-   a per-tile overlay pass — the falloff and the noise field are continuous
-   across seams <em>by construction</em>. The vignette uses the same falloff as the
-   pipeline's; grain uses the package's own full-frame noise field, so its
-   character differs marginally from the pipeline's texture-based grain. The
-   overlay also applies the vignette after tonemapping rather than before it
-   as the pipeline does, so with Neutral or ACES tonemapping a tiled export's
-   vignette reads slightly flatter than the preview's.</li>
-<li><strong>Depth of field</strong> renders with an <strong>overlap margin</strong> (64 px) that is
-   cropped away — the blur kernel sees real context past the seam instead of
-   blurring against nothing.</li>
-<li><strong>Effects that cannot be made seam-correct</strong> are <strong>disabled for tiled
-   output</strong> rather than rendered wrong: bloom, chromatic aberration, lens
-   distortion and motion blur are turned off during the tile renders (a bloom
-   halo or a distortion warp evaluated per tile would repeat at every seam).
-   The presenter-pass extras — sharpen, tilt-shift, the HSL qualifier — and
-   LUT filters are likewise <strong>not applied to tiled output</strong>. All of these
-   still appear in normal (non-tiled) captures.</li>
-</ol>
-<p>A regression test renders a tiled capture with strong vignette and grain and
-asserts pixel continuity across every seam, and a tiled 4×4 render is asserted
-to match a single-pass render of the same resolution within tolerance.</p>
-<h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">¶</a></h2>
+<h2 id="what-is-in-the-photo">What is in the photo<a class="headerlink" href="#what-is-in-the-photo" title="Permanent link">¶</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>In large sizes</th>
+<th>Not in large sizes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exposure, contrast, saturation, temperature, tint and curves</td>
+<td>Bloom</td>
+</tr>
+<tr>
+<td>Vignette and film grain</td>
+<td>Chromatic aberration</td>
+</tr>
+<tr>
+<td>Depth of field</td>
+<td>Lens distortion</td>
+</tr>
+<tr>
+<td><a href="../luts-and-looks/">Filters</a>, <a href="../effects/#selective-color">Selective Color</a> and Sharpen</td>
+<td>Motion blur and tilt-shift</td>
+</tr>
+<tr>
+<td><a href="../stickers-and-frames/">Stickers and the frame</a></td>
+<td>Your game's HUD</td>
+</tr>
+<tr>
+<td></td>
+<td><a href="../render-layers/">Export Layers</a> files and a transparent background</td>
+</tr>
+</tbody>
+</table></div>
+<p>The effects on the right work on the whole frame at once and would repeat or
+break at the edge of every tile, so photo mode turns them off for the shot. While
+one of them is on, the caption names it: <strong>Not in large sizes: …</strong>. A 1x, 2x or
+4x photo has all of them.</p>
+<h3 id="depth-of-field">Depth of field<a class="headerlink" href="#depth-of-field" title="Permanent link">¶</a></h3>
+<p>The blur is sized for the whole photo, so it keeps its share of the picture. URP
+and Post Processing Stack v2 have a limit of 14 pixels per render, so a strong
+blur comes out weaker in a large photo; HDRP's own limit is much higher. When a
+size keeps less blur than you see, the caption says so.</p>
+<p>On URP and Built-in the pipeline leaves out blur of under about two pixels. A
+large photo has more pixels across the same blur, so it can show a slight
+softness near the focus distance that is too fine to see on screen.</p>
+<h2 id="how-the-tiles-join-up">How the tiles join up<a class="headerlink" href="#how-the-tiles-join-up" title="Permanent link">¶</a></h2>
+<p>You don't need this to use large sizes. It explains why there are no lines where
+the tiles meet.</p>
 <ul>
-<li>Output is 8-bit RGBA PNG, written by the package's own scanline-streaming
-  encoder (pure Unity/BCL — no third-party code) so the full image never
-  exists in memory.</li>
-<li>The transparent-background option on output presets does not apply to
-  tiled captures; tiled output is always fully opaque.</li>
-<li>Rendering pauses the game thread for the duration; a 32K capture takes on
-  the order of a minute depending on scene and disk.</li>
-<li>Motion-dependent effects (temporal AA) are not part of tile renders.</li>
+<li><strong>Overlap.</strong> Every tile renders a little more than it needs and the extra is
+  cut off, so effects that read the pixels around them see real picture there.
+  The width follows the effect: 64 pixels for depth of field on URP and
+  Built-in (more on HDRP), and 3 % of the photo's height for screen-space ambient
+  occlusion, so a photo takes longer while either is on.</li>
+<li><strong>Vignette and grain</strong> are worked out from the position in the whole photo,
+  not in the tile. With a Neutral or ACES tone mapper on URP and Built-in the vignette reads a
+  little flatter than on screen, because it is applied after tone mapping there.</li>
+<li><strong>HDRP</strong> renders its own vignette on every tile, with a mask for the whole
+  frame, and holds the exposure so all tiles have one brightness.</li>
+<li><strong>Temporal anti-aliasing</strong> is off for the shot, as in every photo.</li>
 </ul>
-<nav class="docs-pager" aria-label="Docs pages"><a class="prev" href="../../docs/render-layers/"><span class="dir">Previous</span>Render Layers (AOV)</a><a class="next" href="../../docs/stickers-and-frames/"><span class="dir">Next</span>Stickers &amp; Frames</a></nav>
+<p>The output is an 8-bit PNG and always opaque.</p>
+<h2 id="other-ways-to-use-it">Other ways to use it<a class="headerlink" href="#other-ways-to-use-it" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong><a href="../capture-studio/">Capture Studio and shot lists</a>:</strong> tick <strong>Tiled</strong> on an
+  output preset, or set a size past the GPU limit and the studio uses tiles by
+  itself. Tiled output is PNG only: a preset that asks for EXR reports an error,
+  because EXR needs the whole image in memory.</li>
+<li><strong>From script</strong>, in the shape of the view:</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">PhotoModePro</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">PhotoModePro.Capture.Tiled</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">UnityEngine</span><span class="p">;</span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">controller</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PhotoModeController</span><span class="p">.</span><span class="n">Instance</span><span class="p">;</span>
+<span class="n">Vector2Int</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">controller</span><span class="p">.</span><span class="n">LargeCaptureSize</span><span class="p">(</span><span class="n">PhotoModeTileMath</span><span class="p">.</span><span class="n">LONG_EDGE_8K</span><span class="p">);</span>
+<span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;This will be {size.x} x {size.y}&quot;</span><span class="p">);</span>
+<span class="n">controller</span><span class="p">.</span><span class="n">CaptureLargePhoto</span><span class="p">(</span><span class="n">PhotoModeTileMath</span><span class="p">.</span><span class="n">LONG_EDGE_8K</span><span class="p">);</span>
+</code></pre></div>
+<ul>
+<li><strong>An exact size</strong> of your own: <code>controller.CaptureTiledPhoto(width, height)</code>.</li>
+<li><strong>Without photo mode:</strong> <code>PhotoModeTiledCapture.Capture(...)</code> renders any camera
+  in one blocking call and returns the path, tile count, time and peak memory.
+  <code>CaptureIncremental(...)</code> does the same over many frames and reports progress
+  through a <code>PhotoModeTiledCaptureProgress</code>, which can also cancel it.</li>
+</ul>
+<p><code>OnPhotoCaptured</code> fires for large photos too; see
+<a href="../events-and-api/">Events &amp; Scripting</a>.</p>
+<p>Related: <a href="../capture/">Capture</a> · <a href="../performance/">Performance</a> ·
+<a href="../capture-studio/">Capture Studio &amp; Shot Lists</a> ·
+<a href="../pipelines/">Per-Pipeline Notes</a></p>
+<nav class="docs-pager" aria-label="Docs pages"><a class="prev" href="../../docs/capture/"><span class="dir">Previous</span>Capture</a><a class="next" href="../../docs/render-layers/"><span class="dir">Next</span>Render Layers (AOV)</a></nav>
   </main>
-  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#using-it">Using it</a></li><li class="h2"><a href="#the-seam-rules">The seam rules</a></li><li class="h2"><a href="#notes">Notes</a></li></ul></aside>
+  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#take-one">Take one</a></li><li class="h2"><a href="#what-is-in-the-photo">What is in the photo</a></li><li class="h3"><a href="#depth-of-field">Depth of field</a></li><li class="h2"><a href="#how-the-tiles-join-up">How the tiles join up</a></li><li class="h2"><a href="#other-ways-to-use-it">Other ways to use it</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="wrap">

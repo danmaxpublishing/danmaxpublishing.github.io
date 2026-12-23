@@ -9,6 +9,7 @@
   var progress = document.getElementById("demo-progress");
   var status = document.getElementById("demo-status");
   var fsBtn = document.getElementById("btn-fullscreen");
+  var sceneBtns = Array.prototype.slice.call(document.querySelectorAll("#demo-scenes [data-scene]"));
 
   function fail(message) {
     // Post-startup faults arrive after the overlay was hidden; bring it back
@@ -42,7 +43,7 @@
     productName: "Photo Mode Pro Demo",
     // Tracks the version the deployed Build/ binaries were built from,
     // not the docs version — update only alongside a rebuilt player.
-    productVersion: "1.2.0",
+    productVersion: "1.2.1",
     // Post-startup loader faults (WebGL context lost, memory growth failure)
     // are reported through this banner; without it they go only to the
     // console and the canvas just freezes with no on-page message.
@@ -61,6 +62,19 @@
     fsBtn.disabled = false;
     fsBtn.addEventListener("click", function () {
       instance.SetFullscreen(1);
+    });
+    // One player holds the three demo scenes; ?scene=interior or ?scene=2d opens one directly.
+    var wanted = new URLSearchParams(window.location.search).get("scene");
+    sceneBtns.forEach(function (btn) {
+      btn.disabled = false;
+      if (wanted && sceneBtns.some(function (b) { return b.dataset.scene === wanted; })) {
+        btn.setAttribute("aria-pressed", String(btn.dataset.scene === wanted));
+      }
+      btn.addEventListener("click", function () {
+        instance.SendMessage("WebDemoSceneSwitch", "Show", btn.dataset.scene);
+        sceneBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+        canvas.focus();
+      });
     });
   }).catch(function (message) {
     fail(message);
