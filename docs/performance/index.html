@@ -51,10 +51,10 @@
 <h2 id="steady-state-cost">Steady-state cost<a class="headerlink" href="#steady-state-cost" title="Permanent link">¶</a></h2>
 <ul>
 <li><strong>Zero per-frame managed (GC) allocations</strong> while photo mode is open and idle
-  (after the first-open warmup frame, which builds caches). The idle paths are
-  enforced by allocation gates in the automated test suite on every release run
-  rather than measured once. Moving a slider is built the same way: the package's
-  own code allocates nothing there, but no automated gate covers it.</li>
+  (after the first-open warmup frame, which builds caches). To see it, profile a
+  player build; in the editor the Profiler also counts
+  <a href="../troubleshooting/#the-profiler-shows-gc-allocations-while-photo-mode-is-open">allocations of the editor itself</a>.</li>
+<li>Moving a slider is built the same way: the package's own code allocates nothing.</li>
 <li>While <strong>closed</strong>, the controller only polls the toggle binding. There is no
   other per-frame work and nothing allocates.</li>
 <li>Slider value labels use cached lookups and TextMesh Pro's non-allocating
@@ -98,8 +98,8 @@ game keeps drawing. A 32K photo takes a few minutes and used about 1.3 GB of
 memory at its peak on the same machine.</p>
 <h2 id="memory">Memory<a class="headerlink" href="#memory" title="Permanent link">¶</a></h2>
 <ul>
-<li>Repeated open/close cycles are leak-gated in the test suite: zero net
-  scene-object growth and zero Unity-object growth over 100 cycles.</li>
+<li>Opening and closing photo mode again and again leaves no objects behind, neither in
+  the scene nor in memory.</li>
 <li>The UI prefab is instantiated on each enter and destroyed on exit, so photo
   mode holds no UI memory while closed.</li>
 <li>A browser (WebGL) build is the exception: the UI is instantiated on the

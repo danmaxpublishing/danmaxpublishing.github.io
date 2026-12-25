@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action https://buttondown.com; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Photo Mode Pro — AAA Photo Mode for Unity (URP, HDRP, Built-in)</title>
-<meta name="description" content="A AAA-style photo mode for Unity: pause the game, fly the camera, grade the shot, capture a supersampled PNG. URP, HDRP and Built-in from one prefab.">
+<title>Photo Mode Pro · Photo Mode for Unity (URP, HDRP, Built-in)</title>
+<meta name="description" content="A photo mode for your players in Unity: pause the game, fly the camera, grade the shot, capture a supersampled PNG. URP, HDRP and Built-in from one prefab.">
 <link rel="canonical" href="https://danmaxpublishing.github.io/photo-mode-pro/">
-<meta property="og:title" content="Photo Mode Pro — AAA Photo Mode for Unity">
+<meta property="og:title" content="Photo Mode Pro · Photo Mode for Unity">
 <meta property="og:description" content="Pause the game, fly the camera, grade the shot, capture a supersampled PNG. URP, HDRP and Built-in from one prefab.">
 <meta property="og:image" content="https://danmaxpublishing.github.io/assets/img/og-share.jpg">
 <meta property="og:url" content="https://danmaxpublishing.github.io/photo-mode-pro/">
@@ -27,7 +27,7 @@
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Windows, macOS, Linux (Unity 2021.3 LTS or newer)",
   "softwareVersion": "1.0.0",
-  "description": "A AAA-style photo mode for Unity: pause the game, fly the camera, grade the shot, capture a supersampled PNG. URP, HDRP and Built-in from one prefab.",
+  "description": "A photo mode for your players in Unity: pause the game, fly the camera, grade the shot, capture a supersampled PNG. URP, HDRP and Built-in from one prefab.",
   "image": "https://danmaxpublishing.github.io/assets/img/og-share.jpg",
   "url": "https://danmaxpublishing.github.io/photo-mode-pro/",
   "author": {"@type": "Person", "name": "Dan Max"}
@@ -94,7 +94,7 @@
     <div class="grid grid-3 reveal-stagger" style="margin-bottom:56px">
       <div class="card hoverable">
         <h3>Camera</h3>
-        <p>Fly and orbit modes, sprint, smoothing, FOV zoom, roll, optional collision and a distance clamp. The AAA control split: sticks fly the camera, D-pad drives the UI; on desktop, hold RMB to look. Guides, a horizon line and a warning for blown-out parts help with the framing and are never in the photo.</p>
+        <p>Fly and orbit modes, sprint, smoothing, FOV zoom, roll, optional collision and a distance clamp. Sticks fly the camera, the D-pad drives the UI; on desktop, hold RMB to look. Guides, a horizon line and a warning for blown-out parts help with the framing and are never in the photo.</p>
         <p style="margin-top:10px"><a href="../docs/camera/">Camera →</a></p>
       </div>
       <div class="card hoverable">
@@ -200,7 +200,8 @@
       <div class="card hoverable">
         <h3>Capture Studio in the editor</h3>
         <p>The same engine drives an editor window: bookmarks, shot lists across
-        resolutions and grades, and headless batch capture for CI.</p>
+        resolutions and grades, and batch capture from the command line. On HDRP it
+        works in Play Mode only.</p>
         <p style="margin-top:10px"><a href="../docs/capture-studio/">Capture Studio →</a></p>
       </div>
       <div class="card hoverable">
@@ -242,7 +243,7 @@
       <p class="lead">Clean, Noir, Vivid, Warm, Cool and Vintage. Each one is graded in
       natural units and applied through your pipeline's own post-processing. On top of them come
       <a href="../docs/luts-and-looks/">24 filters</a> and the looks your players save.
-      Every image below is a real capture from the demo scene.</p>
+      Every image below is a real capture from the demo scene, with the same key light on the adventurer.</p>
     </div>
     <div data-preset-gallery class="reveal">
       <div class="preset-tabs" role="tablist" aria-label="Preset looks">
@@ -278,8 +279,7 @@
         <h2>Bokeh with a real f-stop</h2>
         <p class="lead" style="margin-bottom:18px">Focus distance plus an aperture slider
         that walks true log stops from f/0.7 to f/16. Equal slider travel means equal
-        stops, the way a real lens behaves. Most assets settle for a linear blur
-        amount.</p>
+        stops, the way a real lens behaves.</p>
         <p style="color:var(--muted)"><a href="../docs/effects/#depth-of-field">Depth of
         field</a> runs through your pipeline's own DoF (URP, HDRP or PPv2), so it
         matches the rest of your game.</p>
@@ -299,7 +299,7 @@
     <div class="grid grid-2" style="align-items:center;gap:44px;margin-top:72px">
       <figure class="shot reveal" style="order:0">
         <div class="frame checkerboard">
-          <img src="../assets/img/shots/cutout_transparent.webp" alt="Transparent-background capture of the adventurer, trees and ground, with a checkerboard where the sky was" width="1100" height="1100" data-lightbox data-caption="Transparent capture: the alpha channel comes straight out of the photo mode." loading="lazy">
+          <img src="../assets/img/shots/cutout_transparent.webp" alt="Transparent-background capture of the adventurer mid-jump, with a checkerboard where the sky was" width="1100" height="1100" data-lightbox data-caption="Transparent capture: the alpha channel comes straight out of the photo mode." loading="lazy">
         </div>
       </figure>
       <div class="reveal">
@@ -326,7 +326,9 @@
         sizes</a> go on to 16K and 32K, up to 30720 pixels on the long edge.</p>
         <p style="color:var(--muted)">The loupe compares the same spot, taken once at 1×
         and once at 4×. Async readback, where the platform supports it, keeps the game responsive
-        while the big captures are written. In a browser the largest size is 8K.</p>
+        while the big captures are written. The large sizes leave out bloom and a few other
+        effects of the whole picture, and the panel names them. In a browser and on phones
+        the largest size is 8K.</p>
       </div>
       <figure class="shot reveal">
         <div class="frame">
@@ -398,10 +400,10 @@
     <div class="grid grid-2 reveal-stagger">
       <figure class="shot"><div class="frame"><img src="../assets/img/shots/hero_vista.webp" alt="The demo camp from above: campfire, log, tent and crates, the adventurer and a fox in front of the trees" width="2400" height="1350" data-lightbox data-caption="The camp in the clearing, with one sun light added." loading="lazy"></div></figure>
       <figure class="shot"><div class="frame"><img src="../assets/img/shots/cinematic_grade.webp" alt="Warm cinematic grade with vignette and film grain over the campfire" width="1800" height="1012" data-lightbox data-caption="Custom grade: EV +0.6, contrast +25, saturation +12, temperature +42, vignette, grain." loading="lazy"></div></figure>
-      <figure class="shot"><div class="frame"><img src="../assets/img/shots/low_angle_forest.webp" alt="Low-angle shot: the adventurer's hat and the treetops under a wide pale sky" width="1800" height="1012" data-lightbox data-caption="Low-angle framing with the free camera." loading="lazy"></div></figure>
-      <figure class="shot"><div class="frame"><img src="../assets/img/shots/preset_vintage.webp" alt="Vintage preset over the campfire scene" width="1400" height="787" data-lightbox data-caption="The Vintage preset." loading="lazy"></div></figure>
-      <figure class="shot"><div class="frame"><img src="../assets/img/shots/dof_midair.webp" alt="The adventurer frozen mid-jump, with the campfire in front and the trees behind out of focus" width="1920" height="1080" data-lightbox data-caption="Gameplay frozen mid-jump, focused on the adventurer at f/1.4." loading="lazy"></div></figure>
-      <figure class="shot"><div class="frame"><img src="../assets/img/promo/polaroids.webp" alt="Three photos shown as tilted prints: the campfire in Vivid, the same view in Noir, and the adventurer by a rock in Warm" width="1920" height="1080" data-lightbox data-caption="Three photos from the demo scene, in Vivid, Noir and Warm." loading="lazy"></div></figure>
+      <figure class="shot"><div class="frame"><img src="../assets/img/shots/low_angle_forest.webp" alt="Low-angle shot: the adventurer in front of the trees under a wide pale sky" width="1800" height="1012" data-lightbox data-caption="Low-angle framing with the free camera and two lights." loading="lazy"></div></figure>
+      <figure class="shot"><div class="frame"><img src="../assets/img/shots/preset_vintage.webp" alt="The adventurer by the tent in the Vintage preset" width="1400" height="787" data-lightbox data-caption="The Vintage preset, with one key light on the adventurer." loading="lazy"></div></figure>
+      <figure class="shot"><div class="frame"><img src="../assets/img/shots/midair_neon.webp" alt="The adventurer frozen mid-jump at night, lit pink from one side and cyan from the other" width="1920" height="1080" data-lightbox data-caption="Gameplay frozen mid-jump and relit in pink and cyan." loading="lazy"></div></figure>
+      <figure class="shot"><div class="frame"><img src="../assets/img/promo/polaroids.webp" alt="Three photos shown as tilted prints: the adventurer by the tent in Vivid, the same view in Noir, and the adventurer by a rock in Warm" width="1920" height="1080" data-lightbox data-caption="Three photos from the demo scene, in Vivid, Noir and Warm." loading="lazy"></div></figure>
     </div>
   </div>
 </section>
@@ -512,9 +514,10 @@ PhotoModeController.Instance.OnPhotoCaptured += (path, thumb) =>
       <summary>Can players use it with a gamepad only?</summary>
       <div class="qa-body"><p>Yes, fully. Sticks fly the camera, D-pad navigates the UI,
       focus rings and auto-scroll keep the selection visible, and hint chips show the
-      real bindings (they update if you remap keys) with Xbox, PlayStation or Switch buttons. See
-      <a href="../docs/controls/">Controls &amp; Hotkeys</a>.</p>
-      <figure class="shot" style="margin-top:14px"><div class="frame"><img src="../assets/img/promo/gamepad-card.webp" alt="The Camera tab and a toolbar with gamepad buttons as key hints. Text: sticks fly the camera, D-pad drives the UI" width="1920" height="1080" data-lightbox data-caption="The AAA control split, with focus rings and hint chips." loading="lazy"></div></figure></div>
+      real bindings (they update if you remap keys) with Xbox, PlayStation or Switch buttons. This needs
+      the Input System package: with only the old Input Manager, the right stick and the
+      triggers do nothing. See <a href="../docs/controls/">Controls &amp; Hotkeys</a>.</p>
+      <figure class="shot" style="margin-top:14px"><div class="frame"><img src="../assets/img/promo/gamepad-card.webp" alt="The Camera tab and a toolbar with gamepad buttons as key hints. Text: sticks fly the camera, D-pad drives the UI" width="1920" height="1080" data-lightbox data-caption="Sticks for the camera, D-pad for the panel, with focus rings and key hints." loading="lazy"></div></figure></div>
     </details>
     <details class="qa">
       <summary>Can I reskin the UI to match my game?</summary>
@@ -526,7 +529,7 @@ PhotoModeController.Instance.OnPhotoCaptured += (path, thumb) =>
     <details class="qa">
       <summary>What's in the demo scene, and can I delete it?</summary>
       <div class="qa-body"><p>A camp on a cliff-edge clearing at dusk with a playable adventurer,
-      a crackling campfire and wandering critters, plus an interior product set and a
+      a crackling campfire and wandering critters, plus a small indoor studio and a
       lit 2D scene, all CC0 art (Quaternius, Kenney,
       ambientCG, OpenGameArt) with full attributions shipped in the package. The Demo
       folder is safe to delete; the product is the photo mode system.</p></div>
@@ -539,7 +542,7 @@ PhotoModeController.Instance.OnPhotoCaptured += (path, thumb) =>
     <div class="card cta-panel">
       <span class="badge badge-orange" style="margin-bottom:16px">Coming soon</span>
       <h2 style="margin-bottom:10px">Photo Mode Pro is on its way to the Asset Store</h2>
-      <p class="lead">The package is being prepared for resubmission to the Asset Store.
+      <p class="lead">The package is being prepared for the Asset Store.
       Leave your email and you'll get two messages: one on launch day, one before the
       launch discount ends.</p>
       <div class="notify" data-notify>
@@ -560,7 +563,7 @@ PhotoModeController.Instance.OnPhotoCaptured += (path, thumb) =>
           </div>
         </div>
         <p class="notify-note">Two emails total: launch day, and a heads-up before the
-        discount ends. Unsubscribe whenever.</p>
+        discount ends. Unsubscribe whenever. The list runs on Buttondown.</p>
       </div>
       <p class="meta-note" style="margin-top:18px">Requirements: Unity 2021.3 LTS or newer ·
       URP 12+ / HDRP 12+ / Built-in (PPv2 optional) · no dependencies · Input System optional</p>

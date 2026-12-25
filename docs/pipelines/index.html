@@ -243,8 +243,11 @@ path and work on all four backends too.</p>
 <li><strong>Transparent capture is unsupported.</strong> Clean alpha would require an
   alpha-capable color buffer format on the HDRP asset, which the package does not
   edit. The <em>Transparent BG</em> toggle hides automatically.</li>
-<li>The demo's panoramic skybox material has no effect on HDRP (HDRP uses volume
-  skies); after a rebuild for HDRP the demo uses HDRP's default sky.</li>
+<li><strong>Plain camera backgrounds</strong> stay as they are. When your game camera shows a
+  solid color instead of a sky, as in the Exterior demo, the photo camera shows
+  the same color, and Scene Lights dims it.</li>
+<li>Each demo scene gets a volume of its own with a fixed exposure and a plain sky, so
+  it looks the same in every HDRP project.</li>
 <li><strong>One directional shadow caster.</strong> HDRP allows a single shadow-casting
   directional light. A rig Sun with shadows takes that slot for the session
   (<code>LightingCapabilities.SingleDirectionalShadowCaster</code>): the scene sun's
@@ -272,18 +275,18 @@ path and work on all four backends too.</p>
   layer sees only photo mode's own volume: your scene's <code>PostProcessVolume</code>s do
   not suddenly show when photo mode opens.</li>
 <li>The vignette has the same falloff as on URP and HDRP: at 1 the corners go
-  dark, the edges darken strongly and the centre stays clean.</li>
+  dark, the edges darken strongly and the center stays clean.</li>
 </ul>
 <h2 id="rig-lights-on-built-in-with-and-without-ppv2">Rig lights on Built-in (with and without PPv2)<a class="headerlink" href="#rig-lights-on-built-in-with-and-without-ppv2" title="Permanent link">¶</a></h2>
 <ul>
 <li>A rig light, a rig preset or a saved look lights the subject about as
   brightly as on URP. Built-in's lights fall off differently, and in a Linear
-  colour space project it takes a light's intensity as a gamma value (14 lights
+  color space project it takes a light's intensity as a gamma value (14 lights
   like 332). Photo mode corrects both on the Unity light it draws and leaves
   the number in the panel alone. A project that sets
   <code>GraphicsSettings.lightsUseLinearIntensity</code> needs, and gets, only the first
   correction.</li>
-<li>The match holds at the subject (the point under the frame centre the light
+<li>The match holds at the subject (the point under the frame center the light
   aims at), from half a meter up to 80 % of the light's range. Surfaces much
   nearer to the light than the subject read darker than on URP, surfaces far
   behind it brighter.</li>

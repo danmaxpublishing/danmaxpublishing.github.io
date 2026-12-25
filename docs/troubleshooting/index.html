@@ -67,6 +67,8 @@ are on <a href="../editor-tools/">Editor Tools</a>.</p>
    <a href="../settings/#bindings">Bindings</a>.</li>
 <li>The project uses the Input System, but its package is missing. The Setup Wizard
    then shows a red light at Input handling, with a button to the package.</li>
+<li>The Console says that the project has no TextMesh Pro essential resources. Press
+   <strong>Import</strong> in the Setup Wizard.</li>
 </ol>
 <h2 id="the-demo-renders-pinkmagenta">The demo renders pink/magenta<a class="headerlink" href="#the-demo-renders-pinkmagenta" title="Permanent link">¶</a></h2>
 <p><strong>Symptom:</strong> The demo scene (or its props) shows pink/magenta materials.</p>
@@ -250,7 +252,7 @@ switched off in the FEATURES table.</p>
 <p><strong>Cause:</strong> The scene is bright, so the added light is lost in it.</p>
 <p><strong>Fix:</strong> Lower <strong>Scene Lights</strong>, or press DIM TO 0. See
 <a href="../relighting/#scene-lights">Scene Lights</a>. Also check that your subject
-is at the centre of the frame when you add the light.</p>
+is at the center of the frame when you add the light.</p>
 <h2 id="photo-mode-wont-exit-right-after-pressing-capture">Photo mode won't exit right after pressing capture<a class="headerlink" href="#photo-mode-wont-exit-right-after-pressing-capture" title="Permanent link">¶</a></h2>
 <p><strong>Symptom:</strong> Pressing the toggle immediately after capturing does nothing
 for a moment.</p>
@@ -324,12 +326,11 @@ reliable. See <a href="../pipelines/">Per-Pipeline Notes</a>.</p>
 <h2 id="the-profiler-shows-gc-allocations-while-photo-mode-is-open">The Profiler shows GC allocations while photo mode is open<a class="headerlink" href="#the-profiler-shows-gc-allocations-while-photo-mode-is-open" title="Permanent link">¶</a></h2>
 <p><strong>Symptom:</strong> With the Profiler attached in the editor, sliders or idle photo
 mode appear to allocate a little every frame.</p>
-<p><strong>Cause:</strong> Editor-only instrumentation. Probes show the bytes come from
-uGUI/TMP editor profiler markers and the profiler itself: uGUI's
-<code>Slider.Set</code> alone allocates ~123 B/frame in editor play mode with no
-package code involved. The package's own pipeline (model write, backend
-apply, label <code>SetText</code>) allocates nothing above idle.</p>
-<p><strong>Fix:</strong> Profile a player build; the editor-only allocations vanish.
+<p><strong>Cause:</strong> The editor itself. In editor play mode the profiler markers of Unity UI
+and TextMesh Pro allocate a little, and so does the Profiler; moving any Unity UI
+slider shows it, with or without this package. The package's own code allocates
+nothing there.</p>
+<p><strong>Fix:</strong> Profile a player build. The editor-only allocations are gone there.
 Expect one warmup allocation on the first open (cache building), then zero
 per-frame GC. See <a href="../performance/">Performance</a>.</p>
 <h2 id="still-stuck">Still stuck?<a class="headerlink" href="#still-stuck" title="Permanent link">¶</a></h2>

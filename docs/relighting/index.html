@@ -51,7 +51,7 @@
 <p>The <strong>Light</strong> tab is a full lighting rig that exists only inside photo mode:
 add up to six photo lights (<code>PhotoModeSettings.MaxRigLights</code>, 1 to 16), place
 them around your subject, tune color and
-intensity, dim the scene's own lights. Everything is torn down and
+intensity, and dim the scene's own lights. Everything is torn down and
 restored exactly when you leave.</p>
 <figure class="shot"><img src="../../assets/img/docs/light-tab.webp" alt="The Light tab with a key light selected, and round light markers on the picture" width="996" height="560" loading="lazy" decoding="async" data-lightbox data-caption="Four rig lights with the key selected. Every light has a marker on the picture that you can drag. The deep blue sky is set from script."><figcaption>Four rig lights with the key selected. Every light has a marker on the picture that you can drag. The deep blue sky is set from script.</figcaption></figure>
 <h2 id="light-a-subject">Light a subject<a class="headerlink" href="#light-a-subject" title="Permanent link">¶</a></h2>
@@ -112,7 +112,7 @@ role:</p>
 </tr>
 </tbody>
 </table></div>
-<p>Rig lights are placed around <strong>the subject at the centre of the frame</strong>, so point
+<p>Rig lights are placed around <strong>the subject at the center of the frame</strong>, so point
 the camera at your subject before you add the first one.</p>
 <ul>
 <li><strong>Finding the subject.</strong> Photo mode looks along the middle of the view, past
@@ -130,8 +130,9 @@ the camera at your subject before you add the first one.</p>
 <li><strong>Close to the subject.</strong> A new light that lands closer than 2.2 m to its subject
   starts dimmer, so it does not burn the subject white. <strong>Intensity</strong> shows the lower
   number, and you can raise it. For a <strong>PRACTICAL</strong>, which is made to stand close, it
-  is 1.5 m, and a <strong>SUN</strong> never starts dimmer. Lights from rig presets and looks keep
-  theirs.</li>
+  is 1.5 m, and a <strong>SUN</strong> never starts dimmer. The lights of a rig preset keep their
+  own intensity, also when the view pulls them closer, and a look brings its lights
+  back as saved.</li>
 <li><strong>Room for the marker.</strong> A light whose marker would sit under the side panel or
   the toolbar moves closer to the subject, so you can always grab it.</li>
 </ul>
@@ -201,7 +202,7 @@ horizontally across a value scrubs it continuously (Shift for fine steps).
 Plus:</p>
 <ul>
 <li><strong>Distance</strong>: meters from the <strong>focus point</strong> (the subject under the frame
-  centre when the rig was first lit); sliding it moves the light radially
+  center when the rig was first lit); sliding it moves the light radially
   toward or away from your subject. The X / Y / Z plates show a drag glyph
   only while hovered.</li>
 </ul>
@@ -215,7 +216,7 @@ light's color, hide with the rest of the UI (<strong>H</strong>), and can never 
 capture.</p>
 <p><strong>Follow Camera</strong> attaches the light to the camera: it keeps its screen
 position and offset as you move and turn, so a rim stays a rim while you
-re-frame. Unticking leaves the light where it is in the world; toggling never
+reframe. Unticking leaves the light where it is in the world; toggling never
 moves it.</p>
 <h2 id="light-properties">Light properties<a class="headerlink" href="#light-properties" title="Permanent link">¶</a></h2>
 <ul>
@@ -276,12 +277,13 @@ not <code>RenderSettings</code>. The dimmer dims them like on every other pipeli
 a session volume of its own over the scene's: it scales the sky's brightness
 (HDRI, gradient and physically based skies, in the sky's own intensity mode),
 the reflections and, for a static ambient, the indirect diffuse light. A
-dynamic ambient follows the dimmed sky. At 0 the scene goes dark and the rig
+dynamic ambient follows the dimmed sky. A camera that shows a solid color instead
+of a sky gets that color dimmed. At 0 the scene goes dark and the rig
 lights are the only light. The scene's own volumes and sky settings are never
 written to, and the session volume is removed on exit. The camera exposure
 stays where the game had it, so a dimmed scene really reads darker and the rig
-lights stand out. A rig preset's environment tint colours a gradient sky; an
-HDRI or physically based sky has no colour setting in HDRP, so there the
+lights stand out. A rig preset's environment tint colors a gradient sky; an
+HDRI or physically based sky has no color setting in HDRP, so there the
 preset sets the level only. HDRP also allows one shadow-casting
 directional light: a rig <strong>Sun</strong> with shadows takes that slot for the session
 (the scene sun's shadows are parked and restored on exit), so adding a sun

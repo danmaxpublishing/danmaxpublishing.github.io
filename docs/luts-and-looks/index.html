@@ -55,9 +55,9 @@ let players save a whole look to use again.</p>
 filters. The FILTER stepper walks through them and NONE, and <strong>Filter Amount</strong>
 sets the strength. A filter goes on top of the <a href="../effects/">effects</a>, looks the
 same on URP, HDRP and Built-in, and is in photos of every size.</p>
-<figure class="shot"><img src="../../assets/img/docs/filters.webp" alt="One view four times, each with another filter" width="987" height="560" loading="lazy" decoding="async" data-lightbox data-caption="Teal &amp; Orange, Noir Contrast, Kodalike and Frostbite on the same view."><figcaption>Teal &amp; Orange, Noir Contrast, Kodalike and Frostbite on the same view.</figcaption></figure>
+<figure class="shot"><img src="../../assets/img/docs/filters.webp" alt="One view four times, each with another filter" width="987" height="560" loading="lazy" decoding="async" data-lightbox data-caption="Teal &amp; Orange, Noir Contrast, Warm Print and Frostbite on the same view."><figcaption>Teal &amp; Orange, Noir Contrast, Warm Print and Frostbite on the same view.</figcaption></figure>
 <p>In the order of the stepper:
-Teal &amp; Orange, Golden Hour, Arctic, Bleach Bypass, Noir Contrast, Silver Screen, Sepia Album, Kodalike, Pastel, Cyber Neon, Emerald, Crimson, Dusk, High Key, Low Key, Faded Film, Verdant, Oceanic, Amber Fade, Punch, Matte Green, Twilight Purple, Desert and Frostbite.</p>
+Teal &amp; Orange, Golden Hour, Arctic, Bleach Bypass, Noir Contrast, Silver Screen, Sepia Album, Warm Print, Pastel, Cyber Neon, Emerald, Crimson, Dusk, High Key, Low Key, Faded Film, Verdant, Oceanic, Amber Fade, Punch, Matte Green, Twilight Purple, Desert and Frostbite.</p>
 <p>In code they are LUT filters (<code>PhotoModeLutFilter</code>,
 <code>PhotoModeController.LutFilters</code>). They are not hand-painted textures: every
 filter is an adjustment recipe baked through the package's own grade pipeline
@@ -80,8 +80,8 @@ into a 33³ LUT at build time.</p>
 <p><strong>The filter is not in the list?</strong> Select the filter asset. When the strip has a size
 that does not work, its Inspector shows a warning with the size it found. The usual
 cause is <strong>Non-Power of 2</strong>, which resizes a strip such as 1089x33 on import.</p>
-<p>The strip holds display colours: the colour a pixel shows on screen picks the
-entry, and the entry is the colour it shows with the filter. The package reads strip
+<p>The strip holds display colors: the color a pixel shows on screen picks the
+entry, and the entry is the color it shows with the filter. The package reads strip
 textures only. It does not read or write <code>.cube</code> files.</p>
 <h2 id="my-looks-runtime-user-presets">My Looks (runtime user presets)<a class="headerlink" href="#my-looks-runtime-user-presets" title="Permanent link">¶</a></h2>
 <ol>

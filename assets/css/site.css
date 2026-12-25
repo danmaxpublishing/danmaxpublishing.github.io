@@ -2114,6 +2114,11 @@ a.card-link {
   margin-top: 12px;
 }
 
+.notify-form .notify-note {
+  flex-basis: 100%;
+  margin-top: 0;
+}
+
 .notify.left .notify-form {
   justify-content: flex-start;
   margin: 0;

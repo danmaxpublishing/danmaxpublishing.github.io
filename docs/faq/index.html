@@ -66,7 +66,8 @@ whenever something looks wrong; it catches the most common setup problems
 time. See
 <a href="../editor-tools/#the-setup-wizard">Editor Tools</a>.</p>
 <h3 id="do-i-need-to-install-any-other-packages">Do I need to install any other packages?<a class="headerlink" href="#do-i-need-to-install-any-other-packages" title="Permanent link">¶</a></h3>
-<p>No hard dependencies. Recommended/optional:</p>
+<p>Only Unity UI and TextMesh Pro, and a new Unity project already has both. The rest is
+optional:</p>
 <ul>
 <li><strong>Input System package</strong>: recommended; the legacy Input Manager also works
   with limitations (see below).</li>
@@ -180,8 +181,7 @@ files of <a href="../render-layers/">Export Layers</a>. See
 <h3 id="does-photo-mode-allocate-gc-garbage-every-frame">Does photo mode allocate GC garbage every frame?<a class="headerlink" href="#does-photo-mode-allocate-gc-garbage-every-frame" title="Permanent link">¶</a></h3>
 <p>No. Photo mode does <strong>zero per-frame managed (GC) allocations</strong> while open
 and idle, after the first-open warmup frame that builds caches. While closed,
-the controller only polls the toggle binding. The idle paths are enforced by
-allocation gates in the release test suite. See <a href="../performance/">Performance</a>.</p>
+the controller only polls the toggle binding. See <a href="../performance/">Performance</a>.</p>
 <h2 id="ui-input">UI &amp; input<a class="headerlink" href="#ui-input" title="Permanent link">¶</a></h2>
 <h3 id="can-i-rebind-the-keys">Can I rebind the keys?<a class="headerlink" href="#can-i-rebind-the-keys" title="Permanent link">¶</a></h3>
 <p>Yes. The keys to open photo mode, hide the UI, take a photo and switch tabs live
@@ -195,8 +195,8 @@ game follow the settings asset by themselves.</p>
 fonts, sprites, motion (hover/press scales, transition durations) and UI
 audio (hover/click/shutter sounds). See <a href="../theming/">Theming</a>.</p>
 <h3 id="is-the-ui-fully-gamepad-navigable">Is the UI fully gamepad-navigable?<a class="headerlink" href="#is-the-ui-fully-gamepad-navigable" title="Permanent link">¶</a></h3>
-<p>Yes. D-pad navigates, sticks stay reserved for the camera (AAA split
-scheme); only while a sticker is selected do they move the sticker. The first control of the active tab is selected the moment photo
+<p>Yes. The D-pad navigates and the sticks stay with the camera; only while a sticker
+is selected do they move the sticker. The first control of the active tab is selected the moment photo
 mode opens, and navigation can never go dead: pressing a navigation input
 while nothing is selected re-selects the first control automatically. A
 right or middle click, or looking around with the right mouse button, keeps

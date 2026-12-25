@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action https://buttondown.com; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>DanMaxPublishing — Production-Grade Unity Tools</title>
-<meta name="description" content="DanMaxPublishing makes Unity tools built to survive production. Home of Photo Mode Pro, a AAA-style photo mode for URP, HDRP and Built-in.">
+<title>DanMaxPublishing · Production-Grade Unity Tools</title>
+<meta name="description" content="DanMaxPublishing makes Unity tools built to survive production. Home of Photo Mode Pro, a photo mode for your players on URP, HDRP and Built-in.">
 <link rel="canonical" href="https://danmaxpublishing.github.io/">
-<meta property="og:title" content="DanMaxPublishing — Production-Grade Unity Tools">
-<meta property="og:description" content="Unity tools built to survive production. Home of Photo Mode Pro, a AAA-style photo mode for URP, HDRP and Built-in.">
+<meta property="og:title" content="DanMaxPublishing · Production-Grade Unity Tools">
+<meta property="og:description" content="Unity tools built to survive production. Home of Photo Mode Pro, a photo mode for your players on URP, HDRP and Built-in.">
 <meta property="og:image" content="https://danmaxpublishing.github.io/assets/img/og-share.jpg">
 <meta property="og:url" content="https://danmaxpublishing.github.io/">
 <meta property="og:type" content="website">
@@ -100,7 +100,7 @@
       <div class="stat"><span class="num"><em>10+</em></span><span class="lbl">years shipping commercial Unity projects</span></div>
       <div class="stat"><span class="num"><em>3</em></span><span class="lbl">render pipelines from one prefab</span></div>
       <div class="stat"><span class="num"><em>32K</em></span><span class="lbl">largest photo, 30720 pixels on the long edge</span></div>
-      <div class="stat"><span class="num"><em>0</em></span><span class="lbl">per-frame GC allocations, test-gated</span></div>
+      <div class="stat"><span class="num"><em>0</em></span><span class="lbl">GC allocations per frame while idle, checked by tests</span></div>
     </div>
   </div>
 </section>
@@ -117,17 +117,17 @@
       <article class="card hoverable card-flush">
         <a class="card-link" href="./photo-mode-pro/">
           <div class="frame flush">
-            <img src="./assets/img/photomode-keyart.webp" alt="Photo Mode Pro key art: a low-poly adventurer photographing a campfire at dusk" width="1376" height="768" loading="lazy">
+            <img src="./assets/img/photomode-cover.webp" alt="The same scene twice: in the game by day, and in Photo Mode Pro with a night grade and placed lights" width="1376" height="768" loading="lazy">
           </div>
           <div class="card-body">
             <div class="badge-row">
               <span class="badge badge-orange">Coming soon to the Asset Store</span>
             </div>
             <h3><img class="h3-mark" src="./assets/img/pmp-logo-mark.webp" alt="" width="22" height="22">Photo Mode Pro</h3>
-            <p>A AAA-style, player-facing photo mode: pause, fly, grade, capture a
+            <p>A photo mode for your players: pause, fly, grade, capture a
             supersampled PNG. URP, HDRP and Built-in from one prefab. Gamepad-ready,
-            zero per-frame GC. Photo lights, stickers and photos up to 32K are in, and you
-            choose which parts your game has.</p>
+            no garbage per frame while idle. It has photo lights, stickers and photos up to
+            32K, and you choose which parts your game gets.</p>
             <div class="badge-row tags">
               <span class="badge">URP · HDRP · Built-in</span>
               <span class="badge">Unity 2021.3 → Unity 6</span>
@@ -169,9 +169,8 @@
       <div class="card hoverable">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
         <h3>Real documentation</h3>
-        <p>The full manual is hosted here: quick start, concepts, how-tos, per-pipeline
-        notes, and troubleshooting seeded from the real bug history. Every public API
-        member carries XML docs. <a href="./docs/">Check it before you buy</a>; it's
+        <p>The full manual is hosted here: quick start, concepts, how-tos, notes for each
+        pipeline and troubleshooting. Every public API member carries XML docs. <a href="./docs/">Check it before you buy</a>; it's
         the same manual you get after.</p>
       </div>
       <div class="card hoverable">
@@ -185,7 +184,7 @@
       <div class="card hoverable">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
         <h3>Support from the developer</h3>
-        <p>Questions go to the person who wrote the code, not a ticket queue. Email or
+        <p>Questions go to the developer, not a ticket queue. Email or
         GitHub issues both work, and a built-in self-test writes a report you can
         attach. <a href="./support/">How to get help</a>.</p>
       </div>
@@ -261,7 +260,7 @@
           </div>
         </div>
         <p class="notify-note">Two emails total: launch day, and a heads-up before the
-        discount ends. Unsubscribe whenever.</p>
+        discount ends. Unsubscribe whenever. The list runs on Buttondown.</p>
       </div>
     </div>
   </div>
