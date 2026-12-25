@@ -59,20 +59,35 @@ table. See <a href="../feature-layout/">Feature Layout &amp; Advanced Controls</
 stops being a FOV slider and becomes a camera: focal length in millimeters on
 a real sensor, and an exposure triangle (f-stop, shutter speed, ISO) coupled
 the way a photographer expects. In code it is the <code>PhotoModePhysicalCamera</code>
-model (<code>PhotoModeController.PhysicalCamera</code>). Unity's own physical camera
-properties drive exposure and depth of field <strong>under HDRP only</strong>; on URP and
-Built-in they are inert with respect to the post stack. Photo Mode Pro's model
-works on all three.</p>
+model (<code>PhotoModeController.PhysicalCamera</code>). The same lens rows are there on
+URP, HDRP and Built-in; what each one can change there is
+<a href="#the-exposure-triangle">below</a>.</p>
 <figure class="shot"><img src="../../assets/img/docs/pro-camera.webp" alt="The adventurer beside the Camera tab with Pro Camera on: Focal Length, Sensor, F-Stop, Shutter, ISO, Lock Exposure and the EV readout" width="737" height="560" loading="lazy" decoding="async" data-lightbox data-caption="Pro Camera on, with a 50 mm lens at f/2.8."><figcaption>Pro Camera on, with a 50 mm lens at f/2.8.</figcaption></figure>
+<h2 id="take-a-portrait-with-it">Take a portrait with it<a class="headerlink" href="#take-a-portrait-with-it" title="Permanent link">¶</a></h2>
+<ol>
+<li>On the <strong>Capture</strong> tab, turn on <strong>Advanced Controls</strong>.</li>
+<li>On the <strong>Camera</strong> tab, tick <strong>Pro Camera</strong>. The FOV row makes way for the lens
+   rows.</li>
+<li>Move <strong>Focal Length</strong> to about 85 mm. The view gets narrower, so fly back until
+   your subject fits.</li>
+<li>On the <strong>Effects</strong> tab, tick <strong>Depth of Field</strong>. The F-Stop blurs nothing without
+   it.</li>
+<li>Move <strong>Focus Dist</strong> until your subject is sharp.</li>
+<li>Back on the <strong>Camera</strong> tab, lower <strong>F-Stop</strong>. The background gets softer and the
+   brightness stays, because <strong>Lock Exposure</strong> is on.</li>
+<li>Press <strong>P</strong>.</li>
+</ol>
+<p><strong>No Pro Camera row?</strong> See
+<a href="../troubleshooting/#pro-camera-histogram-curves-or-export-layers-are-missing">Pro Camera, Histogram, Curves or Export Layers are missing</a>.</p>
 <p>The rows carry short captions: F-Stop "Lower is blurrier. Needs Depth of
 Field.", Shutter "Longer blurs motion.", ISO "Higher adds grain.", and Lock
-Exposure explains what on and off do. The F-Stop blur shows only with <strong>Depth of
-Field</strong> ticked on the Effects tab.</p>
+Exposure explains what on and off do. On the Built-in
+pipeline Shutter has no caption, because it draws no motion blur.</p>
 <h2 id="lens-and-sensor">Lens and sensor<a class="headerlink" href="#lens-and-sensor" title="Permanent link">¶</a></h2>
 <ul>
 <li><strong>Focal Length</strong> (12–200 mm) and the <strong>sensor preset</strong> (Full Frame, APS-C,
   Micro 4/3, Super 35, 16 mm) drive the field of view through real lens
-  geometry — 24 mm feels wide, 85 mm compresses a portrait, and the same lens
+  geometry: 24 mm feels wide, 85 mm compresses a portrait, and the same lens
   gets tighter on a crop sensor, exactly as it should. It starts at 50 mm on Full Frame. The mouse wheel
   changes the focal length by about 10 % per notch.</li>
 <li>While the model is on, the FOV slider hides (the lens owns it); switch the
@@ -83,7 +98,7 @@ Field</strong> ticked on the Effects tab.</p>
 sequences (f/0.7–f/16, 1/1000 s–1 s, ISO 100–6400) with a live <strong>EV</strong> readout. They start
 at f/2.8, 1/125 s and ISO 100.
 With <strong>Lock Exposure</strong> on (the default), the triangle is coupled: open the
-aperture two stops and the shutter compensates two stops the other way —
+aperture two stops and the shutter compensates two stops the other way:
 constant exposure, different look. Brightness never changes while locked,
 across the full ranges: when the compensating leg reaches its range end, only
 the EV readout moves. With <strong>Lock Exposure</strong> off, the rows brighten or darken the
@@ -119,7 +134,7 @@ tick starts at 50 mm.</p>
 </tr>
 <tr>
 <td>ISO</td>
-<td>Film-grain intensity — base ISO is clean, ISO 6400 is gritty</td>
+<td>Film-grain intensity: base ISO is clean, ISO 6400 is gritty</td>
 </tr>
 <tr>
 <td>EV delta</td>
@@ -183,7 +198,7 @@ snapping, lens geometry) if you want the relationships without the model.</p>
 <a href="../feature-layout/">Feature Layout &amp; Advanced Controls</a></p>
 <nav class="docs-pager" aria-label="Docs pages"><a class="prev" href="../../docs/framing-aids/"><span class="dir">Previous</span>Framing Aids</a><a class="next" href="../../docs/scrubbing/"><span class="dir">Next</span>Animation Frame</a></nav>
   </main>
-  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#lens-and-sensor">Lens and sensor</a></li><li class="h2"><a href="#the-exposure-triangle">The exposure triangle</a></li><li class="h2"><a href="#exact-restore">Exact restore</a></li><li class="h2"><a href="#scripting">Scripting</a></li></ul></aside>
+  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#take-a-portrait-with-it">Take a portrait with it</a></li><li class="h2"><a href="#lens-and-sensor">Lens and sensor</a></li><li class="h2"><a href="#the-exposure-triangle">The exposure triangle</a></li><li class="h2"><a href="#exact-restore">Exact restore</a></li><li class="h2"><a href="#scripting">Scripting</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="wrap">
@@ -223,7 +238,7 @@ snapping, lens geometry) if you want the relationships without the model.</p>
       </div>
     </div>
     <p class="fineprint">© <span data-year>2026</span> Dan Max · DanMaxPublishing.
-    Demo scene art and audio are CC0 (Quaternius, Kenney, Poly Haven, ambientCG,
+    Demo scene art and audio are CC0 (Quaternius, Kenney, ambientCG,
     OpenGameArt); full attributions ship in the package. This site loads no
     external resources and sets no cookies.</p>
   </div>

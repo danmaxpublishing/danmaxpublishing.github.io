@@ -127,14 +127,31 @@ single-part files, so each layer is a file of its own, and the shared name keeps
 them together. Deleting the photo in the <a href="../gallery/">gallery</a> deletes its
 layers too.</p>
 <h2 id="exporting">Exporting<a class="headerlink" href="#exporting" title="Permanent link">¶</a></h2>
-<p><strong>At runtime</strong>: Capture tab → <strong>Export Layers</strong>, then tick the layers you
-want. Its caption reads "Also saves extra images for editing software, like
+<p><strong>At runtime:</strong></p>
+<ol>
+<li>On the <strong>Capture</strong> tab, turn on <strong>Advanced Controls</strong>. <strong>Export Layers</strong> appears
+   right under it.</li>
+<li>Tick <strong>Export Layers</strong>. Five layer rows open (four on HDRP, which has no Alpha). Depth, normals and albedo are ticked
+   already.</li>
+<li>Tick <strong>Object IDs</strong> and <strong>Alpha</strong> too if you need them.</li>
+<li>Press <strong>P</strong>.</li>
+<li>Click the small picture of the photo to open the folder. The layers lie beside
+   the photo, under the same name.</li>
+</ol>
+<p><strong>No Export Layers row?</strong> See
+<a href="../troubleshooting/#pro-camera-histogram-curves-or-export-layers-are-missing">Pro Camera, Histogram, Curves or Export Layers are missing</a>.</p>
+<p>The caption of the Export Layers row reads "Also saves extra images for editing software, like
 depth and a cut-out mask. Not for large sizes." Layers the active pipeline cannot
 make don't appear. Export Layers starts off each time photo mode opens.</p>
 <div class="admonition note">
 <p class="admonition-title">Not for large sizes</p>
 <p><a href="../tiled-capture/">LARGE SIZES</a> save the photo alone, and the toast says "no
 layers for large sizes".</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Set Distortion to 0 first</p>
+<p>The layers are drawn without the <strong>Distortion</strong> effect, so they do not line up with
+a photo taken at a strong Distortion.</p>
 </div>
 <p><strong>In the <a href="../capture-studio/">Capture Studio</a></strong>, every output preset has a <em>Layers</em>
 mask (plus matte tag / layer-mask fields); "Render All" writes the layer set
@@ -160,7 +177,7 @@ opens, the layout changes or a preset applies. Set the mask while photo mode
 is open, right before you capture as the script above does, or turn the
 advanced controls on first.</p>
 <h2 id="in-the-compositor">In the compositor<a class="headerlink" href="#in-the-compositor" title="Permanent link">¶</a></h2>
-<p>The exported set is a standard multi-pass workflow — here is the classic
+<p>The exported set is a standard multi-pass workflow. Here is the classic
 routine in any node compositor (Nuke, Fusion, After Effects with plugins,
 Blender's compositor):</p>
 <ol>
@@ -168,14 +185,14 @@ Blender's compositor):</p>
    node (or compute <code>dot(N, L)</code> in an expression) to add a light that was
    never in the scene; use <code>photo_depth.exr</code> to attenuate it by distance.</li>
 <li><strong>Depth-of-field in post.</strong> Drive a lens-blur node with
-   <code>photo_depth.exr</code> as the focus map — pick focus after the shot, at any
+   <code>photo_depth.exr</code> as the focus map: pick focus after the shot, at any
    aperture, without re-rendering.</li>
 <li><strong>Pull a matte from Object IDs.</strong> Keying the exact color listed in
    <code>photo_id_map.json</code> isolates one object; grade the subject and the
    background separately, or cut the subject onto a new backdrop with
    <code>photo_alpha.png</code>.</li>
 <li><strong>Rebuild the grade from Albedo.</strong> <code>photo_albedo.png</code> is the texture
-   color before lighting — divide the beauty by it for a lighting-only pass,
+   color before lighting: divide the beauty by it for a lighting-only pass,
    or use it as an ID-independent base for restyling.</li>
 </ol>
 <h2 id="per-pipeline-notes">Per-pipeline notes<a class="headerlink" href="#per-pipeline-notes" title="Permanent link">¶</a></h2>
@@ -235,7 +252,7 @@ Blender's compositor):</p>
       </div>
     </div>
     <p class="fineprint">© <span data-year>2026</span> Dan Max · DanMaxPublishing.
-    Demo scene art and audio are CC0 (Quaternius, Kenney, Poly Haven, ambientCG,
+    Demo scene art and audio are CC0 (Quaternius, Kenney, ambientCG,
     OpenGameArt); full attributions ship in the package. This site loads no
     external resources and sets no cookies.</p>
   </div>

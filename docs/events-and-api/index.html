@@ -6,10 +6,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action https://buttondown.com; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Events &amp; Scripting · Photo Mode Pro Documentation</title>
-<meta name="description" content="Everything in the UI is also available from script. The whole public surface lives on PhotoModeController (namespace PhotoModePro ), reached via the static…">
+<meta name="description" content="Open photo mode from your own code, react when a photo is saved, and drive the camera, the effects, the lights, the stickers and the capture. The whole…">
 <link rel="canonical" href="https://danmaxpublishing.github.io/docs/events-and-api/">
 <meta property="og:title" content="Events &amp; Scripting · Photo Mode Pro Documentation">
-<meta property="og:description" content="Everything in the UI is also available from script. The whole public surface lives on PhotoModeController (namespace PhotoModePro ), reached via the static…">
+<meta property="og:description" content="Open photo mode from your own code, react when a photo is saved, and drive the camera, the effects, the lights, the stickers and the capture. The whole…">
 <meta property="og:url" content="https://danmaxpublishing.github.io/docs/events-and-api/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="DanMaxPublishing">
@@ -48,11 +48,39 @@
     <p class="crumbs"><a href="../../">Home</a> / <a href="../../docs/">Docs</a> / Beyond the panel</p>
     <h1>Events &amp; Scripting</h1>
 
-<p>Everything in the UI is also available from script. The whole public surface lives on
+<p>Open photo mode from your own code, react when a photo is saved, and drive the camera,
+the effects, the lights, the stickers and the capture. The whole public surface lives on
 <code>PhotoModeController</code> (namespace <code>PhotoModePro</code>), reached via the static
 <code>PhotoModeController.Instance</code>. <code>Instance</code> is assigned in the controller's
 <code>OnEnable</code>, so it can still be null in your own <code>Awake</code>/<code>OnEnable</code>; subscribe
 from <code>Start()</code> or null-check first.</p>
+<h2 id="a-first-script">A first script<a class="headerlink" href="#a-first-script" title="Permanent link">¶</a></h2>
+<ol>
+<li>
+<p>Create a C# script named <code>PhotoModeLogger</code> with this content:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">PhotoModePro</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">UnityEngine</span><span class="p">;</span>
+
+<span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">PhotoModeLogger</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MonoBehaviour</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Start</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">PhotoModeController</span><span class="w"> </span><span class="n">controller</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PhotoModeController</span><span class="p">.</span><span class="n">Instance</span><span class="p">;</span>
+<span class="w">        </span><span class="n">controller</span><span class="p">.</span><span class="n">OnEntered</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">&quot;Photo mode open&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">controller</span><span class="p">.</span><span class="n">OnExited</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">&quot;Photo mode closed&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">controller</span><span class="p">.</span><span class="n">OnPhotoCaptured</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">path</span><span class="p">,</span><span class="w"> </span><span class="n">thumbnail</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;Saved {path}&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+</li>
+<li>
+<p>Add it to any object in a scene that has photo mode.</p>
+</li>
+<li>Press Play, then <strong>F</strong> and <strong>P</strong>. When the small picture of the photo shows, press
+   <strong>F</strong> again. The Console shows the three lines.</li>
+</ol>
+<p><strong>A NullReferenceException in the first line of <code>Start</code>?</strong> The scene has no active
+<code>PhotoModeController</code>. Add one with <strong>Tools &gt; Photo Mode Pro &gt; Add Photo Mode To Scene</strong>.</p>
 <h2 id="lifecycle-events">Lifecycle events<a class="headerlink" href="#lifecycle-events" title="Permanent link">¶</a></h2>
 <div class="table-scroll"><table>
 <thead>
@@ -89,20 +117,6 @@ from <code>Start()</code> or null-check first.</p>
 Inspector-only wiring: <code>On Entered</code>, <code>On Exited</code> and <code>On Photo Captured</code> (a
 <code>PhotoCapturedUnityEvent</code>, i.e. <code>UnityEvent&lt;string, Texture2D&gt;</code>). The C# event
 fires first, then the UnityEvent.</p>
-<div class="codehilite"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">PhotoModePro</span><span class="p">;</span>
-<span class="k">using</span><span class="w"> </span><span class="nn">UnityEngine</span><span class="p">;</span>
-
-<span class="k">void</span><span class="w"> </span><span class="nf">Start</span><span class="p">()</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="c1">// From Start(), Instance is already assigned (it is set in the</span>
-<span class="w">    </span><span class="c1">// controller&#39;s OnEnable).</span>
-<span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">controller</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PhotoModeController</span><span class="p">.</span><span class="n">Instance</span><span class="p">;</span>
-
-<span class="w">    </span><span class="n">controller</span><span class="p">.</span><span class="n">OnEntered</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">&quot;Photo mode open&quot;</span><span class="p">);</span>
-<span class="w">    </span><span class="n">controller</span><span class="p">.</span><span class="n">OnExited</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">&quot;Photo mode closed&quot;</span><span class="p">);</span>
-<span class="w">    </span><span class="n">controller</span><span class="p">.</span><span class="n">OnPhotoCaptured</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">path</span><span class="p">,</span><span class="w"> </span><span class="n">thumb</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;Saved {path}&quot;</span><span class="p">);</span>
-<span class="p">}</span>
-</code></pre></div>
 <h2 id="enter-exit-from-a-pause-menu">Enter / exit from a pause menu<a class="headerlink" href="#enter-exit-from-a-pause-menu" title="Permanent link">¶</a></h2>
 <p><code>EnterPhotoMode()</code>, <code>ExitPhotoMode()</code> and <code>TogglePhotoMode()</code> are plain public
 methods. Wire them to a button or call them from your game-state machine:</p>
@@ -146,6 +160,7 @@ value exactly on exit. If your game drives audio through mixer snapshots, set
 <code>PhotoModeSettings.AudioPauseMode</code> to <code>AudioPauseMode.None</code> (the package then
 leaves audio alone) and transition in your own handlers:</p>
 <div class="codehilite"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">PhotoModePro</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">UnityEngine</span><span class="p">;</span>
 <span class="k">using</span><span class="w"> </span><span class="nn">UnityEngine.Audio</span><span class="p">;</span>
 
 <span class="na">[SerializeField]</span><span class="w"> </span><span class="n">AudioMixerSnapshot</span><span class="w"> </span><span class="n">pausedSnapshot</span><span class="p">;</span>
@@ -296,7 +311,7 @@ is on <a href="../feature-layout/">Feature Layout &amp; Advanced Controls</a>.</
 <a href="../settings/">Settings Inspector</a></p>
 <nav class="docs-pager" aria-label="Docs pages"><a class="prev" href="../../docs/capture-studio/"><span class="dir">Previous</span>Capture Studio &amp; Shot Lists</a><a class="next" href="../../docs/integrations/"><span class="dir">Next</span>Integrations</a></nav>
   </main>
-  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#lifecycle-events">Lifecycle events</a></li><li class="h2"><a href="#enter-exit-from-a-pause-menu">Enter / exit from a pause menu</a></li><li class="h2"><a href="#shared-bindings-exitedthisframe">Shared bindings: ExitedThisFrame</a></li><li class="h2"><a href="#audio-mixer-snapshots-instead-of-audiolistenerpause">Audio: mixer snapshots instead of AudioListener.pause</a></li><li class="h2"><a href="#capability-checks">Capability checks</a></li><li class="h2"><a href="#feature-layout">Feature layout</a></li><li class="h2"><a href="#quick-reference">Quick reference</a></li></ul></aside>
+  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#a-first-script">A first script</a></li><li class="h2"><a href="#lifecycle-events">Lifecycle events</a></li><li class="h2"><a href="#enter-exit-from-a-pause-menu">Enter / exit from a pause menu</a></li><li class="h2"><a href="#shared-bindings-exitedthisframe">Shared bindings: ExitedThisFrame</a></li><li class="h2"><a href="#audio-mixer-snapshots-instead-of-audiolistenerpause">Audio: mixer snapshots instead of AudioListener.pause</a></li><li class="h2"><a href="#capability-checks">Capability checks</a></li><li class="h2"><a href="#feature-layout">Feature layout</a></li><li class="h2"><a href="#quick-reference">Quick reference</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="wrap">
@@ -336,7 +351,7 @@ is on <a href="../feature-layout/">Feature Layout &amp; Advanced Controls</a>.</
       </div>
     </div>
     <p class="fineprint">© <span data-year>2026</span> Dan Max · DanMaxPublishing.
-    Demo scene art and audio are CC0 (Quaternius, Kenney, Poly Haven, ambientCG,
+    Demo scene art and audio are CC0 (Quaternius, Kenney, ambientCG,
     OpenGameArt); full attributions ship in the package. This site loads no
     external resources and sets no cookies.</p>
   </div>

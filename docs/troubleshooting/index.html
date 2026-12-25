@@ -52,6 +52,22 @@
 <strong>Tools &gt; Photo Mode Pro &gt; Setup Wizard</strong> (it checks pipeline, input, TextMesh Pro
 and the demo materials), and run <strong>Tools &gt; Photo Mode Pro &gt; Run Self-Test</strong>. Both
 are on <a href="../editor-tools/">Editor Tools</a>.</p>
+<h2 id="photo-mode-does-not-open">Photo mode does not open<a class="headerlink" href="#photo-mode-does-not-open" title="Permanent link">¶</a></h2>
+<p><strong>Symptom:</strong> You press F in Play mode and nothing happens.</p>
+<p><strong>Cause and fix</strong>, in the order to check:</p>
+<ol>
+<li>The Game view does not have the keyboard. Click into it and press F again.</li>
+<li>The Console says that no camera is tagged <code>MainCamera</code>. Select your gameplay
+   camera and choose <strong>MainCamera</strong> in the Tag drop-down at the top of the Inspector.</li>
+<li>The scene has no photo mode. Run <strong>Tools &gt; Photo Mode Pro &gt; Add Photo Mode To
+   Scene</strong>, and make sure the <code>PhotoModePro</code> object is active.</li>
+<li>The Console says "No PhotoModeSettings assigned". Assign a settings asset to
+   <strong>Settings</strong> on the <code>PhotoModeController</code>.</li>
+<li>The key is another one. Look at <strong>Open and close</strong> under
+   <a href="../settings/#bindings">Bindings</a>.</li>
+<li>The project uses the Input System, but its package is missing. The Setup Wizard
+   then shows a red light at Input handling, with a button to the package.</li>
+</ol>
 <h2 id="the-demo-renders-pinkmagenta">The demo renders pink/magenta<a class="headerlink" href="#the-demo-renders-pinkmagenta" title="Permanent link">¶</a></h2>
 <p><strong>Symptom:</strong> The demo scene (or its props) shows pink/magenta materials.</p>
 <p><strong>Cause:</strong> The demo materials were generated for a different render pipeline
@@ -64,9 +80,11 @@ Assets</strong> manually. The Setup Wizard's demo-materials check flags this too
 <p><strong>Symptom:</strong> UI labels are invisible or render as empty squares.</p>
 <p><strong>Cause:</strong> The TMP Essential Resources are not imported in your project. The
 photo mode UI uses TextMeshPro.</p>
-<p><strong>Fix:</strong> Import them once via <strong>Window &gt; TextMeshPro &gt; Import TMP Essential
-Resources</strong>, or use the Setup Wizard's one-click fix (it checks TMP
-essentials). The demo builder imports them automatically.</p>
+<p><strong>Fix:</strong> Press <strong>Import</strong> in the Setup Wizard, or choose <strong>Window &gt; TextMeshPro &gt;
+Import TMP Essential Resources</strong>. If Unity shows the <strong>TMP Importer</strong> window, press
+<strong>Import TMP Essentials</strong> there. A demo build that you start in the editor imports
+them first and then goes on by itself. A build from the command line stops and says
+why; see <a href="../editor-tools/#in-a-fresh-project">In a fresh project</a>.</p>
 <h2 id="no-eventsystem-in-my-scene">No EventSystem in my scene<a class="headerlink" href="#no-eventsystem-in-my-scene" title="Permanent link">¶</a></h2>
 <p><strong>Symptom:</strong> You worry the UI needs an EventSystem your scene doesn't have.</p>
 <p><strong>Cause:</strong> UGUI input requires an EventSystem; not every game scene has one.</p>
@@ -157,16 +175,16 @@ Selective Color or Export Layers don't show.</p>
 <strong>Advanced Controls</strong> switch (Capture &gt; OPTIONS) is on, and it starts off.
 If the switch is missing too, the app either switched that row off or keeps
 the advanced controls locked from code (<code>Features.AdvancedUnlocked = false</code>).</p>
-<p><strong>Fix:</strong> Turn on Advanced Controls, or untick Advanced on those rows in the
+<p><strong>Fix:</strong> Turn on <strong>Advanced Controls</strong> on the Capture tab, or untick Advanced on those rows in the
 settings asset's FEATURES table so everyone sees them. See
 <a href="../feature-layout/">Feature Layout &amp; Advanced Controls</a>.</p>
 <h2 id="my-features-changes-dont-show-in-the-panel">My FEATURES changes don't show in the panel<a class="headerlink" href="#my-features-changes-dont-show-in-the-panel" title="Permanent link">¶</a></h2>
 <p><strong>Symptom:</strong> You switched rows off, renamed or moved them in the settings
 asset, but the panel looks the same, and the Console shows "This photo mode
-UI prefab was built before the feature layout".</p>
-<p><strong>Cause:</strong> The UI prefab has no feature tags (<code>PhotoModeFeatureTag</code>): it is
-an old copy built before the feature layout existed, or a panel you made by
-hand. Without tags the panel keeps every row at its built-in place and name.</p>
+UI prefab has no feature tags".</p>
+<p><strong>Cause:</strong> The UI prefab has no feature tags (<code>PhotoModeFeatureTag</code>), as in a
+panel you made by hand. Without tags the panel keeps every row at its built-in
+place and name.</p>
 <p><strong>Fix:</strong> Rebuild the UI prefab with <strong>Tools &gt; Photo Mode Pro &gt; Build Demo
 Assets</strong> (re-apply your own prefab edits afterwards). Also note that the
 controller reads the layout once per Play session: changes made during Play
@@ -331,7 +349,7 @@ where.</p>
 <a href="../pipelines/">Per-Pipeline Notes</a></p>
 <nav class="docs-pager" aria-label="Docs pages"><a class="prev" href="../../docs/faq/"><span class="dir">Previous</span>FAQ</a><a class="next" href="../../docs/changelog/"><span class="dir">Next</span>Changelog</a></nav>
   </main>
-  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#the-demo-renders-pinkmagenta">The demo renders pink/magenta</a></li><li class="h2"><a href="#textmeshpro-text-is-missing-or-shows-boxes">TextMeshPro text is missing or shows boxes</a></li><li class="h2"><a href="#no-eventsystem-in-my-scene">No EventSystem in my scene</a></li><li class="h2"><a href="#photo-mode-opens-but-the-game-keeps-running">Photo mode opens but the game keeps running</a></li><li class="h2"><a href="#audio-doesnt-resume-or-doesnt-pause-after-photo-mode">Audio doesn&#x27;t resume (or doesn&#x27;t pause) after photo mode</a></li><li class="h2"><a href="#gamepad-navigation-goes-dead-after-a-mouse-click">Gamepad navigation goes dead after a mouse click</a></li><li class="h2"><a href="#gamepad-right-stick-or-triggers-dont-work">Gamepad right stick or triggers don&#x27;t work</a></li><li class="h2"><a href="#focus-rings-are-cut-off-at-panel-edges">Focus rings are cut off at panel edges</a></li><li class="h2"><a href="#slider-changes-dont-show-in-hdrp">Slider changes don&#x27;t show in HDRP</a></li><li class="h2"><a href="#film-grain-looks-different-across-pipelines">Film grain looks different across pipelines</a></li><li class="h2"><a href="#pro-camera-histogram-curves-or-export-layers-are-missing">Pro Camera, Histogram, Curves or Export Layers are missing</a></li><li class="h2"><a href="#my-features-changes-dont-show-in-the-panel">My FEATURES changes don&#x27;t show in the panel</a></li><li class="h2"><a href="#effect-controls-are-missing-on-the-built-in-pipeline">Effect controls are missing on the Built-in pipeline</a></li><li class="h2"><a href="#the-transparent-bg-toggle-is-missing-on-hdrp">The Transparent BG toggle is missing on HDRP</a></li><li class="h2"><a href="#captured-png-has-ui-in-it">Captured PNG has UI in it</a></li><li class="h2"><a href="#a-4x-photo-takes-seconds-to-save">A 4x photo takes seconds to save</a></li><li class="h2"><a href="#bloom-or-motion-blur-is-missing-in-an-8k-photo">Bloom or motion blur is missing in an 8K photo</a></li><li class="h2"><a href="#the-blur-is-weaker-in-a-big-photo">The blur is weaker in a big photo</a></li><li class="h2"><a href="#the-decorate-tab-is-missing">The Decorate tab is missing</a></li><li class="h2"><a href="#a-rig-light-hardly-shows">A rig light hardly shows</a></li><li class="h2"><a href="#photo-mode-wont-exit-right-after-pressing-capture">Photo mode won&#x27;t exit right after pressing capture</a></li><li class="h2"><a href="#captures-look-slightly-different-from-the-on-screen-image">Captures look slightly different from the on-screen image</a></li><li class="h2"><a href="#player-jumps-when-photo-mode-closes">Player jumps when photo mode closes</a></li><li class="h2"><a href="#hint-chips-overlap-my-games-ui">Hint chips overlap my game&#x27;s UI</a></li><li class="h2"><a href="#hint-chips-show-the-wrong-keys-after-rebinding">Hint chips show the wrong keys after rebinding</a></li><li class="h2"><a href="#a-hotkey-does-nothing">A hotkey does nothing</a></li><li class="h2"><a href="#i-cant-find-a-camera-collision-toggle-in-the-ui">I can&#x27;t find a camera collision toggle in the UI</a></li><li class="h2"><a href="#my-forced-backend-override-is-ignored">My forced backend override is ignored</a></li><li class="h2"><a href="#the-profiler-shows-gc-allocations-while-photo-mode-is-open">The Profiler shows GC allocations while photo mode is open</a></li><li class="h2"><a href="#still-stuck">Still stuck?</a></li></ul></aside>
+  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#photo-mode-does-not-open">Photo mode does not open</a></li><li class="h2"><a href="#the-demo-renders-pinkmagenta">The demo renders pink/magenta</a></li><li class="h2"><a href="#textmeshpro-text-is-missing-or-shows-boxes">TextMeshPro text is missing or shows boxes</a></li><li class="h2"><a href="#no-eventsystem-in-my-scene">No EventSystem in my scene</a></li><li class="h2"><a href="#photo-mode-opens-but-the-game-keeps-running">Photo mode opens but the game keeps running</a></li><li class="h2"><a href="#audio-doesnt-resume-or-doesnt-pause-after-photo-mode">Audio doesn&#x27;t resume (or doesn&#x27;t pause) after photo mode</a></li><li class="h2"><a href="#gamepad-navigation-goes-dead-after-a-mouse-click">Gamepad navigation goes dead after a mouse click</a></li><li class="h2"><a href="#gamepad-right-stick-or-triggers-dont-work">Gamepad right stick or triggers don&#x27;t work</a></li><li class="h2"><a href="#focus-rings-are-cut-off-at-panel-edges">Focus rings are cut off at panel edges</a></li><li class="h2"><a href="#slider-changes-dont-show-in-hdrp">Slider changes don&#x27;t show in HDRP</a></li><li class="h2"><a href="#film-grain-looks-different-across-pipelines">Film grain looks different across pipelines</a></li><li class="h2"><a href="#pro-camera-histogram-curves-or-export-layers-are-missing">Pro Camera, Histogram, Curves or Export Layers are missing</a></li><li class="h2"><a href="#my-features-changes-dont-show-in-the-panel">My FEATURES changes don&#x27;t show in the panel</a></li><li class="h2"><a href="#effect-controls-are-missing-on-the-built-in-pipeline">Effect controls are missing on the Built-in pipeline</a></li><li class="h2"><a href="#the-transparent-bg-toggle-is-missing-on-hdrp">The Transparent BG toggle is missing on HDRP</a></li><li class="h2"><a href="#captured-png-has-ui-in-it">Captured PNG has UI in it</a></li><li class="h2"><a href="#a-4x-photo-takes-seconds-to-save">A 4x photo takes seconds to save</a></li><li class="h2"><a href="#bloom-or-motion-blur-is-missing-in-an-8k-photo">Bloom or motion blur is missing in an 8K photo</a></li><li class="h2"><a href="#the-blur-is-weaker-in-a-big-photo">The blur is weaker in a big photo</a></li><li class="h2"><a href="#the-decorate-tab-is-missing">The Decorate tab is missing</a></li><li class="h2"><a href="#a-rig-light-hardly-shows">A rig light hardly shows</a></li><li class="h2"><a href="#photo-mode-wont-exit-right-after-pressing-capture">Photo mode won&#x27;t exit right after pressing capture</a></li><li class="h2"><a href="#captures-look-slightly-different-from-the-on-screen-image">Captures look slightly different from the on-screen image</a></li><li class="h2"><a href="#player-jumps-when-photo-mode-closes">Player jumps when photo mode closes</a></li><li class="h2"><a href="#hint-chips-overlap-my-games-ui">Hint chips overlap my game&#x27;s UI</a></li><li class="h2"><a href="#hint-chips-show-the-wrong-keys-after-rebinding">Hint chips show the wrong keys after rebinding</a></li><li class="h2"><a href="#a-hotkey-does-nothing">A hotkey does nothing</a></li><li class="h2"><a href="#i-cant-find-a-camera-collision-toggle-in-the-ui">I can&#x27;t find a camera collision toggle in the UI</a></li><li class="h2"><a href="#my-forced-backend-override-is-ignored">My forced backend override is ignored</a></li><li class="h2"><a href="#the-profiler-shows-gc-allocations-while-photo-mode-is-open">The Profiler shows GC allocations while photo mode is open</a></li><li class="h2"><a href="#still-stuck">Still stuck?</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="wrap">
@@ -371,7 +389,7 @@ where.</p>
       </div>
     </div>
     <p class="fineprint">© <span data-year>2026</span> Dan Max · DanMaxPublishing.
-    Demo scene art and audio are CC0 (Quaternius, Kenney, Poly Haven, ambientCG,
+    Demo scene art and audio are CC0 (Quaternius, Kenney, ambientCG,
     OpenGameArt); full attributions ship in the package. This site loads no
     external resources and sets no cookies.</p>
   </div>

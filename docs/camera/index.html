@@ -52,6 +52,20 @@
 by a <code>FreeCameraController</code>. It runs on unscaled time (so it works while the game
 is frozen) and allocates nothing per frame.</p>
 <figure class="shot"><img src="../../assets/img/docs/camera-tab.webp" alt="The Camera tab: Fly and Orbit, FOV, Roll, Speed, Guides, Horizon Level, Highlight Warning and the ANIMATION target" width="737" height="560" loading="lazy" decoding="async" data-lightbox data-caption="The Camera tab with Advanced Controls off. Turned on, they add Pro Camera, Histogram and Focus Highlight."><figcaption>The Camera tab with Advanced Controls off. Turned on, they add Pro Camera, Histogram and Focus Highlight.</figcaption></figure>
+<h2 id="frame-a-first-shot">Frame a first shot<a class="headerlink" href="#frame-a-first-shot" title="Permanent link">¶</a></h2>
+<ol>
+<li>Open photo mode. It starts on the <strong>Camera</strong> tab.</li>
+<li>Hold the right mouse button and move the mouse to look. Fly with <strong>WASD</strong>.</li>
+<li>Put your subject in the middle of the picture and press <strong>ORBIT</strong>.</li>
+<li>Hold the right mouse button and move the mouse. The camera now circles the
+   subject.</li>
+<li>Turn the mouse wheel to zoom.</li>
+<li>Step <strong>GUIDES</strong> to THIRDS and place the subject where two lines cross. The
+   lines are never in the photo.</li>
+<li>Press <strong>P</strong>.</li>
+</ol>
+<p><strong>The camera stops in mid-air?</strong> It has reached the distance limit, 15 m by default.
+See <a href="#limits-sphere-clamp-and-collision">Limits</a>.</p>
 <h2 id="fly-vs-orbit">Fly vs orbit<a class="headerlink" href="#fly-vs-orbit" title="Permanent link">¶</a></h2>
 <div class="table-scroll"><table>
 <thead>
@@ -227,7 +241,7 @@ snapping. Smoothing is a rate: a higher value is snappier, a low value such as
 <a href="../capture/">Capture</a> · <a href="../events-and-api/">Events &amp; Scripting</a></p>
 <nav class="docs-pager" aria-label="Docs pages"><a class="prev" href="../../docs/editor-tools/"><span class="dir">Previous</span>Editor Tools</a><a class="next" href="../../docs/framing-aids/"><span class="dir">Next</span>Framing Aids</a></nav>
   </main>
-  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#fly-vs-orbit">Fly vs orbit</a></li><li class="h2"><a href="#controls">Controls</a></li><li class="h2"><a href="#composition-aids">Composition aids</a></li><li class="h2"><a href="#pro-camera-and-animation">Pro Camera and ANIMATION</a></li><li class="h2"><a href="#limits-sphere-clamp-and-collision">Limits: sphere clamp and collision</a></li><li class="h2"><a href="#driving-the-camera-from-script">Driving the camera from script</a></li></ul></aside>
+  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#frame-a-first-shot">Frame a first shot</a></li><li class="h2"><a href="#fly-vs-orbit">Fly vs orbit</a></li><li class="h2"><a href="#controls">Controls</a></li><li class="h2"><a href="#composition-aids">Composition aids</a></li><li class="h2"><a href="#pro-camera-and-animation">Pro Camera and ANIMATION</a></li><li class="h2"><a href="#limits-sphere-clamp-and-collision">Limits: sphere clamp and collision</a></li><li class="h2"><a href="#driving-the-camera-from-script">Driving the camera from script</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="wrap">
@@ -267,7 +281,7 @@ snapping. Smoothing is a rate: a higher value is snappier, a low value such as
       </div>
     </div>
     <p class="fineprint">© <span data-year>2026</span> Dan Max · DanMaxPublishing.
-    Demo scene art and audio are CC0 (Quaternius, Kenney, Poly Haven, ambientCG,
+    Demo scene art and audio are CC0 (Quaternius, Kenney, ambientCG,
     OpenGameArt); full attributions ship in the package. This site loads no
     external resources and sets no cookies.</p>
   </div>

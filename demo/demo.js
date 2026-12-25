@@ -43,7 +43,7 @@
     productName: "Photo Mode Pro Demo",
     // Tracks the version the deployed Build/ binaries were built from,
     // not the docs version — update only alongside a rebuilt player.
-    productVersion: "1.2.1",
+    productVersion: "1.0.0",
     // The first touch on a touch laptop is no "user gesture" yet, so the browser
     // refuses the cursor lock once. The demo plays on without it; without this
     // handler the loader shows an alert box about it.

@@ -167,6 +167,7 @@ firing one-shots while <code>IsActive</code>.</p>
 </div>
 <p>The mixer-snapshot pattern with <code>None</code>:</p>
 <div class="codehilite"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">PhotoModePro</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">UnityEngine</span><span class="p">;</span>
 <span class="k">using</span><span class="w"> </span><span class="nn">UnityEngine.Audio</span><span class="p">;</span>
 
 <span class="na">[SerializeField]</span><span class="w"> </span><span class="n">AudioMixerSnapshot</span><span class="w"> </span><span class="n">pausedSnapshot</span><span class="p">;</span>
@@ -196,6 +197,7 @@ demo's campfire does exactly that.</p>
 <p>Treat photo mode as one more state your game can be in, owned by your state
 machine:</p>
 <div class="codehilite"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">PhotoModePro</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">UnityEngine</span><span class="p">;</span>
 
 <span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">GameStateMachine</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MonoBehaviour</span>
 <span class="p">{</span>
@@ -280,7 +282,7 @@ machine:</p>
       </div>
     </div>
     <p class="fineprint">© <span data-year>2026</span> Dan Max · DanMaxPublishing.
-    Demo scene art and audio are CC0 (Quaternius, Kenney, Poly Haven, ambientCG,
+    Demo scene art and audio are CC0 (Quaternius, Kenney, ambientCG,
     OpenGameArt); full attributions ship in the package. This site loads no
     external resources and sets no cookies.</p>
   </div>

@@ -66,7 +66,7 @@ delete</em>, so the gallery (and your saved looks) survive page reloads.</p>
   zips for very large selections, so no single archive risks running the
   browser out of memory; the button then reads <strong>GET PART 2/N</strong>, one press
   per part).</li>
-<li><strong>Multi-select</strong>: press SELECT, or hold any thumbnail for 0.6 seconds, then click to tick more photos; Esc, CANCEL or unticking
+<li><strong>Multi-select</strong>: press SELECT, or hold any thumbnail for 0.6 seconds, then click or tap to tick more photos; Esc, CANCEL or unticking
   the last photo leaves selection mode.</li>
 </ul>
 <p>What changes compared to desktop:</p>
@@ -105,6 +105,10 @@ delete</em>, so the gallery (and your saved looks) survive page reloads.</p>
   leaves photo mode. The <strong>eye</strong> hides the UI; it stays, dimmed, and a second
   tap brings the UI back. They step aside for the side panel and for the
   handles of a selected sticker, and they are never in a photo.</li>
+<li><strong>CANCEL</strong> stands in that corner instead while a <a href="../tiled-capture/">large photo</a>
+  is taken. It stops the photo, as Esc does, and nothing is saved.</li>
+<li><strong>In the full-size viewer</strong> of the <a href="../gallery/">Gallery</a>, a phone in portrait shows
+  the file name in a row of its own over the buttons.</li>
 </ul>
 <p>If your game has its own button for either, switch ours off on the settings
 asset under <strong>Bindings</strong>: <strong>Touch close button</strong>
@@ -112,9 +116,18 @@ asset under <strong>Bindings</strong>: <strong>Touch close button</strong>
 (<code>PhotoModeSettings.ShowTouchHideButton</code>). Without the hide button, a UI that
 your code hides needs your code to show it again.</p>
 <figure class="shot"><img src="../../assets/img/docs/mobile-portrait.webp" alt="The Camera, Light and Gallery tabs in the portrait layout, each with the panel docked over the toolbar" width="996" height="560" loading="lazy" decoding="async" data-lightbox data-caption="Three tabs in the portrait layout for touch screens."><figcaption>Three tabs in the portrait layout for touch screens.</figcaption></figure>
-<p>Phones have no F key, so give your players a button that opens photo mode. Call
-<code>PhotoModeController.Instance.EnterPhotoMode()</code> from it, as the demo's <strong>PHOTO</strong>
-button does. See
+<p>Phones have no F key, so give your players a button that opens photo mode, as the
+demo does with its <strong>PHOTO</strong> button:</p>
+<ol>
+<li>Add a button to your HUD canvas.</li>
+<li>In the button's <strong>On Click ()</strong> list, press <strong>+</strong> and drag the <code>PhotoModePro</code> object
+   from the Hierarchy into the slot.</li>
+<li>Choose <strong>PhotoModeController → EnterPhotoMode ()</strong> as the function.</li>
+<li>Add the HUD canvas to <strong>Game Ui Canvases</strong> on the controller, so the button hides
+   while photo mode is open.</li>
+<li>Build to a phone and tap the button. Photo mode opens.</li>
+</ol>
+<p>From your own code, call <code>PhotoModeController.Instance.EnterPhotoMode()</code>; see
 <a href="../events-and-api/#enter-exit-from-a-pause-menu">Events &amp; Scripting</a>.</p>
 <p>On narrow or portrait screens the <a href="../controls/#the-hint-bar">hint bar</a> hides, and
 in portrait the side panel becomes a sheet at the bottom so the picture stays
@@ -131,8 +144,8 @@ button on mobile. If you need one, build it on
 <code>PhotoModeController.OnPhotoCaptured</code>, which hands over each capture's file
 path for a native share plugin.</p>
 <h2 id="2d-orthographic-games">2D / orthographic games<a class="headerlink" href="#2d-orthographic-games" title="Permanent link">¶</a></h2>
-<p>When photo mode opens on an orthographic camera it adapts automatically —
-there is nothing to configure:</p>
+<p>When photo mode opens on an orthographic camera it adapts automatically.
+There is nothing to configure:</p>
 <figure class="shot"><img src="../../assets/img/docs/photo-mode-2d.webp" alt="Photo mode in the 2D demo scene, with Zoom at the top of the Camera tab" width="996" height="560" loading="lazy" decoding="async" data-lightbox data-caption="The 2D demo scene. Zoom takes the place of FOV, and Fly and Orbit are gone."><figcaption>The 2D demo scene. Zoom takes the place of FOV, and Fly and Orbit are gone.</figcaption></figure>
 <ul>
 <li><strong>Pan instead of fly.</strong> Move input pans the image plane; pan speed tracks
@@ -204,7 +217,7 @@ Sun) works there too.</p>
       </div>
     </div>
     <p class="fineprint">© <span data-year>2026</span> Dan Max · DanMaxPublishing.
-    Demo scene art and audio are CC0 (Quaternius, Kenney, Poly Haven, ambientCG,
+    Demo scene art and audio are CC0 (Quaternius, Kenney, ambientCG,
     OpenGameArt); full attributions ship in the package. This site loads no
     external resources and sets no cookies.</p>
   </div>

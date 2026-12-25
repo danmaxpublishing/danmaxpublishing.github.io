@@ -117,8 +117,17 @@ so your scripts keep working. The full list is at the
 <a href="#built-in-ids">end of this page</a>.</p>
 </div>
 <h2 id="edit-the-layout-in-the-inspector">Edit the layout in the Inspector<a class="headerlink" href="#edit-the-layout-in-the-inspector" title="Permanent link">¶</a></h2>
-<p>Select your <a href="../settings/"><code>PhotoModeSettings</code> asset</a>. The <strong>FEATURES</strong> table shows the tree:
-tabs, the sections in each tab, the rows in each section.</p>
+<p>Try it with one tab:</p>
+<ol>
+<li>Select <a href="../settings/#make-your-own-copy-first">your settings asset</a>.</li>
+<li>Open its <strong>Features</strong> group. It holds the FEATURES table.</li>
+<li>Untick <strong>On</strong> beside <strong>Decorate</strong>.</li>
+<li>Press Play and open photo mode. The toolbar has six tabs, and Decorate is gone.</li>
+</ol>
+<p><strong>Decorate is still there?</strong> Check that this asset is the one in <strong>Settings</strong> on your
+<code>PhotoModeController</code>. If it is, see
+<a href="../troubleshooting/#my-features-changes-dont-show-in-the-panel">My FEATURES changes don't show in the panel</a>.</p>
+<p>The table shows the tree: tabs, the sections in each tab, the rows in each section.</p>
 <ul>
 <li>Tick or untick <strong>On</strong> to keep or remove a tab, section or row.</li>
 <li>Tick <strong>Advanced</strong> to show it only while the advanced controls are on.</li>
@@ -676,7 +685,7 @@ asset's layout. Call <code>NotifyChanged()</code> after you change a rule of you
 </table></div>
 <p><code>PhotoModeUIController</code> adds <code>ActiveCategoryId</code>, <code>SetCategory(tabId)</code>,
 <code>GetCategoryIndex(tabId)</code>, <code>GetCategoryId(index)</code> and <code>RefreshFeatures()</code>.
-Every member is in the API reference.</p>
+Every public member has an XML comment, so your code editor shows what it does.</p>
 <h2 id="built-in-ids">Built-in ids<a class="headerlink" href="#built-in-ids" title="Permanent link">¶</a></h2>
 <p>Generated from <code>PhotoModeFeatureCatalog</code>. <strong>Advanced</strong> marks what is advanced
 by default; <strong>caption</strong> marks rows with a built-in caption.</p>
@@ -1619,7 +1628,7 @@ by default; <strong>caption</strong> marks rows with a built-in caption.</p>
       </div>
     </div>
     <p class="fineprint">© <span data-year>2026</span> Dan Max · DanMaxPublishing.
-    Demo scene art and audio are CC0 (Quaternius, Kenney, Poly Haven, ambientCG,
+    Demo scene art and audio are CC0 (Quaternius, Kenney, ambientCG,
     OpenGameArt); full attributions ship in the package. This site loads no
     external resources and sets no cookies.</p>
   </div>

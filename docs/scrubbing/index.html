@@ -55,6 +55,19 @@ and the ANIMATION rows step any of them to an exact frame: catch the apex of
 a jump, the crack of an impact, the exact blink you want. In code this is the
 scrubber (<code>PhotoModeController.Scrubber</code>).</p>
 <figure class="shot"><img src="../../assets/img/docs/animation-section.webp" alt="The ANIMATION section with the adventurer as the target, stopped in the middle of a jump" width="996" height="560" loading="lazy" decoding="async" data-lightbox data-caption="The adventurer picked as the target, held in mid-jump with the Frame slider."><figcaption>The adventurer picked as the target, held in mid-jump with the Frame slider.</figcaption></figure>
+<h2 id="pick-the-moment">Pick the moment<a class="headerlink" href="#pick-the-moment" title="Permanent link">¶</a></h2>
+<ol>
+<li>Open photo mode while something moves, for example in the middle of a jump.</li>
+<li>On the <strong>Camera</strong> tab, go down to <strong>ANIMATION</strong>.</li>
+<li>Click the right end of <strong>TARGET</strong> until it shows your character's name. The
+   <strong>Frame</strong> slider appears.</li>
+<li>Move <strong>Frame</strong>. The character goes through its animation while the rest of the
+   scene stands still.</li>
+<li>Press <strong>P</strong>.</li>
+</ol>
+<p><strong>Your character is not among the targets, or only part of it moves?</strong> See
+<a href="#limitations">Limitations</a>.</p>
+<h2 id="the-two-rows">The two rows<a class="headerlink" href="#the-two-rows" title="Permanent link">¶</a></h2>
 <ul>
 <li><strong>TARGET</strong> cycles NONE, then each animated thing in the scene, then NONE
   again (a right-click steps back). With a target picked it reads, for example,
@@ -105,7 +118,7 @@ through an event frame does not fire footstep sounds or gameplay callbacks.</p>
 <a href="../integrations/#audio">Integrations</a> · <a href="../events-and-api/">Events &amp; Scripting</a></p>
 <nav class="docs-pager" aria-label="Docs pages"><a class="prev" href="../../docs/physical-camera/"><span class="dir">Previous</span>Pro Camera</a><a class="next" href="../../docs/relighting/"><span class="dir">Next</span>Runtime Relighting</a></nav>
   </main>
-  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#what-the-freeze-covers">What the freeze covers</a></li><li class="h2"><a href="#what-restores-on-exit">What restores on exit</a></li><li class="h2"><a href="#limitations">Limitations</a></li></ul></aside>
+  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#pick-the-moment">Pick the moment</a></li><li class="h2"><a href="#the-two-rows">The two rows</a></li><li class="h2"><a href="#what-the-freeze-covers">What the freeze covers</a></li><li class="h2"><a href="#what-restores-on-exit">What restores on exit</a></li><li class="h2"><a href="#limitations">Limitations</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="wrap">
@@ -145,7 +158,7 @@ through an event frame does not fire footstep sounds or gameplay callbacks.</p>
       </div>
     </div>
     <p class="fineprint">© <span data-year>2026</span> Dan Max · DanMaxPublishing.
-    Demo scene art and audio are CC0 (Quaternius, Kenney, Poly Haven, ambientCG,
+    Demo scene art and audio are CC0 (Quaternius, Kenney, ambientCG,
     OpenGameArt); full attributions ship in the package. This site loads no
     external resources and sets no cookies.</p>
   </div>

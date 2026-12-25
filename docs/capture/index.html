@@ -6,10 +6,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action https://buttondown.com; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Capture · Photo Mode Pro Documentation</title>
-<meta name="description" content="Press P (keyboard), X / Square (gamepad) or the SNAP button, or call PhotoModeController.CapturePhoto() from script. The UI hides itself for the shot, the…">
+<meta name="description" content="Take a photo of what the camera sees and save it as a PNG file.">
 <link rel="canonical" href="https://danmaxpublishing.github.io/docs/capture/">
 <meta property="og:title" content="Capture · Photo Mode Pro Documentation">
-<meta property="og:description" content="Press P (keyboard), X / Square (gamepad) or the SNAP button, or call PhotoModeController.CapturePhoto() from script. The UI hides itself for the shot, the…">
+<meta property="og:description" content="Take a photo of what the camera sees and save it as a PNG file.">
 <meta property="og:url" content="https://danmaxpublishing.github.io/docs/capture/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="DanMaxPublishing">
@@ -48,8 +48,17 @@
     <p class="crumbs"><a href="../../">Home</a> / <a href="../../docs/">Docs</a> / Photo mode tabs</p>
     <h1>Capture</h1>
 
-<p>Press <strong>P</strong> (keyboard), <strong>X / Square</strong> (gamepad) or the <strong>SNAP</strong> button, or call
-<code>PhotoModeController.CapturePhoto()</code> from script. The UI hides itself for the
+<p>Take a photo of what the camera sees and save it as a PNG file.</p>
+<ol>
+<li>Frame the shot in photo mode.</li>
+<li>Press <strong>P</strong>, <strong>X / Square</strong> on a gamepad, or the <strong>SNAP</strong> button. The screen
+   flashes and a small picture of the photo slides in at the bottom right.</li>
+<li>Click that picture. The folder with the photo opens.</li>
+</ol>
+<p><strong>Your HUD is in the photo, or a setting seems ignored?</strong> See
+<a href="../troubleshooting/#captured-png-has-ui-in-it">Troubleshooting</a>.</p>
+<p>A script takes a photo with
+<code>PhotoModeController.CapturePhoto()</code>. The UI hides itself for the
 shot, the frame is rendered offscreen, encoded to PNG and saved to disk, and a
 thumbnail toast confirms it. The toast shows the photo with its own shape
 (wide, tall or square) and the file name first, and adds one line per caveat
@@ -280,7 +289,7 @@ Inspector wiring. <code>IsCapturing</code> is true while a capture is in flight.
       </div>
     </div>
     <p class="fineprint">© <span data-year>2026</span> Dan Max · DanMaxPublishing.
-    Demo scene art and audio are CC0 (Quaternius, Kenney, Poly Haven, ambientCG,
+    Demo scene art and audio are CC0 (Quaternius, Kenney, ambientCG,
     OpenGameArt); full attributions ship in the package. This site loads no
     external resources and sets no cookies.</p>
   </div>

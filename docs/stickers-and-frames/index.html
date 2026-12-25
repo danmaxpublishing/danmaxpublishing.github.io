@@ -54,6 +54,19 @@ in <a href="../tiled-capture/">LARGE SIZES</a> up to 32K. The shipped pack has <
 (16 emotes, 12 shapes and badges, 8 speech bubbles, 8 props, 4 seasonal) and
 <strong>12 frames</strong> (clean borders, film and instant looks, ornate, textured).</p>
 <figure class="shot"><img src="../../assets/img/docs/decorate-tab.webp" alt="The Decorate tab with five stickers and a white frame on the picture, and handles around the selected sticker" width="996" height="560" loading="lazy" decoding="async" data-lightbox data-caption="Five stickers and a white frame. The selected sticker has a rotate handle on top, a scale handle at its corner and an × that removes it."><figcaption>Five stickers and a white frame. The selected sticker has a rotate handle on top, a scale handle at its corner and an × that removes it.</figcaption></figure>
+<h2 id="decorate-a-photo">Decorate a photo<a class="headerlink" href="#decorate-a-photo" title="Permanent link">¶</a></h2>
+<ol>
+<li>Open the <strong>Decorate</strong> tab.</li>
+<li>Click a sticker. It lands in the middle of the picture, selected, with handles
+   around it.</li>
+<li>Drag it where you want it.</li>
+<li>Drag the corner handle to make it bigger or smaller, and the handle on top to
+   turn it.</li>
+<li>Scroll down and click a frame. It goes around the whole picture.</li>
+<li>Press <strong>P</strong>. The stickers and the frame are in the photo.</li>
+</ol>
+<p><strong>No Decorate tab?</strong> See
+<a href="../troubleshooting/#the-decorate-tab-is-missing">The Decorate tab is missing</a>.</p>
 <h2 id="place-and-edit">Place and edit<a class="headerlink" href="#place-and-edit" title="Permanent link">¶</a></h2>
 <ul>
 <li><strong>Place</strong>: click a sticker in the browser to drop it at image center,
@@ -107,7 +120,7 @@ in <a href="../tiled-capture/">LARGE SIZES</a> up to 32K. The shipped pack has <
   two-finger twist rotates it. The handles work as a fallback, and the
   portrait layout keeps working.</li>
 <li><strong>Clear All</strong>: removes every sticker and the frame in one two-step
-  confirm (same 3.5-second arm-and-confirm as every destructive control; the
+  confirm, like every other red button (the
   armed chip reads CLEAR? · 4s and counts down; while it is armed it widens
   over the PEEK chip, which comes back when the confirm ends).</li>
 <li><strong>Hide UI</strong>: with the UI hidden (H) the stickers stay on the preview but
@@ -137,7 +150,7 @@ editing.</p>
 <h2 id="add-your-own-stickers-and-frames">Add your own stickers and frames<a class="headerlink" href="#add-your-own-stickers-and-frames" title="Permanent link">¶</a></h2>
 <p>The Decorate content is an ordinary catalog asset
 (<code>Content/Decor/PhotoModeDecorCatalog.asset</code>) referencing plain PNG textures,
-and the browser builds itself from whatever the catalog holds — extending it
+and the browser builds itself from whatever the catalog holds. Extending it
 needs no UI work:</p>
 <ol>
 <li><strong>Put PNGs in the content folders</strong>: straight-alpha PNGs under
@@ -151,12 +164,14 @@ needs no UI work:</p>
    Frame 9-slice insets and display names come from
    <code>Content/Decor/decor_manifest.json</code>; a frame without a manifest entry gets
    a safe default inset (a quarter of its smaller dimension).</li>
-<li><strong>Or edit the catalog by hand</strong>: the asset's inspector exposes the entry
-   list (id, display name, category, texture, frame insets, edge mode) for
-   one-off additions. Ids must stay unique and stable: saved layouts, looks
-   and photo sidecars reference them, and an id that disappears is skipped
-   with a logged notice rather than an error.</li>
+<li><strong>Look at the result</strong>: press Play, open photo mode and go to the Decorate tab.
+   Your sticker is in its category.</li>
 </ol>
+<p>You can also skip the folders and <strong>edit the catalog by hand</strong>: the asset's inspector exposes the entry
+list (id, display name, category, texture, frame insets, edge mode) for
+one-off additions. Ids must stay unique and stable: saved layouts, looks
+and photo sidecars reference them, and an id that disappears is skipped
+with a logged notice rather than an error.</p>
 <p>The catalog also stores the proportions of each art file, so a sticker keeps
 its shape whatever size Unity imports it at. That holds for entries you add by
 hand too.</p>
@@ -188,7 +203,7 @@ its catalog id while photo mode is open:</p>
 <a href="../settings/#decorate">Settings Inspector</a></p>
 <nav class="docs-pager" aria-label="Docs pages"><a class="prev" href="../../docs/luts-and-looks/"><span class="dir">Previous</span>Filters &amp; Looks</a><a class="next" href="../../docs/capture/"><span class="dir">Next</span>Capture</a></nav>
   </main>
-  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#place-and-edit">Place and edit</a></li><li class="h2"><a href="#what-is-kept">What is kept</a></li><li class="h2"><a href="#add-your-own-stickers-and-frames">Add your own stickers and frames</a></li><li class="h2"><a href="#from-script">From script</a></li></ul></aside>
+  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#decorate-a-photo">Decorate a photo</a></li><li class="h2"><a href="#place-and-edit">Place and edit</a></li><li class="h2"><a href="#what-is-kept">What is kept</a></li><li class="h2"><a href="#add-your-own-stickers-and-frames">Add your own stickers and frames</a></li><li class="h2"><a href="#from-script">From script</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="wrap">
@@ -228,7 +243,7 @@ its catalog id while photo mode is open:</p>
       </div>
     </div>
     <p class="fineprint">© <span data-year>2026</span> Dan Max · DanMaxPublishing.
-    Demo scene art and audio are CC0 (Quaternius, Kenney, Poly Haven, ambientCG,
+    Demo scene art and audio are CC0 (Quaternius, Kenney, ambientCG,
     OpenGameArt); full attributions ship in the package. This site loads no
     external resources and sets no cookies.</p>
   </div>

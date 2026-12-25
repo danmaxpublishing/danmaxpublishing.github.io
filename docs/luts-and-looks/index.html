@@ -6,10 +6,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action https://buttondown.com; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Filters &amp; Looks · Photo Mode Pro Documentation</title>
-<meta name="description" content="The FILTERS section at the bottom of the Presets tab has 24 filters. The FILTER stepper walks through them and NONE, and Filter Amount sets the strength. A…">
+<meta name="description" content="Give the picture a color style with one of 24 filters, add filters of your own, and let players save a whole look to use again.">
 <link rel="canonical" href="https://danmaxpublishing.github.io/docs/luts-and-looks/">
 <meta property="og:title" content="Filters &amp; Looks · Photo Mode Pro Documentation">
-<meta property="og:description" content="The FILTERS section at the bottom of the Presets tab has 24 filters. The FILTER stepper walks through them and NONE, and Filter Amount sets the strength. A…">
+<meta property="og:description" content="Give the picture a color style with one of 24 filters, add filters of your own, and let players save a whole look to use again.">
 <meta property="og:url" content="https://danmaxpublishing.github.io/docs/luts-and-looks/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="DanMaxPublishing">
@@ -48,6 +48,8 @@
     <p class="crumbs"><a href="../../">Home</a> / <a href="../../docs/">Docs</a> / Photo mode tabs</p>
     <h1>Filters &amp; Looks</h1>
 
+<p>Give the picture a color style with one of 24 filters, add filters of your own, and
+let players save a whole look to use again.</p>
 <h2 id="the-24-built-in-filters">The 24 built-in filters<a class="headerlink" href="#the-24-built-in-filters" title="Permanent link">¶</a></h2>
 <p>The <strong>FILTERS</strong> section at the bottom of the <a href="../presets/">Presets tab</a> has 24
 filters. The FILTER stepper walks through them and NONE, and <strong>Filter Amount</strong>
@@ -61,18 +63,33 @@ Teal &amp; Orange, Golden Hour, Arctic, Bleach Bypass, Noir Contrast, Silver Scr
 filter is an adjustment recipe baked through the package's own grade pipeline
 into a 33³ LUT at build time.</p>
 <h2 id="your-own-filters">Your own filters<a class="headerlink" href="#your-own-filters" title="Permanent link">¶</a></h2>
-<p>Create <em>Assets → Create → Photo Mode Pro → LUT Filter</em> and assign any LUT
-strip texture (width = size², height = size). Add the asset to the
-controller's <strong>Lut Filters</strong> list (the built-in 24 are already there) and it
-joins the Filter cycle. A strip of any other size (for example 200x16) is
-left out of the cycle, and the filter asset's Inspector shows a warning with
-the size it found. The package reads LUT strip textures only: there is no import
-or export of <code>.cube</code> files.</p>
+<p>You need a LUT strip: a texture whose width is its height times its height, such as
+1024x32 or 1089x33. The height can be 2 to 65.</p>
+<ol>
+<li>Put the strip into your project and select it.</li>
+<li>In its import settings, set sRGB on, <strong>Non-Power of 2</strong> to <strong>None</strong>, <strong>Filter
+   Mode</strong> to <strong>Bilinear</strong> and <strong>Compression</strong> to <strong>None</strong>. Press <strong>Apply</strong>.</li>
+<li>Create a filter with <strong>Assets → Create → Photo Mode Pro → LUT Filter</strong>.</li>
+<li>Type the name players see into <strong>Display Name</strong> and assign the strip to <strong>Strip
+   Texture</strong>.</li>
+<li>Add the asset to <strong>Lut Filters</strong> on your <code>PhotoModeController</code>. The built-in 24
+   are already in that list.</li>
+<li>Press Play, open photo mode and go to the Presets tab. Step <strong>FILTER</strong> back once
+   from NONE: your filter is the last one.</li>
+</ol>
+<p><strong>The filter is not in the list?</strong> Select the filter asset. When the strip has a size
+that does not work, its Inspector shows a warning with the size it found. The usual
+cause is <strong>Non-Power of 2</strong>, which resizes a strip such as 1089x33 on import.</p>
 <p>The strip holds display colours: the colour a pixel shows on screen picks the
-entry, and the entry is the colour it shows with the filter. Import the
-texture with sRGB on, Bilinear filtering and no compression. Each filter
-keeps the picture's brightness about where its recipe puts it.</p>
+entry, and the entry is the colour it shows with the filter. The package reads strip
+textures only. It does not read or write <code>.cube</code> files.</p>
 <h2 id="my-looks-runtime-user-presets">My Looks (runtime user presets)<a class="headerlink" href="#my-looks-runtime-user-presets" title="Permanent link">¶</a></h2>
+<ol>
+<li>Set up the picture: effects, a filter, lights, stickers.</li>
+<li>On the <strong>Presets</strong> tab press <strong>SAVE LOOK</strong>. The <strong>LOOK</strong> stepper shows the new
+   look, for example Look 1.</li>
+<li>Later, step <strong>LOOK</strong> to it and press <strong>APPLY</strong>.</li>
+</ol>
 <p>Players can save their own looks, apply them again and delete them on the
 <a href="../presets/">Presets tab</a>. A look holds the effects, the filter, the
 <a href="../relighting/">rig lights</a> with the scene and ambient levels, and the
@@ -140,7 +157,7 @@ confirm ends.</p>
       </div>
     </div>
     <p class="fineprint">© <span data-year>2026</span> Dan Max · DanMaxPublishing.
-    Demo scene art and audio are CC0 (Quaternius, Kenney, Poly Haven, ambientCG,
+    Demo scene art and audio are CC0 (Quaternius, Kenney, ambientCG,
     OpenGameArt); full attributions ship in the package. This site loads no
     external resources and sets no cookies.</p>
   </div>

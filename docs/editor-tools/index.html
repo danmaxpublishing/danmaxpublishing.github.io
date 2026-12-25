@@ -117,11 +117,11 @@ that says what it found:</p>
 </tr>
 <tr>
 <td>Effects backend</td>
-<td>Which effects you get, and whether Post Processing Stack v2 is there on Built-in</td>
+<td>Which effects you get, and whether Post Processing Stack v2 is there on Built-in. <strong>Open Packages</strong> shows the package to install.</td>
 </tr>
 <tr>
 <td>Input handling</td>
-<td>The new Input System, the legacy Input Manager, or both</td>
+<td>The new Input System, the legacy Input Manager, or both. <strong>Open Packages</strong> shows the Input System when it is missing.</td>
 </tr>
 <tr>
 <td>Cinemachine</td>
@@ -151,7 +151,22 @@ where you say:</p>
 <span class="se"> </span> -executeMethod PhotoModePro.Editor.PhotoModeSelfTest.Run <span class="se">^</span>
 <span class="se"> </span> -photomode-selftest-out TestResults/selftest.json
 </code></pre></div>
-<p>Attach that file when you <a href="https://danmaxpublishing.github.io/support/">report a bug</a>.</p>
+<h3 id="in-a-fresh-project">In a fresh project<a class="headerlink" href="#in-a-fresh-project" title="Permanent link">¶</a></h3>
+<p>The self-test reports a failure while the project has no TextMesh Pro essentials. A
+demo build from the command line builds nothing without them and says why in the log.</p>
+<p>The simplest way is to import them once in the editor and keep the <code>Assets/TextMesh Pro</code>
+folder in version control. Then every build server has them.</p>
+<p>Without that, import them in a start of their own, before the self-test or the demo
+build:</p>
+<div class="codehilite"><pre><span></span><code>Unity -batchmode -quit -projectPath . <span class="se">^</span>
+<span class="se"> </span> -importPackage <span class="s2">&quot;&lt;path&gt;/Package Resources/TMP Essential Resources.unitypackage&quot;</span>
+</code></pre></div>
+<p><code>&lt;path&gt;</code> is the folder of the package that holds TextMesh Pro, under
+<code>Library/PackageCache</code>: <code>com.unity.ugui@...</code> from Unity 2023.2 on, and
+<code>com.unity.textmeshpro@...</code> before that. The folder is there after the project has been
+opened once.</p>
+<h3 id="the-report">The report<a class="headerlink" href="#the-report" title="Permanent link">¶</a></h3>
+<p>Attach <code>PhotoModeSelfTest.json</code> when you <a href="https://danmaxpublishing.github.io/support/">report a bug</a>.</p>
 <h2 id="create-menu">Create menu<a class="headerlink" href="#create-menu" title="Permanent link">¶</a></h2>
 <p><strong>Assets &gt; Create &gt; Photo Mode Pro</strong> makes the assets you can add of your own:</p>
 <div class="table-scroll"><table>
@@ -208,7 +223,7 @@ their values. Keep your own UI prefab and theme as copies outside
 <a href="../troubleshooting/">Troubleshooting</a></p>
 <nav class="docs-pager" aria-label="Docs pages"><a class="prev" href="../../docs/theming/"><span class="dir">Previous</span>Theming the UI</a><a class="next" href="../../docs/camera/"><span class="dir">Next</span>Camera</a></nav>
   </main>
-  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#the-setup-wizard">The Setup Wizard</a></li><li class="h2"><a href="#the-self-test">The self-test</a></li><li class="h2"><a href="#create-menu">Create menu</a></li></ul></aside>
+  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#the-setup-wizard">The Setup Wizard</a></li><li class="h2"><a href="#the-self-test">The self-test</a></li><li class="h3"><a href="#in-a-fresh-project">In a fresh project</a></li><li class="h3"><a href="#the-report">The report</a></li><li class="h2"><a href="#create-menu">Create menu</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="wrap">
@@ -248,7 +263,7 @@ their values. Keep your own UI prefab and theme as copies outside
       </div>
     </div>
     <p class="fineprint">© <span data-year>2026</span> Dan Max · DanMaxPublishing.
-    Demo scene art and audio are CC0 (Quaternius, Kenney, Poly Haven, ambientCG,
+    Demo scene art and audio are CC0 (Quaternius, Kenney, ambientCG,
     OpenGameArt); full attributions ship in the package. This site loads no
     external resources and sets no cookies.</p>
   </div>

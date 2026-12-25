@@ -55,8 +55,15 @@ memory. In code this is tiled capture (<code>PhotoModeController.CaptureLargePho
 <code>PhotoModeTiledCapture</code>).</p>
 <figure class="shot"><img src="../../assets/img/docs/large-sizes.webp" alt="The LARGE SIZES buttons SNAP 8K, SNAP 16K and SNAP 32K, with the photo sizes under them" width="1000" height="413" loading="lazy" decoding="async" data-lightbox data-caption="LARGE SIZES in a 16:9 view. The caption shows the exact size of each photo."><figcaption>LARGE SIZES in a 16:9 view. The caption shows the exact size of each photo.</figcaption></figure>
 <h2 id="take-one">Take one<a class="headerlink" href="#take-one" title="Permanent link">¶</a></h2>
-<p>Press <strong>SNAP 8K</strong>, <strong>SNAP 16K</strong> or <strong>SNAP 32K</strong>. The button takes the photo right
-away. The game keeps running while it renders.</p>
+<ol>
+<li>Frame the shot and open the <strong>Capture</strong> tab.</li>
+<li>Press <strong>SNAP 8K</strong>, <strong>SNAP 16K</strong> or <strong>SNAP 32K</strong>. The button takes the photo right
+   away, and a badge counts up while it renders. The game keeps running.</li>
+<li>Wait for the small picture of the photo at the bottom right. Click it to open the
+   folder.</li>
+</ol>
+<p><strong>Something is missing in the photo?</strong> See
+<a href="../troubleshooting/#bloom-or-motion-blur-is-missing-in-an-8k-photo">Bloom or motion blur is missing in an 8K photo</a>.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -91,7 +98,8 @@ away. The game keeps running while it renders.</p>
 The caption under the buttons shows the sizes for the view you have now.</p>
 <ul>
 <li><strong>Progress:</strong> a badge counts up, for example <strong>PROCESSING 42%</strong>.</li>
-<li><strong>Stop it:</strong> press Esc, the photo mode key or B on a gamepad. The toast reads
+<li><strong>Stop it:</strong> press Esc, the photo mode key or B on a gamepad. On a touch screen, tap the
+  <strong>CANCEL</strong> button that shows while the photo renders. The toast reads
   <strong>CAPTURE CANCELLED</strong>, nothing is saved and photo mode stays open.</li>
 <li><strong>Time:</strong> a 32K photo takes a few minutes and used about 1.3 GB of memory at
   its peak on our test machine. 8K is much faster.</li>
@@ -135,7 +143,9 @@ The caption under the buttons shows the sizes for the view you have now.</p>
 </table></div>
 <p>The effects on the right work on the whole frame at once and would repeat or
 break at the edge of every tile, so photo mode turns them off for the shot. While
-one of them is on, the caption names it: <strong>Not in large sizes: …</strong>. A 1x, 2x or
+one of them is on, the caption names it: <strong>Not in large sizes: …</strong>. Without the lens
+distortion there is no zoom either, so a large photo taken at a strong barrel shows
+more of the scene than the view. A 1x, 2x or
 4x photo has all of them.</p>
 <h3 id="depth-of-field">Depth of field<a class="headerlink" href="#depth-of-field" title="Permanent link">¶</a></h3>
 <p>The blur is sized for the whole photo, so it keeps its share of the picture. URP
@@ -233,7 +243,7 @@ the tiles meet.</p>
       </div>
     </div>
     <p class="fineprint">© <span data-year>2026</span> Dan Max · DanMaxPublishing.
-    Demo scene art and audio are CC0 (Quaternius, Kenney, Poly Haven, ambientCG,
+    Demo scene art and audio are CC0 (Quaternius, Kenney, ambientCG,
     OpenGameArt); full attributions ship in the package. This site loads no
     external resources and sets no cookies.</p>
   </div>

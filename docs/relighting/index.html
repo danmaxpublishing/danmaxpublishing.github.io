@@ -51,9 +51,23 @@
 <p>The <strong>Light</strong> tab is a full lighting rig that exists only inside photo mode:
 add up to six photo lights (<code>PhotoModeSettings.MaxRigLights</code>, 1 to 16), place
 them around your subject, tune color and
-intensity, dim the scene's own lights — and everything is torn down and
+intensity, dim the scene's own lights. Everything is torn down and
 restored exactly when you leave.</p>
 <figure class="shot"><img src="../../assets/img/docs/light-tab.webp" alt="The Light tab with a key light selected, and round light markers on the picture" width="996" height="560" loading="lazy" decoding="async" data-lightbox data-caption="Four rig lights with the key selected. Every light has a marker on the picture that you can drag. The deep blue sky is set from script."><figcaption>Four rig lights with the key selected. Every light has a marker on the picture that you can drag. The deep blue sky is set from script.</figcaption></figure>
+<h2 id="light-a-subject">Light a subject<a class="headerlink" href="#light-a-subject" title="Permanent link">¶</a></h2>
+<ol>
+<li>Point the camera so that your subject stands in the middle of the picture.</li>
+<li>Open the <strong>Light</strong> tab.</li>
+<li>Lower <strong>Scene Lights</strong> to about 20. The scene goes dark.</li>
+<li>Press <strong>+ KEY</strong>. The subject lights up from the front left, and the light's round
+   marker shows on the picture.</li>
+<li>Drag the marker. The light follows it and stays aimed at the subject.</li>
+<li>Press <strong>+ RIM</strong> for a bright edge that lifts the subject off the background.</li>
+<li>Move <strong>Intensity</strong> until it looks right, then press <strong>P</strong>.</li>
+</ol>
+<p><strong>You see no difference?</strong> See
+<a href="../troubleshooting/#a-rig-light-hardly-shows">A rig light hardly shows</a>.</p>
+<h2 id="nothing-is-left-behind">Nothing is left behind<a class="headerlink" href="#nothing-is-left-behind" title="Permanent link">¶</a></h2>
 <p>Rig lights live under a root object the system creates
 (<code>PhotoModePro Light Rig</code>), never inside your scene hierarchy, and are
 destroyed on exit. Scene lights you touch through the rig are snapshotted
@@ -113,6 +127,11 @@ the camera at your subject before you add the first one.</p>
   camera with <strong>Follow Camera</strong> ticked, so it is never behind you.</li>
 <li><strong>A second light of the same kind</strong> goes to the other side, then higher, then
   30 degrees round, until its marker stands clear of the first.</li>
+<li><strong>Close to the subject.</strong> A new light that lands closer than 2.2 m to its subject
+  starts dimmer, so it does not burn the subject white. <strong>Intensity</strong> shows the lower
+  number, and you can raise it. For a <strong>PRACTICAL</strong>, which is made to stand close, it
+  is 1.5 m, and a <strong>SUN</strong> never starts dimmer. Lights from rig presets and looks keep
+  theirs.</li>
 <li><strong>Room for the marker.</strong> A light whose marker would sit under the side panel or
   the toolbar moves closer to the subject, so you can always grab it.</li>
 </ul>
@@ -164,7 +183,7 @@ second press never removes a light you did not mean.</p>
 when you change the tab, hide the UI, take a photo, open or close the photo
 viewer, switch to another window or leave photo mode.</p>
 <h2 id="placing-the-selected-light">Placing the selected light<a class="headerlink" href="#placing-the-selected-light" title="Permanent link">¶</a></h2>
-<p>Placement is free: put the light anywhere. The primary tool is the mouse —
+<p>Placement is free: put the light anywhere. The primary tool is the mouse:
 grab the light's on-screen marker and drag it, and it follows the cursor
 exactly (no jump on grab), moving in the camera-parallel plane through the
 light; the mouse wheel over a marker pushes or pulls it in depth. Clicking a
@@ -310,7 +329,7 @@ script calls are on <a href="../rig-presets/#make-your-own">Light Rig Presets</a
 <a href="../pipelines/">Per-Pipeline Notes</a></p>
 <nav class="docs-pager" aria-label="Docs pages"><a class="prev" href="../../docs/scrubbing/"><span class="dir">Previous</span>Animation Frame</a><a class="next" href="../../docs/rig-presets/"><span class="dir">Next</span>Light Rig Presets</a></nav>
   </main>
-  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#adding-lights">Adding lights</a></li><li class="h2"><a href="#presets-remove-and-clear">Presets, REMOVE and CLEAR</a></li><li class="h2"><a href="#placing-the-selected-light">Placing the selected light</a></li><li class="h2"><a href="#light-properties">Light properties</a></li><li class="h2"><a href="#scene-lights">Scene Lights</a></li><li class="h2"><a href="#scripting">Scripting</a></li></ul></aside>
+  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#light-a-subject">Light a subject</a></li><li class="h2"><a href="#nothing-is-left-behind">Nothing is left behind</a></li><li class="h2"><a href="#adding-lights">Adding lights</a></li><li class="h2"><a href="#presets-remove-and-clear">Presets, REMOVE and CLEAR</a></li><li class="h2"><a href="#placing-the-selected-light">Placing the selected light</a></li><li class="h2"><a href="#light-properties">Light properties</a></li><li class="h2"><a href="#scene-lights">Scene Lights</a></li><li class="h2"><a href="#scripting">Scripting</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="wrap">
@@ -350,7 +369,7 @@ script calls are on <a href="../rig-presets/#make-your-own">Light Rig Presets</a
       </div>
     </div>
     <p class="fineprint">© <span data-year>2026</span> Dan Max · DanMaxPublishing.
-    Demo scene art and audio are CC0 (Quaternius, Kenney, Poly Haven, ambientCG,
+    Demo scene art and audio are CC0 (Quaternius, Kenney, ambientCG,
     OpenGameArt); full attributions ship in the package. This site loads no
     external resources and sets no cookies.</p>
   </div>

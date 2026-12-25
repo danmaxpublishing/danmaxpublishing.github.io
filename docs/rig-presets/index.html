@@ -116,7 +116,8 @@ of it. After you apply a preset, the <strong>Scene Lights</strong> slider still 
 <ol>
 <li>Point the camera so your subject sits at the centre of the frame. The lights
    are placed around whatever is there.</li>
-<li>Click a tile. If the rig is empty, or still holds exactly what the last
+<li>Click a tile. The tile lights up, the light changes at once and every new light
+   shows a marker on the picture. If the rig is empty, or still holds exactly what the last
    preset put there, the preset applies at once, so you can try one after
    another.</li>
 <li>If the rig holds lights of your own (you added, moved, changed or removed a
@@ -126,6 +127,10 @@ of it. After you apply a preset, the <strong>Scene Lights</strong> slider still 
 <p>Every light a preset made is an ordinary rig light: select it, move it, recolor
 it or remove it. A preset is placed from the camera's view, so the key lands on
 the same side whichever way you look.</p>
+<p><strong>The preset lights the wrong thing?</strong> It aims at what stood in the middle of the
+picture. Point the camera at your subject and click the tile again. If the lights
+hardly show, see
+<a href="../troubleshooting/#a-rig-light-hardly-shows">A rig light hardly shows</a>.</p>
 <p>To keep the result, save a <a href="../luts-and-looks/#my-looks-runtime-user-presets">look</a>.
 A look stores the lights together with the scene and ambient levels.</p>
 <div class="admonition note">
@@ -175,9 +180,10 @@ the level only.</p>
 </table></div>
 </li>
 <li>
-<p>Add it to <strong>Light Presets</strong> on your <code>PhotoModeController</code>. It gets a tile;
-   past six the grid adds rows.</p>
+<p>Add it to <strong>Light Presets</strong> on your <code>PhotoModeController</code>.</p>
 </li>
+<li>Press Play, open photo mode and go to the Light tab. Your preset has a tile after
+   the others.</li>
 </ol>
 <h2 id="from-script">From script<a class="headerlink" href="#from-script" title="Permanent link">¶</a></h2>
 <p><code>ApplyTo</code> places the lights, <code>ApplySceneLighting</code> sets the scene and ambient
@@ -238,7 +244,7 @@ levels:</p>
       </div>
     </div>
     <p class="fineprint">© <span data-year>2026</span> Dan Max · DanMaxPublishing.
-    Demo scene art and audio are CC0 (Quaternius, Kenney, Poly Haven, ambientCG,
+    Demo scene art and audio are CC0 (Quaternius, Kenney, ambientCG,
     OpenGameArt); full attributions ship in the package. This site loads no
     external resources and sets no cookies.</p>
   </div>

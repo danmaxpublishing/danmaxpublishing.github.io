@@ -61,7 +61,10 @@ Make a copy for your game:</p>
 <li>Keep the copy outside <code>Assets/PhotoModePro</code>. Importing the package again puts
    every file it ships back to its shipped state.</li>
 <li>Assign it to <strong>Settings</strong> on your <code>PhotoModeController</code>.</li>
+<li>Change something on the copy, press Play and open photo mode. The change is there.</li>
 </ol>
+<p><strong>Nothing changed?</strong> The controller still has the other asset. Check its <strong>Settings</strong>
+field.</p>
 <p>You can have several, for example one per platform, and swap them from script
 with <code>controller.Settings</code> while photo mode is closed.</p>
 <p>The groups open and close by their header. The header shows the main values of its
@@ -107,6 +110,16 @@ table edits one asset at a time.</p>
 <td>Device hints</td>
 <td><code>AdaptiveInputHints</code></td>
 <td>On</td>
+</tr>
+<tr>
+<td>Touch close button</td>
+<td><code>ShowTouchCloseButton</code></td>
+<td>On. The X in the top corner, on touch screens only.</td>
+</tr>
+<tr>
+<td>Touch hide button</td>
+<td><code>ShowTouchHideButton</code></td>
+<td>On. The eye in the top corner, on touch screens only.</td>
 </tr>
 </tbody>
 </table></div>
@@ -386,7 +399,7 @@ what order, under which names, and which ones are advanced. It has its own page:
       </div>
     </div>
     <p class="fineprint">© <span data-year>2026</span> Dan Max · DanMaxPublishing.
-    Demo scene art and audio are CC0 (Quaternius, Kenney, Poly Haven, ambientCG,
+    Demo scene art and audio are CC0 (Quaternius, Kenney, ambientCG,
     OpenGameArt); full attributions ship in the package. This site loads no
     external resources and sets no cookies.</p>
   </div>

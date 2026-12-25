@@ -51,16 +51,23 @@
 <p>The entire photo mode UI (every panel, control, label, animation and sound)
 restyles from a single <code>PhotoModeUITheme</code> asset. Swap the asset to ship a new look.</p>
 <figure class="shot"><img src="../../assets/img/docs/theming.webp" alt="The Camera tab twice: in blue and dark grey, and in pink and purple" width="996" height="560" loading="lazy" decoding="async" data-lightbox data-caption="The shipped theme, and the same panel with another theme asset."><figcaption>The shipped theme, and the same panel with another theme asset.</figcaption></figure>
-<h2 id="reskin-in-three-steps">Reskin in three steps<a class="headerlink" href="#reskin-in-three-steps" title="Permanent link">¶</a></h2>
+<h2 id="reskin-the-panel">Reskin the panel<a class="headerlink" href="#reskin-the-panel" title="Permanent link">¶</a></h2>
+<p>Importing the package again puts its own files back, so work on copies outside
+<code>Assets/PhotoModePro</code>.</p>
 <ol>
-<li>Duplicate the shipped <code>PhotoModeUITheme.asset</code> (in
-   <code>Assets/PhotoModePro/Content/UI/</code>), or create a fresh one via
-   <strong>Assets &gt; Create &gt; Photo Mode Pro &gt; UI Theme</strong>. Keep it outside
-   <code>Assets/PhotoModePro</code>.</li>
-<li>Change colors, sprites, fonts, motion and audio on the duplicate.</li>
-<li>Assign it to the <strong>Theme</strong> field on the <code>PhotoModeUIController</code> component of
-   your photo mode UI prefab.</li>
+<li>Duplicate <code>PhotoModeUITheme.asset</code> and <code>PhotoModeUI.prefab</code> (both in
+   <code>Assets/PhotoModePro/Content/UI/</code>) and move the copies to a folder of your own.</li>
+<li>Select your copy of the prefab and assign your theme to <strong>Theme</strong> on its
+   <code>PhotoModeUIController</code>.</li>
+<li>Select the <code>PhotoModePro</code> object in your scene and assign your copy of the prefab
+   to <strong>Ui Prefab</strong> on the <code>PhotoModeController</code>.</li>
+<li>Change <strong>Accent Color</strong> on your theme.</li>
+<li>Press Play and open photo mode. The selected tab, the sliders and the lines have
+   your color.</li>
+<li>Go on with the other colors, the font, the sprites and the sounds.</li>
 </ol>
+<p><strong>Nothing changed?</strong> One of the two fields still points at the shipped file. Check
+<strong>Ui Prefab</strong> on the controller first, then <strong>Theme</strong> on the prefab.</p>
 <p>The theme is applied at bind time (every time the UI spawns), so the next time
 photo mode opens, the whole panel wears your skin. At runtime you can also set
 <code>PhotoModeUIController.Theme</code> and call <code>ApplyTheme()</code> to restyle a live panel.</p>
@@ -138,9 +145,9 @@ fallback for non-TMP text.</p>
 <div class="admonition note">
 <p class="admonition-title">TMP Essential Resources</p>
 <p>The UI uses TextMeshPro. Import the essentials once via
-<strong>Window &gt; TextMeshPro &gt; Import TMP Essential Resources</strong> if your project has
-not already (the demo builder and the
-<a href="../editor-tools/#the-setup-wizard">Setup Wizard</a> handle this for you).</p>
+<strong>Window &gt; TextMeshPro &gt; Import TMP Essential Resources</strong> or with <strong>Import</strong> in the
+<a href="../editor-tools/#the-setup-wizard">Setup Wizard</a>. A demo build that you start in
+the editor imports them first and then goes on by itself.</p>
 </div>
 <h3 id="motion">Motion<a class="headerlink" href="#motion" title="Permanent link">¶</a></h3>
 <div class="table-scroll"><table>
@@ -232,7 +239,7 @@ button pictures in the hint bar come from the
 <a href="../faq/">FAQ</a></p>
 <nav class="docs-pager" aria-label="Docs pages"><a class="prev" href="../../docs/controls/"><span class="dir">Previous</span>Controls &amp; Hotkeys</a><a class="next" href="../../docs/editor-tools/"><span class="dir">Next</span>Editor Tools</a></nav>
   </main>
-  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#reskin-in-three-steps">Reskin in three steps</a></li><li class="h2"><a href="#what-the-theme-controls">What the theme controls</a></li><li class="h3"><a href="#colors">Colors</a></li><li class="h3"><a href="#sprites-and-icons">Sprites and icons</a></li><li class="h3"><a href="#typography">Typography</a></li><li class="h3"><a href="#motion">Motion</a></li><li class="h3"><a href="#ui-audio">UI audio</a></li><li class="h2"><a href="#scope">Scope</a></li></ul></aside>
+  <aside class="docs-toc" aria-label="On this page"><span class="grp">On this page</span><ul><li class="h2"><a href="#reskin-the-panel">Reskin the panel</a></li><li class="h2"><a href="#what-the-theme-controls">What the theme controls</a></li><li class="h3"><a href="#colors">Colors</a></li><li class="h3"><a href="#sprites-and-icons">Sprites and icons</a></li><li class="h3"><a href="#typography">Typography</a></li><li class="h3"><a href="#motion">Motion</a></li><li class="h3"><a href="#ui-audio">UI audio</a></li><li class="h2"><a href="#scope">Scope</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="wrap">
@@ -272,7 +279,7 @@ button pictures in the hint bar come from the
       </div>
     </div>
     <p class="fineprint">© <span data-year>2026</span> Dan Max · DanMaxPublishing.
-    Demo scene art and audio are CC0 (Quaternius, Kenney, Poly Haven, ambientCG,
+    Demo scene art and audio are CC0 (Quaternius, Kenney, ambientCG,
     OpenGameArt); full attributions ship in the package. This site loads no
     external resources and sets no cookies.</p>
   </div>

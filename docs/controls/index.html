@@ -211,6 +211,18 @@ edit the sticker instead of the camera:</p>
 <td>Tap</td>
 <td>Press a control</td>
 </tr>
+<tr>
+<td>Tap the <strong>X</strong> in the top corner</td>
+<td>Leave photo mode</td>
+</tr>
+<tr>
+<td>Tap the <strong>eye</strong> in the top corner</td>
+<td>Hide the UI, and bring it back</td>
+</tr>
+<tr>
+<td>Tap <strong>CANCEL</strong></td>
+<td>Stop a <a href="../tiled-capture/">large photo</a> while it renders</td>
+</tr>
 </tbody>
 </table></div>
 <p>Touch works beside a gamepad or keyboard, not instead of it. More on
@@ -221,15 +233,24 @@ Snap, Hide UI and Exit. With a sticker selected it shows the sticker keys.</p>
 <figure class="shot"><img src="../../assets/img/docs/hint-bar.webp" alt="The toolbar with its seven tabs and SNAP, and the row of key hints under it" width="1200" height="143" loading="lazy" decoding="async" data-lightbox data-caption="The hint bar under the toolbar, here with keyboard and mouse."><figcaption>The hint bar under the toolbar, here with keyboard and mouse.</figcaption></figure>
 <p>With <strong>Device hints</strong> on (the default), the chips show the keys you bound and
 follow the device used last: keyboard and mouse, or Xbox, PlayStation or Switch
-buttons. The two hints beside the toolbar tabs do the same. The button art comes
+buttons. The press that opens photo mode counts too: open it on a gamepad and the bar
+starts with that gamepad's buttons. The two hints beside the toolbar tabs do the same. The button art comes
 from a <code>PhotoModeInputGlyphSet</code> asset on the UI prefab's hint bar; create your
 own with <strong>Assets &gt; Create &gt; Photo Mode Pro &gt; Input Glyph Set</strong>.</p>
 <p>The bar hides on touch devices, on narrow and portrait screens, while the photo
 viewer is open, and with the rest of the UI on
 <strong>H</strong>.</p>
 <h2 id="rebind-the-hotkeys">Rebind the hotkeys<a class="headerlink" href="#rebind-the-hotkeys" title="Permanent link">¶</a></h2>
-<p>Change them under <strong>Bindings</strong> on the <a href="../settings/#bindings">settings asset</a>.
-The Inspector warns about these:</p>
+<ol>
+<li>Select <a href="../settings/#make-your-own-copy-first">your settings asset</a>.</li>
+<li>Open <strong>Bindings</strong> and pick another key or gamepad button.</li>
+<li>After a new key for open and close, hide or photo, a dialog offers <strong>Update
+   Hints</strong>. Accept it if you want the text in the UI prefab to match.</li>
+<li>Press Play and open photo mode. The hint bar shows the new key.</li>
+</ol>
+<p><strong>The hint bar still shows the old key?</strong> See
+<a href="../troubleshooting/#hint-chips-show-the-wrong-keys-after-rebinding">Hint chips show the wrong keys after rebinding</a>.</p>
+<p>The Inspector warns about these:</p>
 <ul>
 <li><strong>A camera key.</strong> W, A, S, D, Z, C, Space, Left Ctrl, Left Shift and the
   arrow keys already have a job in photo mode.</li>
@@ -237,8 +258,7 @@ The Inspector warns about these:</p>
 <li><strong>Enter or gamepad A.</strong> A control is focused nearly all the time, so the
   press goes to that control. The hotkey works only while nothing is focused.</li>
 </ul>
-<p>When you change a hotkey, the editor offers to <strong>Update Hints</strong> in the UI
-prefab. That only changes the text stored in the prefab. In the running game the
+<p><strong>Update Hints</strong> only changes the text stored in the prefab. In the running game the
 chips always show the keys from your settings asset, with Device hints on or off.</p>
 <p>A hotkey may share a key with a control of the UI, such as B or Esc. One press
 does one thing: when the UI uses it, the hotkey does not fire on that frame.
@@ -300,7 +320,7 @@ the Input System package for full gamepad support; see
       </div>
     </div>
     <p class="fineprint">© <span data-year>2026</span> Dan Max · DanMaxPublishing.
-    Demo scene art and audio are CC0 (Quaternius, Kenney, Poly Haven, ambientCG,
+    Demo scene art and audio are CC0 (Quaternius, Kenney, ambientCG,
     OpenGameArt); full attributions ship in the package. This site loads no
     external resources and sets no cookies.</p>
   </div>
